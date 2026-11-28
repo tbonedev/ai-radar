@@ -1,6 +1,6 @@
 # MCP Ecosystem Digest 2026-11-28
 
-> Issues: 28 | PRs: 14 | Projects covered: 7 | Generated: 2026-11-27 17:10 UTC
+> Issues: 10 | PRs: 0 | Projects covered: 7 | Generated: 2026-11-28 15:56 UTC
 
 - [MCP Servers](https://github.com/modelcontextprotocol/servers)
 - [MCP Registry (official)](https://github.com/modelcontextprotocol/registry)
@@ -14,160 +14,131 @@
 
 ## MCP Deep Dive
 
-# MCP Servers Project Digest, 2026-11-28
+# MCP Servers Project Digest — 2026-11-28
 
 ## 1. Today's Overview
-Activity was high but concentrated on one event: the **v2.6.0 security release**. All 14 PRs updated in the last 24h were merged or closed, and none remain open. Of the 28 issues, 25 were closed. Most of those closures were a cleanup of 16 "Withdrawn" duplicate issues from `ShieldPi1` (filed 2026-11-08). The release fixes eight advisories across `mcp-server-git`, `mcp-server-fetch` and `@modelcontextprotocol/server-memory`. Project health looks good: maintainers turned advisories into fixes, reviews and a release in about one day. Two flaky memory-server tests and one new, untriaged advisory remain.
+Activity is light and issue-driven: 10 issues were updated in the last 24h (6 open, 4 closed), with no PRs updated and no new releases. Closures were mostly housekeeping, clearing older threads such as the long-running security audit (#3537) and a Windows filesystem failure (#4545). New reports came mainly from one automated test harness (`mcpfuse`), and they point to schema and description inconsistencies and edge-case error handling in the reference servers. Overall health looks stable. The lack of PR activity means none of the new bugs has a fix in flight yet.
 
 ## 2. Releases
-**[v2.6.0](https://github.com/modelcontextprotocol/servers/issues/5681)** (tracker: #5681) fixes eight vulnerabilities in three servers. It also completes two fixes that v2.5.0 left open.
-
-Upgrade targets:
-- `mcp-server-git` to **2026.11.27**
-- `@modelcontextprotocol/server-memory` to **2.2.2**
-- `mcp-server-fetch` to **2026.11.27**
-- On Windows, also upgrade `server-filesystem`. The release notes are truncated in the data, so I can't give the exact version.
-
-Python CalVer stamps for `fetch`, `git` and `time` moved from 2026.11.18 to 2026.11.27 ([PR #5682](https://github.com/modelcontextprotocol/servers/pull/5682)). No breaking changes appear in the data. Treat the upgrade as mandatory for anyone running the git server with `--repository` or the fetch server with robots.txt enforcement.
+No new releases. The reports reference server versions `2026.11.27` (time, git), filesystem `2.4.1` and memory `2.2.2`.
 
 ## 3. Project Progress
-Eight fix PRs, each paired with an advisory issue, were closed today:
-- **Git server (6):** [#5677](https://github.com/modelcontextprotocol/servers/pull/5677) (alternates rewrite), [#5673](https://github.com/modelcontextprotocol/servers/pull/5673) (`.git` pointer retargeting), [#5675](https://github.com/modelcontextprotocol/servers/pull/5675) (env-var expansion in `repo_path`), [#5672](https://github.com/modelcontextprotocol/servers/pull/5672) (Git LFS running repo-configured programs), [#5679](https://github.com/modelcontextprotocol/servers/pull/5679) (`git_merge` overwriting ignored files), [#5674](https://github.com/modelcontextprotocol/servers/pull/5674) (`git_remote` redaction bypass).
-- **Fetch server:** [#5678](https://github.com/modelcontextprotocol/servers/pull/5678) closes the robots.txt backslash and path-parameter gaps, an incomplete fix for GHSA-3rxj-6jhw-qfv7.
-- **Memory server:** [#5676](https://github.com/modelcontextprotocol/servers/pull/5676) fixes the `saveGraph` temp-file race.
+No PRs were merged or closed today. Progress was limited to issue triage. Four issues were closed:
+- [#3537](https://github.com/modelcontextprotocol/servers/issues/3537) — Security audit of unconstrained string parameters across official servers (enhancement, v2; 20 comments).
+- [#4545](https://github.com/modelcontextprotocol/servers/issues/4545) — 100% tool-call failure of server-filesystem on Claude Desktop for Windows (11 comments).
+- [#5218](https://github.com/modelcontextprotocol/servers/issues/5218) — Tool contract drift across server-filesystem and server-everything releases (question, v2).
+- [#4616](https://github.com/modelcontextprotocol/servers/issues/4616) — Request to link community directories in the README.
 
-Release mechanics:
-- [#5633](https://github.com/modelcontextprotocol/servers/pull/5633): version packages.
-- [#5682](https://github.com/modelcontextprotocol/servers/pull/5682): Python version stamps.
-- [#5685](https://github.com/modelcontextprotocol/servers/pull/5685): `v2/main` merged into `main`.
-
-Test and housekeeping:
-- [#5684](https://github.com/modelcontextprotocol/servers/pull/5684) fixes the flaky Windows lock test ([#5683](https://github.com/modelcontextprotocol/servers/issues/5683)).
-- The v2.4.0 rollup PRs [#5517](https://github.com/modelcontextprotocol/servers/pull/5517) and [#5480](https://github.com/modelcontextprotocol/servers/pull/5480) were closed unmerged, as planned.
+The issues do not show whether each closure came from a fix, a resolution or triage, so I can't attribute them to specific changes.
 
 ## 4. Community Hot Topics
-Engagement was low: no item has more than 2 comments or any 👍 reactions. The release was driven by maintainers rather than the community. Notable threads:
-- [#5681](https://github.com/modelcontextprotocol/servers/issues/5681) (2 comments): the v2.6.0 release tracker. It shows a repeatable process of audit, version PRs, merge PR and ledger.
-- [#5663](https://github.com/modelcontextprotocol/servers/issues/5663) (2 comments, open): proposes extending the `AGENTS.md` GitHub pacing rule to expensive reads, such as listing the whole project board once per batch. This points to heavy agent-assisted maintenance running into GitHub's secondary rate limits.
-- The 16 withdrawn issues ([#5489](https://github.com/modelcontextprotocol/servers/issues/5489) to [#5505](https://github.com/modelcontextprotocol/servers/issues/5505)) were automated duplicates of #5487, #5488, #5491 and #5492. They cited a wrong CVE ID. This shows a need to guard against bot-generated report spam.
+- [#3537](https://github.com/modelcontextprotocol/servers/issues/3537) (20 comments, 👍1): Audit tooling found missing length and pattern constraints on string parameters in every audited server except `mcp-server-fetch`. The underlying need is input hardening and schema constraints for the reference servers, which many people copy as templates.
+- [#4545](https://github.com/modelcontextprotocol/servers/issues/4545) (11 comments, 👍1): The `registerTool`/`outputSchema` rewrite broke calls on Claude Desktop (Windows MSIX build). The underlying need is client-compatibility testing for the reference servers.
+- [#5218](https://github.com/modelcontextprotocol/servers/issues/5218) (2 comments): Contract diffing shows tool definitions drifting between releases without changelog notes. The need is versioned, visible tool contracts.
 
 ## 5. Bugs & Stability
-Advisories fixed today, ranked by severity (all severities were verified):
-1. **High:** [#5664](https://github.com/modelcontextprotocol/servers/issues/5664) (GHSA-6663-fm5v-gqm5). Git LFS runs programs named in a repository's own config. This breaks the server's promise not to run repo-configured programs. Fixed in [#5672](https://github.com/modelcontextprotocol/servers/pull/5672).
-2. **Medium:**
-   - [#5669](https://github.com/modelcontextprotocol/servers/issues/5669): concurrent alternates rewrite reads objects outside `--repository`. Fixed in #5677.
-   - [#5665](https://github.com/modelcontextprotocol/servers/issues/5665): `--repository` root retargeted via `.git` pointer. Fixed in #5673.
-   - [#5667](https://github.com/modelcontextprotocol/servers/issues/5667): `repo_path` expands env vars and errors leak their values. Fixed in #5675.
-   - [#5666](https://github.com/modelcontextprotocol/servers/issues/5666): `git_remote` credential redaction bypass. Fixed in #5674.
-   - [#5668](https://github.com/modelcontextprotocol/servers/issues/5668): memory `saveGraph` temp-file race can change permissions on a file outside the memory path. Fixed in #5676.
-3. **Low:**
-   - [#5671](https://github.com/modelcontextprotocol/servers/issues/5671): `git_merge` overwrites ignored files. Fixed in #5679.
-   - [#5670](https://github.com/modelcontextprotocol/servers/issues/5670): robots.txt bypass via backslash and path parameters. Fixed in #5678.
-
-Open stability items:
-- [#5680](https://github.com/modelcontextprotocol/servers/issues/5680): the memory test "keeps a lock held longer than staleMs fresh" is flaky on slow runners. The waiter sometimes acquires the lock before the long holder finishes. No fix PR yet.
-- [#5683](https://github.com/modelcontextprotocol/servers/issues/5683): the related Windows flake is closed via #5684.
-
-The flakiness is in test timing. Whether the lock logic itself is affected is not clear from the data.
+Ranked by apparent impact. No fix PRs exist for any of them.
+1. [#5690](https://github.com/modelcontextprotocol/servers/issues/5690) — **git**: `git_commit` fails with "Unsupported date format or type" when `GIT_AUTHOR_DATE` or `GIT_COMMITTER_DATE` is ISO-8601 (e.g. `2026-01-01T00:00:00Z`). This is a functional failure on a common format.
+2. [#5689](https://github.com/modelcontextprotocol/servers/issues/5689) — **memory**: write tools fail with a raw lock-file ENOENT when the parent directory of `MEMORY_FILE_PATH` doesn't exist, while read tools silently return an empty graph. The behavior is inconsistent and the error is unhelpful.
+3. [#5686](https://github.com/modelcontextprotocol/servers/issues/5686) — **time**: `is_dst` is inverted for Europe/Dublin (negative DST) and varies with host tz data, so results can be wrong.
+4. [#5688](https://github.com/modelcontextprotocol/servers/issues/5688) — **filesystem**: the `edit_file` `oldText` schema says "must match exactly", which contradicts the tool description. This is a documentation and schema issue that could mislead LLM clients.
+5. [#5636](https://github.com/modelcontextprotocol/servers/issues/5636) — **interface-diff script**: `resolveBase()` discards the git error and reports the wrong cause, which hurts diagnostics in the `local:gate` stage.
 
 ## 6. Feature Requests & Roadmap Signals
-There are no user feature requests today. The roadmap signals are process-related:
-- [#5663](https://github.com/modelcontextprotocol/servers/issues/5663) will likely land soon as a documentation change to `AGENTS.md`. It is low-risk and maintainer-authored.
-- The memory server has had a series of file-lock fixes (#5565 is referenced, plus #5680 and #5683). Expect more hardening of the lock and test suite in the next release.
-- The git server saw six advisories in one cycle. The next release is likely to include further hardening of `--repository` confinement.
+- [#5687](https://github.com/modelcontextprotocol/servers/issues/5687) (enhancement, server-everything, v2): Serve Events webhook delivery (`events/subscribe` and `events/unsubscribe`) once the server has an authenticated principal. It builds on poll and push delivery already added in #5651 and #5652, so webhook support looks likely to follow under the v2 and SEP-3415 roadmap. It depends on authentication support, so the timing is uncertain.
+- [#4616](https://github.com/modelcontextprotocol/servers/issues/4616): A request for a "community directories" mention in the README. It was closed, which suggests it won't be adopted.
 
 ## 7. User Feedback Summary
-Almost no direct user feedback appears in this window. Indirect signals:
-- Security reporters are actively probing the git server's `--repository` confinement and credential redaction.
-- The v2.5.0 fixes were incomplete in two places, so the robots.txt check and one other area needed follow-ups. Users should expect regression-style follow-ups after security patches.
-- The reporter behind the duplicate bot issues said they were filed in error. Maintainers dealt with the noise quickly.
+- Users running the servers through custom or raw JSON-RPC clients hit inconsistencies between schemas, descriptions and runtime behavior (#5688, #5689, #5690).
+- Clients and integrators want stable, predictable tool contracts across releases (#5218).
+- Platform-specific client breakage (Windows Claude Desktop, #4545) was disruptive enough to draw a long thread.
+- Users want correct behavior at the edges, such as timezone DST and date formats (#5686, #5690).
 
 ## 8. Backlog Watch
-- [#5661](https://github.com/modelcontextprotocol/servers/issues/5661) (GHSA-8gp2-88xj-43hp): a private vulnerability report from `Teycir`, created 2026-11-26, is still in `triage` with no comments. It needs a maintainer to assess severity, and it will likely feed the next release.
-- [#5680](https://github.com/modelcontextprotocol/servers/issues/5680): a flaky memory test with no fix PR. It could cause CI noise.
-- [#5663](https://github.com/modelcontextprotocol/servers/issues/5663): an open process improvement. It matters more as agent-driven maintenance grows.
-- Nothing in the data is an old, long-unanswered item. All open items were created within the last two days.
+- [#5636](https://github.com/modelcontextprotocol/servers/issues/5636) is open since 2026-11-19 with 3 comments and no fix PR. It is a small tooling issue that could be fixed quickly.
+- The four new `mcpfuse`-sourced issues (#5688–#5690, plus #5686 from another reporter) have 0–1 comments and need maintainer triage and labels.
+- [#5687](https://github.com/modelcontextprotocol/servers/issues/5687) is a roadmap item that needs a decision on authentication prerequisites.
+
+The data shows no PRs awaiting review. The gap is that open bugs have no fixes in progress.
 
 ---
 
 ## Cross-Ecosystem Comparison
 
-# Cross-Project Comparison Report: MCP Ecosystem, 2026-11-28
-
-Note: the "AI agent ecosystem" here is the MCP tooling and distribution layer, not agent frameworks. Several figures below are partial, because comment counts were undefined in some sources and some lists were truncated samples.
+# Cross-Project Comparison Report: MCP and Claude Agent Ecosystem, 2026-11-28
 
 ## 1. Ecosystem Overview
-The ecosystem is moving from building MCP servers to securing, distributing and curating them. Reference code (MCP Servers) and the official registry are in a hardening phase. Security advisories, input validation and abuse limits drive their work. Third-party catalogs (Awesome MCP Servers, Docker MCP Registry, Awesome Agent Skills) take in submissions faster than maintainers can review them. Plugin and skill distribution (Claude Plugins, Agent Skills) is the newer layer. It is quieter, and it shows early problems with version pinning and cross-harness compatibility. Awesome Claude Code had no activity in the last 24 hours.
+The MCP ecosystem now has three layers: reference implementations (MCP Servers), distribution and trust infrastructure (the Official and Docker registries), and curated discovery lists (Awesome MCP, Awesome Claude Code, Awesome Agent Skills). Activity is lopsided. Submission and discovery channels take in the most volume (168 PRs in one day for Awesome MCP, 50 for Docker). The core infrastructure projects are small and security-focused. The Official Registry is the only project with a delivery cadence, with four patch releases in one day. The common problem is that inflow is outpacing maintainer review. A second pattern is that "skill", "plugin" and "MCP server" are blurring into one packaging unit.
 
 ## 2. Activity Comparison
 
-| Project | Issues updated | PRs updated | Release status | Health (my judgment) |
+| Project | Issues updated | PRs updated | Releases | Health (subjective, 1–5) |
 |---|---|---|---|---|
-| MCP Servers | 28 (25 closed) | 14 (all merged/closed) | v2.6.0 (eight advisories fixed) | **Strong**: fast fixes, with 1 untriaged advisory and 1 flaky test open |
-| MCP Registry | 2 | 6 closed/merged, plus several open | v1.8.17 and v1.8.18 | **Strong**: fast maintainer work, but external PRs wait weeks |
-| Awesome MCP Servers | 0 | 484 (363 open, 121 merged/closed) | None | **Strained**: high volume, review backlog growing |
-| Docker MCP Registry | 0 | 50 (47 open, 3 merged/closed) | None | **Strained**: no visible maintainer activity |
-| Claude Plugins (official) | 3 (all open) | 1 (closed, from Feb 2026) | None | **Weak**: slow triage, outdated pin affecting Windows users |
-| Awesome Agent Skills | 0 | 12 (9 open, 3 closed) | None | **Moderate**: low volume, thin review |
-| Awesome Claude Code | 0 | 0 | None | **Dormant** (no data) |
+| MCP Servers | 10 (6 open, 4 closed) | 0 | None | 3: stable, but open bugs have no fix PRs |
+| MCP Registry | 10 (7 closed) | 14 (12 merged/closed) | 4 (v1.8.18–v1.8.21) | 5: high velocity, security-focused triage |
+| Awesome MCP Servers | 0 | 168 (158 open, 10 closed) | None | 3: strong demand, queue growing (~6% closed) |
+| Docker MCP Registry | 1 | 50 (43 open, 7 closed) | None | 3: review capacity looks like the bottleneck |
+| Claude Plugins (official) | 3 | 5 (3 bot SHA bumps) | None | 3: automation works, human triage is thin |
+| Awesome Claude Code | 20 (17 open) | 0 | None | 4: intake automation works, maintainer review gates it |
+| Awesome Agent Skills | 0 | 6 (all new) | None | 3: new queue, no maintainer activity yet |
 
-The health scores are my qualitative judgment from the digests. They are not computed metrics.
+Health scores are my own judgment from the day's data. Several digests note missing comment counts, so engagement signals are weak.
 
-## 3. MCP Servers's Position
+## 3. MCP Servers' Position
 **Advantages**
-- It is the only project in the set that closes issues and ships fixes in a one-day cycle (advisory, then fix PR, then release). Eight fix PRs were closed and all open PRs were resolved.
-- It has the clearest release discipline: a tracker (#5681), version PRs, a branch merge and a ledger.
-- It is the reference implementation. The registry and catalogs depend on its behavior, so its security posture sets the baseline for the rest.
+- It is the canonical reference code that the other projects build on. Its issues are about contract quality (schemas, descriptions, tool drift), not intake.
+- Its issue flow is mostly real defects (#5690 git date format, #5689 memory ENOENT, #5686 time `is_dst`), which tells us people are using the servers in practice.
 
 **Technical approach differences**
-- MCP Servers ships code (git, fetch, memory, filesystem), so its risk is vulnerabilities in the code itself, such as path confinement, credential redaction and race conditions.
-- The registry handles metadata and validation (URLs, metadata size, ownership checks). Its risk is abuse of the publish path.
-- The catalogs and skills lists are curated pointers, so their risk is review capacity and submission quality.
+- It ships code (the time, git, filesystem and memory servers). The Registry stores metadata and validation rules. The Awesome lists and Docker's catalog store pointers and packaging.
+- Its v2 work (Serve Events, SEP-3415) is the only protocol-level roadmap signal in the set.
 
-**Community size**
-- Community engagement is low: no item had more than 2 comments or any 👍. The release was maintainer-driven. Awesome MCP Servers (484 PRs) and Docker MCP Registry (50 PRs) show much larger contributor traffic, although it is submissions, not discussion.
-- External security reporters are active. Sixteen automated duplicate "Withdrawn" issues show a need to guard against bot-generated report spam.
+**Weak spots and community size**
+- 10 issues and 0 PRs is a small footprint next to Awesome MCP (168 PRs) or Docker (50 PRs).
+- Four new bugs have no fix in flight.
+- It trails the Registry on delivery. The Registry shipped four releases and merged or closed 12 PRs, while MCP Servers had none.
 
 ## 4. Shared Technical Focus Areas
 
-| Need | Projects | Detail |
+| Need | Projects | Specifics |
 |---|---|---|
-| Input validation and confinement | MCP Servers, MCP Registry | `--repository` escapes, env-var expansion, robots.txt bypass (Servers); loopback, private and IPv6 URL rejection (Registry) |
-| Abuse limits | MCP Servers, MCP Registry | Spam and duplicate reports; the 4 KiB metadata cap and the cap of 16 ownership checks per publish |
-| Review capacity and triage automation | Awesome MCP Servers, Docker MCP Registry, Awesome Agent Skills, Claude Plugins | 363 and 47 open PRs, 9 unreviewed PRs, 9.5-month-old PR; submitters ask for or imply validation checks (Glama, license, `SKILL.md`) |
-| Remote and hosted servers | Docker MCP Registry, Awesome MCP Servers, MCP Registry | Remote streamable-HTTP entries with OAuth 2.1 and PKCE, plus remote URL validation |
-| Supply-chain trust | MCP Registry, Claude Plugins | Tool-signature fingerprinting (Registry #82, 40 comments); stale marketplace pin (#6963) |
-| Cross-harness compatibility | Claude Plugins, Awesome Agent Skills | `asyncRewake` warnings in other harnesses; skills listed as working across Claude Code, Cursor, Codex and Copilot |
-| CI and test reliability | MCP Servers, MCP Registry | Flaky memory-lock tests; flaky key fetch |
+| Input and size hardening | MCP Servers, Registry | Unconstrained string parameters (#3537). Registry limits of 128 KiB per record, 4 KiB of metadata, 16 ownership checks, and `.`/`..` path rejection (#1936). |
+| Stable, verifiable tool contracts | MCP Servers, Registry, Docker | Tool drift across releases (#5218). Tool-poisoning fingerprinting (#82). Target-change surfacing (#1706). Docker `tools.json` set to `[]` for dynamic discovery. |
+| Supply-chain and listing quality | Registry, Awesome MCP, Docker, Awesome Agent Skills | Stale or unreachable entries (13.9% flagged, 387 unreachable). Format checks (Glama, emoji, name) and duplicate labels. Vetting of promotional or security-sensitive submissions. |
+| Security and agent safety tools | Awesome MCP, Docker, Awesome Claude Code, Awesome Agent Skills | Prompt-injection sanitization (iron-veil), MCP firewall (sip1), permission auditors, Insomnia (about 160 SAST/DAST tools). |
+| Auth and remote servers | MCP Servers, Registry, Docker | Authenticated principals for Serve Events, OIDC claim validation, OAuth 2.1 and pay-per-call remote servers. |
+| Silent failures and error clarity | MCP Servers, Claude Plugins | Raw ENOENT (#5689), `/clean_gone` no-op (#7230). |
+| Remote and mobile supervision | Awesome Claude Code, Claude Plugins | AgentDeck, Cawide, NotchTasks, Telegram delivery reliability (#7048). |
 
 ## 5. Differentiation Analysis
-- **Target users:**
-  - MCP Servers: developers who run MCP servers locally.
-  - MCP Registry: publishers and client builders.
-  - Docker MCP Registry: vendors who want a listing for hosted products, who are mostly commercial.
-  - Awesome MCP Servers and Awesome Agent Skills: tool authors who want visibility.
-  - Claude Plugins: Claude Code users, with some non-Claude harness users.
-- **Architecture:**
-  - Servers and the Registry are executable or API systems with advisories and releases.
-  - The catalogs are Git-based PR queues with label-driven validation (`has-glama`, `merge-conflict`).
-  - Plugins pin marketplace commits, which makes freshness a maintenance task.
-- **Governance:** The Registry and Servers have strong maintainer-driven control. The catalogs depend on volunteer or small-team review.
+- **MCP Servers:** Target users are server authors and integrators who copy the reference code. The architecture is TypeScript and Python reference servers with schemas.
+- **MCP Registry:** Target users are publishers and consumers of server metadata. It is a Go service with validation, OIDC and production promotion, and it is the most security-engineered project in the set.
+- **Awesome MCP:** It targets end users browsing MCP servers. It is a README list with bot-enforced rules (Glama backlink, emoji, alphabetical order).
+- **Docker MCP Registry:** It targets container-first deployers. It favors remote and hosted servers, with a catalog entry format built around Dockerfiles or remote endpoints.
+- **Claude Plugins (official):** It targets Claude Code users who want vetted plugins. It pins SHAs through bots and auto-closes external PRs, so it is the most tightly controlled project.
+- **Awesome Claude Code:** It targets Claude Code power users. It uses issue-form submissions with a validation bot.
+- **Awesome Agent Skills:** It targets skill authors across agents. It uses PR-based submissions, with scope tension between skills and MCP servers.
 
 ## 6. Community Momentum & Maturity
-- **Tier 1, rapid iteration:** MCP Servers and MCP Registry. They have releases, closed advisories and active maintainers. The Registry's external PRs (#1818, #1868, #1869, #1924) still wait 9 days to 3 weeks.
-- **Tier 2, high intake and queue pressure:** Awesome MCP Servers (about 20 new PRs per day at the top of the ID range) and Docker MCP Registry (about 20 new PRs in one day). Neither shows maintainer activity in the data.
-- **Tier 3, low or slow:** Awesome Agent Skills (12 PRs and thin review), Claude Plugins (3 open issues, the oldest open since 2026-10-31) and Awesome Claude Code (no activity).
-- **Stabilizing:** the MCP Servers git server after six advisories in one cycle, though more hardening is likely.
+- **Rapid iteration:** MCP Registry (4 releases in a day, hardening sprint). Docker MCP Registry and Awesome MCP are high-intake and review-limited, not fast-merging.
+- **High intake, gated by review:** Awesome Claude Code (17 submissions waiting, 14 already validated) and Awesome Agent Skills (6 new PRs).
+- **Stabilizing or quiet:** MCP Servers (no PRs, triage and cleanup only). Claude Plugins (mostly bot-driven, with a 10.5-month-old issue, #204).
+- **Tiering:**
+  - Tier 1, active delivery: Registry.
+  - Tier 2, high volume, review-limited: Awesome MCP, Docker.
+  - Tier 3, moderate: Awesome Claude Code, MCP Servers.
+  - Tier 4, light: Claude Plugins, Awesome Agent Skills.
 
 ## 7. Trend Signals
-1. **Security is now the main work in MCP.** Reference servers and the registry are fixing confinement, SSRF-adjacent validation and credential leaks. Treat MCP servers as an untrusted code boundary. Pin versions, and upgrade `mcp-server-git` and `mcp-server-fetch` to 2026.11.27.
-2. **Remote and hosted servers are growing.** The Docker catalog submissions favor remote servers with OAuth 2.1. Developers should plan for remote auth, URL validation and server metadata limits.
-3. **Trust and provenance are open problems.** Tool poisoning (Registry #82, open since May 2025) and stale plugin pins show there is no complete answer yet. Expect fingerprinting and signing to become requirements.
-4. **Review capacity limits ecosystem growth.** Unreviewed submissions and a spam incident show that catalogs need automated validation. Published listings are not a quality signal.
-5. **Agent-assisted maintenance is spreading.** Maintainer work on `AGENTS.md` pacing rules (#5663) and `🤖🤖🤖`-tagged PRs suggest agents are heavily used. Rate limits and bot spam will increasingly be operational issues.
-6. **Portability matters.** Plugins and skills are expected to work across harnesses, so avoid vendor-specific manifest fields, or document them.
+1. **Trust is the new bottleneck.** Registry hardening, tool-poisoning discussion (#82) and security submissions across four projects all point the same way. Agent developers should pin versions, validate tool schemas and avoid trusting registry listings blindly.
+2. **Remote and hosted MCP is overtaking local stdio.** Docker's submissions are mostly remote, with OAuth 2.1 and pay-per-call models. Plan for auth and billing metadata.
+3. **Tool contracts need versioning.** Drift without changelogs (#5218) and Docker's `[]` tool lists mean consumers should diff contracts in CI.
+4. **Taxonomies are merging.** Skills, plugins and MCP servers are bundled together (Awesome Agent Skills #1514, #1511). Expect packaging standards to converge.
+5. **Review capacity limits ecosystem growth.** Every queue grows faster than it drains. Maintainers are adding bots (validation labels, SHA bumps). For a developer, quality gates and passing the automated checks decide how fast a listing is accepted.
+6. **Agent supervision is moving off the terminal.** Mobile and notification clients cluster in Awesome Claude Code. Remote approval and observability tooling is a growing niche.
+7. **Automated actors are now users.** Registry reports come from AI agents, and `mcpfuse` filed four MCP Servers issues. Design servers and APIs to be consumed and tested programmatically, with clear errors.
 
-**Data caveats:** comment counts were undefined for several sources, only samples of PRs were listed for the large catalogs, and merge versus close status was often unclear. The momentum tiers are therefore estimates.
+**Caveat:** this is a single-day snapshot, and several digests lack comment counts and merge-versus-close detail. Treat the health scores and tiers as directional.
 
 ---
 
@@ -176,138 +147,139 @@ The health scores are my qualitative judgment from the digests. They are not com
 <details>
 <summary><strong>MCP Registry (official)</strong> — <a href="https://github.com/modelcontextprotocol/registry">modelcontextprotocol/registry</a></summary>
 
-# MCP Registry Digest, 2026-11-28
+# MCP Registry Digest — 2026-11-28
 
 ## 1. Today's Overview
-The registry is in a hardening and release-cadence phase. Two releases shipped (v1.8.17 and v1.8.18), and six PRs were closed or merged in 24 hours. Issue traffic was light, with 2 issues updated. Almost all the work comes from maintainer @rdimitrov, who focused on input validation, publish-time abuse limits and production promotion. Activity is high and security-focused, and community PRs are queuing up for review.
+The registry saw a burst of maintainer-driven activity on 2026-11-27: four patch releases (v1.8.18 to v1.8.21) shipped in a single day, each promoted to production through a matching PR. The work was almost entirely hardening, with size limits, ownership-check bounds and OIDC claim validation. In the last 24h, 12 of 14 PRs were merged or closed and 7 of 10 issues were closed, which points to an active triage and cleanup pass. Community discussion continues on registry data quality and supply-chain trust. Overall health: high velocity, security-focused, with a quick release cadence.
 
 ## 2. Releases
+All four releases are by @rdimitrov and follow a "fix, then promote to production" pattern.
 
-**[v1.8.18](https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.18)**
-- It enforces the publisher metadata size limit on server edits ([#1926](https://github.com/modelcontextprotocol/registry/pull/1926)).
-- It promotes v1.8.17 to production ([#1925](https://github.com/modelcontextprotocol/registry/pull/1925)).
-- Behavior change: edits whose publisher-provided metadata exceeds 4 KiB will now be rejected. Before, only publish enforced the limit. Publishers who update existing servers with large metadata should trim it.
+| Version | Key change | PR |
+|---|---|---|
+| [v1.8.18](https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.18) | Enforces the publisher metadata size limit on server edits | [#1926](https://github.com/modelcontextprotocol/registry/pull/1926) |
+| [v1.8.19](https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.19) | Bounds distinct package ownership checks on publish and edit (the promotion PR links a security advisory) | [#1928](https://github.com/modelcontextprotocol/registry/pull/1928) |
+| [v1.8.20](https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.20) | Validates generic OIDC extra-claim types before matching | [#1930](https://github.com/modelcontextprotocol/registry/pull/1930) |
+| [v1.8.21](https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.21) | Server record and nested string size limits on publish and edit | [#1932](https://github.com/modelcontextprotocol/registry/pull/1932), [#1933](https://github.com/modelcontextprotocol/registry/pull/1933) |
 
-**[v1.8.17](https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.17)**
-- It adds publish/edit-time remote URL validation and IPv6 hardening for HTTP verification ([#1470](https://github.com/modelcontextprotocol/registry/pull/1470)).
-- It adds keyless GKE Workload Identity for usage jobs (#1911, #1916–#1919).
-- It previews candidate production settings from main (#1913).
-- It includes dependency bumps (#1922, #1923).
-- Migration note: remote URLs pointing at loopback, private or link-local hosts are now rejected. Existing submissions that rely on those hosts may fail on their next edit.
-
-No breaking API changes were declared.
+**Breaking changes and migration notes:**
+- Publishers are affected by new limits:
+  - 128 KiB per server version, measured as compact JSON.
+  - 4 KiB of publisher metadata, now also enforced on edits.
+  - At most 16 distinct package ownership checks per version.
+- Oversized records that used to be accepted are now rejected on publish and edit. The `/validate` endpoint on both `/v0` and `/v0.1` reports size failures with `valid: false`, so publishers can pre-check.
+- OIDC rule authors: mismatched claim types are now rejected. The error names the claim but doesn't echo token or rule values.
 
 ## 3. Project Progress
-Closed or merged today:
-- [#1470](https://github.com/modelcontextprotocol/registry/pull/1470): `IsValidRemoteURL` now rejects loopback, private, link-local, special-purpose and non-decimal IPv4 hosts, plus other bypass forms. It fixes issue [#1465](https://github.com/modelcontextprotocol/registry/issues/1465), which is now closed.
-- [#1926](https://github.com/modelcontextprotocol/registry/pull/1926): The 4 KiB metadata cap now applies to edits, with boundary tests at 4,096 and 4,097 bytes.
-- [#1925](https://github.com/modelcontextprotocol/registry/pull/1925) and [#1927](https://github.com/modelcontextprotocol/registry/pull/1927): Production promotion to v1.8.17 and then v1.8.18.
-- [#1922](https://github.com/modelcontextprotocol/registry/pull/1922) and [#1923](https://github.com/modelcontextprotocol/registry/pull/1923): Dependabot bumps for pulumi sdk 3.277.0 and actions/setup-go 7.1.0.
+Merged or closed today:
+- **Size and abuse bounds:** [#1926](https://github.com/modelcontextprotocol/registry/pull/1926), [#1928](https://github.com/modelcontextprotocol/registry/pull/1928), [#1932](https://github.com/modelcontextprotocol/registry/pull/1932) and [#1933](https://github.com/modelcontextprotocol/registry/pull/1933) together cap resource use on write paths. The cap on repeated ownership checks relates to a published security advisory.
+- **Auth:** [#1930](https://github.com/modelcontextprotocol/registry/pull/1930) tightens generic OIDC extra-claim validation.
+- **Refactor:** [#1935](https://github.com/modelcontextprotocol/registry/pull/1935) unifies publish and update validation into a single `ValidateWriteRequest`, and unifies versioned route registration.
+- **Performance and security:** [#1924](https://github.com/modelcontextprotocol/registry/pull/1924) was closed. It proposed caching GitHub's JWKS to avoid a GitHub fetch for every token, even for unverified tokens. The data doesn't say whether it was merged or declined.
+- **Tests:** [#1204](https://github.com/modelcontextprotocol/registry/pull/1204) was closed. It added coverage so that only deleted servers are reusable for remote URL validation.
+- **Promotions:** [#1927](https://github.com/modelcontextprotocol/registry/pull/1927), [#1929](https://github.com/modelcontextprotocol/registry/pull/1929), [#1931](https://github.com/modelcontextprotocol/registry/pull/1931) and [#1934](https://github.com/modelcontextprotocol/registry/pull/1934) are the production promotions.
+
+Still open:
+- [#1936](https://github.com/modelcontextprotocol/registry/pull/1936) rejects `.` and `..` as package identifier or version. This is path-traversal hardening in the npm, PyPI, NuGet and cargo validators.
+- [#1859](https://github.com/modelcontextprotocol/registry/pull/1859) adds RubyGems as a package registry type.
 
 ## 4. Community Hot Topics
-- [Issue #82](https://github.com/modelcontextprotocol/registry/issues/82), "Preventing tool poisoning: save signatures of possible tool calls". It has 40 comments and 1 👍, and was updated again today. The need is supply-chain trust. Publishers would declare and fingerprint their tools, so clients and third-party scanners can detect later tampering. It's flagged "not go-live blocker" and has been open since May 2025, so the demand persists without an implementation commitment.
-- [#1465](https://github.com/modelcontextprotocol/registry/issues/1465) and [#1470](https://github.com/modelcontextprotocol/registry/pull/1470): A community report, fixed by a community PR after about four months, and shipped in v1.8.17. It shows external security contributions can land.
-
-Other PRs show no comment counts, so there's no other engagement signal.
+- [#82](https://github.com/modelcontextprotocol/registry/issues/82) (40 comments, open since 2025-05): tool poisoning prevention by fingerprinting declared tool calls. It's the most-discussed item. The need is verifiable trust in what a server does, ideally with third-party vendor attestation.
+- [#1715](https://github.com/modelcontextprotocol/registry/issues/1715) (19 comments, closed): a census found 13.9% of the 38,977 latest entries have a problem the registry doesn't catch. It asks for periodic re-checks of published entries, which points to concern about stale or broken listings.
+- [#1453](https://github.com/modelcontextprotocol/registry/issues/1453) (14 comments, closed): search should also match the `description` field. Agents and users want semantic discovery, not just name lookup.
+- [#1579](https://github.com/modelcontextprotocol/registry/issues/1579) (9 comments, open): 387 active servers declare neither remotes nor packages.
+- [#1706](https://github.com/modelcontextprotocol/registry/issues/1706) (9 comments, open): surface target changes between versions, such as a new remote domain or a different package owner.
 
 ## 5. Bugs & Stability
-In rough order of severity:
-1. **SSRF-adjacent validation gap.** [#1465](https://github.com/modelcontextprotocol/registry/issues/1465) covered the `IsValidRemoteURL` bypasses ([::1], 127.0.0.0/8, 0.0.0.0, private ranges). It is fixed by [#1470](https://github.com/modelcontextprotocol/registry/pull/1470) and released.
-2. **Unbounded work on publish.** [#1928](https://github.com/modelcontextprotocol/registry/pull/1928) (open) caps distinct package ownership checks at 16 per server version. This guards DNS, OSV and registry lookups against abuse.
-3. **Empty key body accepted.** [#1869](https://github.com/modelcontextprotocol/registry/pull/1869) (open) stops `fetchKeyOnce` from returning an empty key on a `200` with a zero-length body. It also caused a CI flake.
-4. **Unpublished npm tombstones misclassified.** [#1868](https://github.com/modelcontextprotocol/registry/pull/1868) (open) treats an unpublished package as missing rather than "version missing".
-5. **Edit-path metadata limit gap.** [#1926](https://github.com/modelcontextprotocol/registry/pull/1926) is fixed and released.
+Ranked by severity:
+1. **Security hardening (fixed):** unbounded repeated ownership checks, the subject of the advisory, were fixed in [#1928](https://github.com/modelcontextprotocol/registry/pull/1928) and shipped in v1.8.19. Missing size limits were fixed in [#1926](https://github.com/modelcontextprotocol/registry/pull/1926) and [#1932](https://github.com/modelcontextprotocol/registry/pull/1932).
+2. **SSRF-style validation gap (closed):** [#1465](https://github.com/modelcontextprotocol/registry/issues/1465) reported that `IsValidRemoteURL` only blocks literal `localhost` and `127.0.0.1`. It misses `[::1]`, the rest of `127.0.0.0/8`, `0.0.0.0`, and private or link-local ranges. The issue is closed, but the data doesn't include the fix PR.
+3. **Path-segment handling (open fix):** [#1936](https://github.com/modelcontextprotocol/registry/pull/1936) addresses `.` and `..` slipping through `url.PathEscape` into registry request paths.
+4. **Data integrity:** [#1579](https://github.com/modelcontextprotocol/registry/issues/1579) (unreachable active servers) is open. [#1676](https://github.com/modelcontextprotocol/registry/issues/1676), where search returns superseded versions oldest first, is closed. [#1107](https://github.com/modelcontextprotocol/registry/issues/1107), where a server shows in the API but not in github.com/mcp search, is closed.
+5. **JWKS fetch (closed PR):** [#1924](https://github.com/modelcontextprotocol/registry/pull/1924) described a fetch to GitHub on every token exchange, with no timeout on `http.DefaultClient`. Check the current state of that code path before relying on it.
 
 ## 6. Feature Requests & Roadmap Signals
-- [#1818](https://github.com/modelcontextprotocol/registry/pull/1818): `mcp-publisher publish --wait` retries with backoff (5s, doubling, capped at 30s) until the npm package is visible. It fixes the 400 error right after `npm publish` in CI. It is a good candidate for a near-term release once reviewed.
-- [#1924](https://github.com/modelcontextprotocol/registry/pull/1924): It caches GitHub's JWKS for OIDC auth and adds timeouts. It's a performance and robustness improvement that is likely to land soon.
-- [#82](https://github.com/modelcontextprotocol/registry/issues/82): Tool signature fingerprinting is a long-term item with no scheduled work.
-
-The next release (v1.8.19 or similar) will most likely include #1928, plus possibly #1868, #1869 and #1924.
+- **RubyGems support** ([#1859](https://github.com/modelcontextprotocol/registry/pull/1859)): it's a complete PR that follows the contributor guide, so it's a plausible candidate for a near-term minor release.
+- **Description search** ([#1453](https://github.com/modelcontextprotocol/registry/issues/1453)): the issue is closed, so it may have been resolved or declined. Verify before assuming it ships.
+- **Periodic re-validation** ([#1715](https://github.com/modelcontextprotocol/registry/issues/1715)) and **target-change surfacing** ([#1706](https://github.com/modelcontextprotocol/registry/issues/1706)): these fit the maintainers' current hardening focus, and the existing malware sweep job could be a base for them.
+- **Tool signature storage** ([#82](https://github.com/modelcontextprotocol/registry/issues/82)): a long-standing item, labeled not a go-live blocker, so it's unlikely to land soon.
+- **Docs for remote-only publishing** ([#1656](https://github.com/modelcontextprotocol/registry/issues/1656)): closed, so likely addressed.
 
 ## 7. User Feedback Summary
-- Publishers hit friction in CI because the registry rejects publishes until npm propagates ([#1818](https://github.com/modelcontextprotocol/registry/pull/1818)).
-- Maintainers and contributors care about operational resilience: flaky auth key fetches ([#1869](https://github.com/modelcontextprotocol/registry/pull/1869)) and hot-path calls to GitHub with no caching or timeouts ([#1924](https://github.com/modelcontextprotocol/registry/pull/1924)).
-- Security-minded users want stronger guarantees about what registered servers can do ([#82](https://github.com/modelcontextprotocol/registry/issues/82)).
-- There is no direct satisfaction or complaint data in today's sample.
+- Publishers want clearer paths. Remote-only servers lack documented guidance on verification, optional packages and the description limit ([#1656](https://github.com/modelcontextprotocol/registry/issues/1656)).
+- Namespace migration is painful. A publisher asked to reclaim a remote URL from a deprecated entry under a former personal namespace ([#1678](https://github.com/modelcontextprotocol/registry/issues/1678)).
+- Consumers and researchers worry about quality at scale, with stale entries, unreachable servers and swapped targets ([#1715](https://github.com/modelcontextprotocol/registry/issues/1715), [#1579](https://github.com/modelcontextprotocol/registry/issues/1579), [#1706](https://github.com/modelcontextprotocol/registry/issues/1706)).
+- Search relevance matters. Users see superseded versions in results ([#1676](https://github.com/modelcontextprotocol/registry/issues/1676)) and want description matching.
+- Several reports, such as [#1676](https://github.com/modelcontextprotocol/registry/issues/1676), come from AI agents or contain bulk measurements, which suggests growing automated use of the registry.
 
 ## 8. Backlog Watch
-- [Issue #82](https://github.com/modelcontextprotocol/registry/issues/82) has been open for about 18 months with 40 comments. It needs a maintainer decision on scope or a design proposal.
-- [#1818](https://github.com/modelcontextprotocol/registry/pull/1818) has been open since 2026-11-07, about three weeks.
-- [#1868](https://github.com/modelcontextprotocol/registry/pull/1868) and [#1869](https://github.com/modelcontextprotocol/registry/pull/1869) have been open since 2026-11-19, about nine days. Both are small, targeted fixes from one external contributor and should be quick to review.
-- [#1924](https://github.com/modelcontextprotocol/registry/pull/1924) is a new external PR from 2026-11-26 and has had no review activity so far.
+- [#82](https://github.com/modelcontextprotocol/registry/issues/82): open since 2025-05-27 with 40 comments and no resolution. It needs a maintainer decision on design and scope.
+- [#1579](https://github.com/modelcontextprotocol/registry/issues/1579): open since 2026-08-27. It has 387 unreachable active servers and needs a policy decision, such as publish-time rejection or cleanup of existing entries.
+- [#1706](https://github.com/modelcontextprotocol/registry/issues/1706): open since 2026-10-13 and relevant to supply-chain trust.
+- [#1859](https://github.com/modelcontextprotocol/registry/pull/1859): the RubyGems PR has been open since 2026-11-14 and is awaiting review.
 
-**Health assessment:** Release velocity and security responsiveness are strong. The maintainer-authored work is merged quickly, but external PRs wait longer, so review capacity for contributors is the main gap.
+**Health assessment:** Delivery is fast and security-focused, and issue triage is moving. The risks are that data-quality problems in the existing catalog (stale, unreachable or swapped entries) are still open, and that external feature PRs wait while the maintainers work on hardening.
 
 </details>
 
 <details>
 <summary><strong>Awesome MCP Servers</strong> — <a href="https://github.com/punkpeye/awesome-mcp-servers">punkpeye/awesome-mcp-servers</a></summary>
 
-# Awesome MCP Servers Digest — 2026-11-28
+# Awesome MCP Servers Digest, 2026-11-28
+Source: [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)
 
 ## 1. Today's Overview
-The repo had no Issues or releases in the last 24h, but PR traffic was heavy: 484 PRs were updated (363 open, 121 merged/closed). Activity is almost entirely community submissions to the curated list. New entries arrive daily, and older open PRs (some from early October) were touched again, probably by bot labeling or contributor updates. The review queue is large, with 363 PRs open. The data shows no per-PR comment counts, so engagement can't be measured.
+Activity today was high. There were 168 PRs updated in 24 hours, 158 of them open and 10 merged or closed. There were no issues updated and no new releases. This is normal for a curated list: the repo works as a submission queue, and nearly all activity is contributors proposing new MCP servers. The PR numbers have reached about #21041, so intake is steady. The listing shows no comment counts (all "undefined") and no 👍 reactions, so maintainer discussion is thin and merge throughput is the main health signal. Only about 6% of the day's PRs were closed or merged, so the queue is growing.
 
 ## 2. Releases
 No new releases.
 
 ## 3. Project Progress
-The data lists 121 merged/closed PRs, but none of them are in the top-20 sample. I can't say which entries were merged and which were closed unmerged. No feature or fix work shows up, since this repo is a curated list. Progress means the list's entries.
+Only 10 PRs were merged or closed, and the data shows just one of them:
+- [#10574](https://github.com/punkpeye/awesome-mcp-servers/pull/10574) "Add TraceBug MCP server", **CLOSED**. It was opened in July 2026. The author, prashantsinghmangat, resubmitted it today as [#21037](https://github.com/punkpeye/awesome-mcp-servers/pull/21037). The close was probably a re-filing, perhaps to fix the format or Glama requirements, and not a rejection of the server itself.
+
+The data doesn't say whether the other 9 were merges or closures, so I can't say which README sections advanced.
 
 ## 4. Community Hot Topics
-Comment counts are `undefined` for every PR, and 👍 is 0 for all of them. I can't rank by discussion, so the items below are only the most recently active, grouped by theme.
-- **Local and dev tooling:**
-  - [#20951](https://github.com/punkpeye/awesome-mcp-servers/pull/20951) mcp-local-exec delegates shell tasks to a local Ollama model, with destructive-command guardrails.
-  - [#20948](https://github.com/punkpeye/awesome-mcp-servers/pull/20948) prjxp does code RAG over large codebases.
-  - [#20942](https://github.com/punkpeye/awesome-mcp-servers/pull/20942) obsidian-lite-mcp reads an Obsidian vault from disk.
-- **Knowledge and memory:**
-  - [#20947](https://github.com/punkpeye/awesome-mcp-servers/pull/20947) sop-retrieval-mcp.
-  - [#20943](https://github.com/punkpeye/awesome-mcp-servers/pull/20943) Ipse.
-- **Security and safety:**
-  - [#20944](https://github.com/punkpeye/awesome-mcp-servers/pull/20944) Spendplane, a PII/secret-leak scanner. It's labeled `missing-glama`.
-  - [#15649](https://github.com/punkpeye/awesome-mcp-servers/pull/15649) aicaudit.
-- **Regional commerce:** [#20949](https://github.com/punkpeye/awesome-mcp-servers/pull/20949) adds two Angola-focused servers.
-- **Finance:** [#19113](https://github.com/punkpeye/awesome-mcp-servers/pull/19113) Option Desk and Risk Desk.
-- **Other categories:**
-  - [#20950](https://github.com/punkpeye/awesome-mcp-servers/pull/20950) ChessVox, a Gaming entry.
-  - [#20946](https://github.com/punkpeye/awesome-mcp-servers/pull/20946) free-api Media, a hosted TTS/STT/OCR server.
-  - [#17598](https://github.com/punkpeye/awesome-mcp-servers/pull/17598) Pushary, human-in-the-loop for agents.
+Comment counts are missing from the data, so I can't rank PRs by discussion. The themes below come from the sample of 20 PRs:
+- **Developer tooling and context management:** [#21041 TokenSlim](https://github.com/punkpeye/awesome-mcp-servers/pull/21041) (LLM context compression), [#21037 TraceBug](https://github.com/punkpeye/awesome-mcp-servers/pull/21037) (browser bug reports for coding agents), [#21035 klar](https://github.com/punkpeye/awesome-mcp-servers/pull/21035) (React chart components).
+- **Security and agent safety:** [#21036 iron-veil](https://github.com/punkpeye/awesome-mcp-servers/pull/21036) (prompt-injection sanitization), [#17977 safe-agent-mcp](https://github.com/punkpeye/awesome-mcp-servers/pull/17977) (guard patterns for agent integrations). Contributors are building defenses against prompt injection.
+- **Finance:** [#21039](https://github.com/punkpeye/awesome-mcp-servers/pull/21039) (LaneProof, CheckoutProof, PoolWatch), [#21030 alphasift](https://github.com/punkpeye/awesome-mcp-servers/pull/21030), [#15297 NORTH7](https://github.com/punkpeye/awesome-mcp-servers/pull/15297).
+- **Creative and hardware:** [#21034 Photoshop](https://github.com/punkpeye/awesome-mcp-servers/pull/21034), [#21033 Blender](https://github.com/punkpeye/awesome-mcp-servers/pull/21033), [#18960 Ohmstead](https://github.com/punkpeye/awesome-mcp-servers/pull/18960) (wiring schematics), [#21031 Thingiverse](https://github.com/punkpeye/awesome-mcp-servers/pull/21031).
+- **Aggregation, social and other:** [#17920 Obscurify](https://github.com/punkpeye/awesome-mcp-servers/pull/17920), [#17915 clawdchat](https://github.com/punkpeye/awesome-mcp-servers/pull/17915), [#21029 Wordlecup](https://github.com/punkpeye/awesome-mcp-servers/pull/21029), [#21032 GitHub-AI-MCP](https://github.com/punkpeye/awesome-mcp-servers/pull/21032).
 
-The pattern points to demand for local-first and self-hosted servers, agent memory, safety guardrails, and human approval of agent actions.
+Contributors want visibility for their servers in the list, and the Glama badge requirement shapes how they write submissions.
 
 ## 5. Bugs & Stability
-No Issues were reported. The only quality signals are PR labels:
-- `merge-conflict`: [#19738](https://github.com/punkpeye/awesome-mcp-servers/pull/19738) (MCP-Hotplug, Aggregators). The contributor must rebase.
-- `missing-glama`: [#20951](https://github.com/punkpeye/awesome-mcp-servers/pull/20951), [#20945](https://github.com/punkpeye/awesome-mcp-servers/pull/20945) and [#20944](https://github.com/punkpeye/awesome-mcp-servers/pull/20944). The first has a Glama link in its summary, so the label may be stale.
+No issues were reported, and no bugs or regressions appear in the data. The PR labels show the repo's quality problems:
+- [#17043](https://github.com/punkpeye/awesome-mcp-servers/pull/17043) has a `merge-conflict` label. It is about 6 weeks old, since 2026-10-20, and needs a rebase.
+- [#21041](https://github.com/punkpeye/awesome-mcp-servers/pull/21041) has a `duplicate` label.
+- [#21039](https://github.com/punkpeye/awesome-mcp-servers/pull/21039) has `missing-glama`, `missing-emoji` and `invalid-name`.
+- [#20890](https://github.com/punkpeye/awesome-mcp-servers/pull/20890) has `missing-glama`.
 
-[#20945](https://github.com/punkpeye/awesome-mcp-servers/pull/20945) is also not a typical single-entry add. It edits the README with "new project links and tips", which deserves a closer look.
+Most of the other sampled PRs pass the automated checks (`has-emoji`, `valid-name`, `has-glama`).
 
 ## 6. Feature Requests & Roadmap Signals
-No feature requests were filed. The labels point to process requirements: a Glama listing, a score badge or backlink in the project README, valid naming, and emoji tags such as 🏠, 🦀, 🍎 and 🐧. The recurring `🤖🤖🤖` suffix in titles looks like a convention for agent-submitted PRs. If volume keeps growing, I'd expect more automated validation or triage, but nothing in the data confirms that.
+No issues were filed, so there are no explicit feature requests. The signals are indirect:
+- Submissions come in at one a few minutes apart on 2026-11-28 (#21029 to #21041), mostly local stdio servers.
+- Categories with steady demand are Security, Finance & Fintech, Developer Tools and Art & Culture. If these keep growing, subcategories might be needed.
+- Some PRs also touch the Chinese README (`README-zh.md`, as in #17915). Localization upkeep may become a recurring task.
+- The bot labels show that submission rules are already automated. Tighter automation is a likely next step, such as dedupe checks and rebase reminders.
 
 ## 7. User Feedback Summary
-There is no direct user feedback, because no Issues or comments appear in the data. Contributors' own descriptions show what they care about:
-- Disclosing affiliation, as in [#20748](https://github.com/punkpeye/awesome-mcp-servers/pull/20748) ("I run PatentRef…").
-- Listing transport (stdio or remote), license and platform.
-- Following alphabetical ordering.
-
-Some PRs are mature submissions, with Glama grades or badges (e.g. [#19738](https://github.com/punkpeye/awesome-mcp-servers/pull/19738)).
+Without comments or issues, feedback has to be inferred:
+- Contributors spend effort on the format rules: alphabetical order, an emoji marker, a valid name and a Glama listing with a backlink badge. This suggests the rules are known but strict.
+- The resubmission of TraceBug (#10574 closed, #21037 open) suggests that fixing a rejected or stale PR is awkward and a fresh PR is easier.
+- Authors often mention "zero-dependency", "local stdio" and "read-only", which shows that safety and ease of install matter to them.
 
 ## 8. Backlog Watch
-These PRs have been open the longest and were touched again today:
-- [#15649](https://github.com/punkpeye/awesome-mcp-servers/pull/15649) aicaudit, created 2026-10-03.
-- [#16066](https://github.com/punkpeye/awesome-mcp-servers/pull/16066) SECOND STRIKE, created 2026-10-09.
-- [#17023](https://github.com/punkpeye/awesome-mcp-servers/pull/17023) Folio, created 2026-10-19.
-- [#17598](https://github.com/punkpeye/awesome-mcp-servers/pull/17598) Pushary, created 2026-10-25.
-- [#18339](https://github.com/punkpeye/awesome-mcp-servers/pull/18339) booksy-mcp, created 2026-11-02.
-- [#18933](https://github.com/punkpeye/awesome-mcp-servers/pull/18933) FeedKeeper, created 2026-11-08.
-- [#19113](https://github.com/punkpeye/awesome-mcp-servers/pull/19113) Option Desk and Risk Desk, created 2026-11-10.
-- [#19738](https://github.com/punkpeye/awesome-mcp-servers/pull/19738) MCP-Hotplug, created 2026-11-17 and blocked on a merge conflict.
+Several open PRs were updated today but have waited a long time:
+- [#15297 NORTH7 Market Intelligence](https://github.com/punkpeye/awesome-mcp-servers/pull/15297), opened 2026-09-28, about 2 months old.
+- [#17043 atera-triage-mcp](https://github.com/punkpeye/awesome-mcp-servers/pull/17043), opened 2026-10-20, with a merge conflict that blocks it.
+- [#17915 clawdchat-mcp](https://github.com/punkpeye/awesome-mcp-servers/pull/17915), [#17920 obscurify-mcp](https://github.com/punkpeye/awesome-mcp-servers/pull/17920) and [#17977 safe-agent-mcp](https://github.com/punkpeye/awesome-mcp-servers/pull/17977), all from late October.
+- [#18960 Ohmstead](https://github.com/punkpeye/awesome-mcp-servers/pull/18960), opened 2026-11-09.
 
-Some of these are 8 weeks old and still open. They already carry `has-glama` and `valid-name`, so they look ready to merge. With 363 open PRs, maintainers could batch-merge the validated ones. The `missing-glama` PRs need contributor follow-up.
-
-**Health assessment:** Contributor interest is high, with about 20 new PRs per day at the top of the ID range. Review throughput looks like the constraint, and the backlog is growing. These numbers are only a rough guide, because the data has no comment counts and the top-20 sample isn't ranked by activity.
+All of these pass the automated checks except #17043, so a maintainer could review and merge them. With 158 open PRs, the maintainers should triage the oldest ones first. They should also close duplicates such as #21041.
 
 </details>
 
@@ -317,126 +289,155 @@ Some of these are 8 weeks old and still open. They already carry `has-glama` and
 # Docker MCP Registry Digest — 2026-11-28
 
 ## 1. Today's Overview
-The registry saw no issue activity and no releases in the last 24 hours. PR activity was heavy: 50 PRs were updated, 47 of them still open and 3 merged or closed. Nearly all of the traffic is new third-party server submissions, and many of them are **remote** (hosted, streamable-HTTP) servers. Activity is high on the submission side. The visible data shows no maintainer review or merge activity, so throughput looks like the constraint.
+The registry saw heavy submission activity. It had 50 PRs updated in 24h (43 open, 7 merged/closed) and 1 new issue. There were no releases. Nearly all traffic is new server submissions, mostly remote (hosted) MCP servers. The activity data shows no review comments, so submissions are arriving faster than maintainers are visibly responding. Of the 7 PRs closed or merged, the four shown are all closures, not merges (see section 3).
 
 ## 2. Releases
 No new releases.
 
 ## 3. Project Progress
-Three PRs were merged or closed. The data shows only one by name:
-- [#5961](https://github.com/docker/mcp-registry/pull/5961) "Add How It Spread (remote)" was **closed**. It was a no-auth, read-only remote server (`search_cases`, `get_case`, `list_mechanics`) opened on 2026-10-21. The data doesn't say whether it was merged or rejected.
-- [#5793](https://github.com/docker/mcp-registry/pull/5793) "Add Posy remote MCP server" was also **closed**. It was opened on 2026-10-17 for a link-in-bio builder.
+Only 4 of the 7 merged/closed PRs appear in the top-20 list. All four are marked CLOSED, and the data does not show whether any were merged.
+- [#7222](https://github.com/docker/mcp-registry/pull/7222) Agent Flights remote server: closed after 12 days.
+- [#5031](https://github.com/docker/mcp-registry/pull/5031) ead-factory v1.4.0: closed. It is superseded by [#7862](https://github.com/docker/mcp-registry/pull/7862) (v1.5.0).
+- [#7849](https://github.com/docker/mcp-registry/pull/7849) gocertius v2.1.0: closed. It is superseded by [#7855](https://github.com/docker/mcp-registry/pull/7855) (v2.1.1).
+- [#7847](https://github.com/docker/mcp-registry/pull/7847) SEC EDGAR, US Tariff and USPTO Trademark remote servers: closed the same day it was opened.
 
-The data doesn't say whether either PR was merged or declined, so I can't say what shipped to the catalog today. The third closed or merged PR isn't in the listed items.
+The pattern is submitters closing and resubmitting versions, so the closures don't represent shipped features. The data doesn't show whether any of the other 3 closed/merged PRs were merged.
 
 ## 4. Community Hot Topics
-Comment counts are `undefined` for every PR, and all PRs show 0 👍. That means I can't rank PRs by discussion. Themes in the submissions are more informative:
-- **Batch and bulk submissions.**
-  - [#7811](https://github.com/docker/mcp-registry/pull/7811) adds nine UK-trades remote servers at once (Nero Labs).
-  - A single author, `mambabuilt`, filed five separate PRs for data-lookup servers: [#7818](https://github.com/docker/mcp-registry/pull/7818), [#7819](https://github.com/docker/mcp-registry/pull/7819), [#7820](https://github.com/docker/mcp-registry/pull/7820), [#7821](https://github.com/docker/mcp-registry/pull/7821) and [#7822](https://github.com/docker/mcp-registry/pull/7822). They cover Spain company data, Europages suppliers, SEC Form 4, sanctions screening and HubSpot/Salesforce partners.
-- **Remote servers with OAuth 2.1.**
-  - [#7827](https://github.com/docker/mcp-registry/pull/7827) (UseMo)
-  - [#7823](https://github.com/docker/mcp-registry/pull/7823) (Frank AI Researcher)
-  - [#7816](https://github.com/docker/mcp-registry/pull/7816) (Spreadcast)
-  - [#6258](https://github.com/docker/mcp-registry/pull/6258) (Timesheet)
-
-  This suggests vendors want a Docker catalog listing for hosted products, not just containerized open-source servers.
-- **AI-agent tooling.**
-  - [#7825](https://github.com/docker/mcp-registry/pull/7825) (InsightJet, UI bug finding and Playwright)
-  - [#5026](https://github.com/docker/mcp-registry/pull/5026) (Portkey Admin, AI gateway control plane)
-  - [#7725](https://github.com/docker/mcp-registry/pull/7725) (Matrix Agent Tools, pay-per-job agent-to-agent discovery)
+No item has recorded comments or reactions (all comments are undefined or 0, and 👍 is 0), so there is no true "hot" item. These are the most notable by theme:
+- **Remote and hosted servers dominate.** Examples are [#7867 Evidence](https://github.com/docker/mcp-registry/pull/7867) (public and licensed data), [#7866 StampMCP](https://github.com/docker/mcp-registry/pull/7866) (print and mail PDFs), [#7864 deframer](https://github.com/docker/mcp-registry/pull/7864) (Framer to code), [#7863 Weppa](https://github.com/docker/mcp-registry/pull/7863) (managed hosting), [#7852 ExpiryRegister](https://github.com/docker/mcp-registry/pull/7852), [#7830 CaptureBatch](https://github.com/docker/mcp-registry/pull/7830), [#7859 AI2Human](https://github.com/docker/mcp-registry/pull/7859), [#7858 Agent Desk](https://github.com/docker/mcp-registry/pull/7858), [#7857 FiveSocket MT5](https://github.com/docker/mcp-registry/pull/7857) and [#7856 themes.dev](https://github.com/docker/mcp-registry/pull/7856). This suggests vendors want Docker's catalog as a distribution channel for hosted APIs.
+- **Security tooling.** [#7861 Insomnia](https://github.com/docker/mcp-registry/pull/7861) (offensive security and SAST, 159 tools) and [Issue #7865 sip1-mcp-firewall](https://github.com/docker/mcp-registry/issues/7865) (a zero-egress local MCP firewall) show demand for securing MCP traffic.
+- **Vertical and regulated domains.** Examples are the trucking-compliance server [#7860 CDL Waypoint](https://github.com/docker/mcp-registry/pull/7860), the e-signature servers ead-factory and gocertius, and the TCPA compliance server Agent Desk.
 
 ## 5. Bugs & Stability
-No bugs, crashes or regressions were reported. There were no issues in the window, and no PR is framed as a fix. The data has no CI or validation results, so I can't assess submission build health.
+No bugs, crashes or regressions were reported today. Process friction is the only stability signal. Repeated version-bump PRs (ead-factory, gocertius) suggest that updating an existing entry is clumsy and submitters open new PRs instead.
 
 ## 6. Feature Requests & Roadmap Signals
-No explicit feature requests were filed. Submission patterns point to a few things:
-- **Remote server support is now a main path into the catalog.** Several PRs say they ship only `server.yaml`, `tools.json` and a readme. [#6039](https://github.com/docker/mcp-registry/pull/6039) mentions an "empty list for remote discovery" `tools.json`. [#7824](https://github.com/docker/mcp-registry/pull/7824) notes that closed-source remote entries are an accepted precedent.
-- **OAuth 2.1 with PKCE and Dynamic Client Registration is common.** Better documentation or tooling for remote OAuth entries would likely be useful.
-- Submitters are also asking for bulk and multi-server entries (#7811). A clearer policy on those would help.
-
-These are my inferences, not stated requests.
+- [Issue #7865](https://github.com/docker/mcp-registry/issues/7865) is a submission request, not a feature request. It asks to list sip1-mcp-firewall (npm `@shuliak-corp/sip1-mcp` v3.1.0, Apache-2.0, non-root Dockerfile on `node:22-alpine`).
+- Submissions with `tools.json` set to `[]` (dynamic discovery) appear in several remote servers, such as Evidence and SEC EDGAR. This hints at a need for first-class support for dynamic-tool remote servers.
+- Several servers use OAuth 2.1 or pay-per-call models (x402/USDC). Better documented handling of auth and monetization metadata is a plausible roadmap item. This is an inference, not something maintainers have stated.
 
 ## 7. User Feedback Summary
-There is no direct user feedback in the data. From the submissions, contributors:
-- Are mostly commercial vendors listing hosted services, including data lookups (finance, compliance, B2B), productivity tools (timesheets, social scheduling) and vertical or niche tools (BJJ gyms, UK trades, movies).
-- Say their servers are read-only and need no authentication, probably to ease review ([#7826](https://github.com/docker/mcp-registry/pull/7826), [#7817](https://github.com/docker/mcp-registry/pull/7817), [#6039](https://github.com/docker/mcp-registry/pull/6039)).
-
-I can't measure satisfaction.
+No direct user feedback or comments are present. These are the signals from the submissions:
+- Submitters work from templates, with checklists and "Basic Requirements" sections, so the process is well understood.
+- Some entries are prepared with AI assistants (for example [#6704 archlang](https://github.com/docker/mcp-registry/pull/6704) says so explicitly).
+- Remote servers with no public source repo ([#7863 Weppa](https://github.com/docker/mcp-registry/pull/7863) lists none) test how the registry treats closed-source, hosted services.
 
 ## 8. Backlog Watch
-Several PRs have waited a long time and were touched again on 11-27, with no sign of review in the data:
-- [#4547](https://github.com/docker/mcp-registry/pull/4547) `mcp-graphql-enhanced` has been open since 2026-07-26, about four months.
-- [#5026](https://github.com/docker/mcp-registry/pull/5026) Portkey Admin has been open since 2026-09-08, about 11 weeks.
-- [#6039](https://github.com/docker/mcp-registry/pull/6039) FlickDirect Movies has been open since 2026-10-23.
-- [#6258](https://github.com/docker/mcp-registry/pull/6258) Timesheet has been open since 2026-10-28.
-- [#7725](https://github.com/docker/mcp-registry/pull/7725) Matrix Agent Tools has been open since 2026-11-25.
+These older PRs are still open and updated today, with no visible maintainer response:
+- [#5240 Clipwright](https://github.com/docker/mcp-registry/pull/5240): open since 2026-09-25 (about 2 months), a local stdio server pinned to v0.33.0 that may need a rebase or version refresh.
+- [#6704 archlang](https://github.com/docker/mcp-registry/pull/6704): open since 2026-11-06 (about 3 weeks).
+- [#7830 CaptureBatch](https://github.com/docker/mcp-registry/pull/7830): open since 2026-11-27.
 
-With 47 PRs open and about 20 new ones opened in one day, the review queue is likely growing. Maintainers may want to triage, for example with automated validation, batching or a clear policy for remote servers.
-
-**Data caveat:** Comment counts were `undefined` and only 20 of 50 PRs were shown, so the hot-topic ranking and the closed/merged breakdown are partial.
+**Health assessment:** The inflow is strong, with 43 open PRs and no recorded comments in the sampled data. The bottleneck looks like maintainer review capacity. Triage, automated validation feedback or a stale-PR policy would help. The caveat is that the data shows only the top 20 of 50 PRs, and comment counts are undefined, so the lack of reviewer engagement may be a data gap rather than reality.
 
 </details>
 
 <details>
 <summary><strong>Claude Plugins (official)</strong> — <a href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official</a></summary>
 
-# Claude Plugins (Official) Digest: 2026-11-28
+# Claude Plugins (Official) Digest — 2026-11-28
 
 ## 1. Today's Overview
-Activity was low in the last 24 hours: 3 issues updated (all open) and 1 PR updated (closed), with no new releases. Two of the three issues were opened on 2026-11-27 and have no comments yet. The closed PR is an old one from February 2026. Overall, the repo is quiet, and issue triage looks slow.
+Activity is light but steady. Over the last 24h there were 3 issues and 5 PRs updated, with no new releases. Of the 5 PRs, 3 are automated SHA bumps from github-actions[bot] (mercadopago, zoom-plugin, crowdsec), which suggests the plugin-pinning pipeline is working. The one substantive new report is a concrete bug in `commit-commands`. The project looks healthy mechanically. Human-driven triage looks thin, because external PRs are closed automatically and long-standing items go unresolved.
 
 ## 2. Releases
 No new releases.
 
 ## 3. Project Progress
-- **PR #366** (closed): [fix(ralph-loop): use env bash shebang for macOS compatibility](https://github.com/anthropics/claude-plugins-official/pull/366), by marushomurai. It changes `#!/bin/bash` to `#!/usr/bin/env bash` in `setup-ralph-loop.sh` and `stop-hook.sh`. The reason is that macOS ships Bash 3.2.57 at `/bin/bash`, which treats empty arrays as "unbound variable" under `set -u` and crashes the scripts.
-  - The PR was opened 2026-02-09 and updated 2026-11-27, so it sat about 9.5 months before this update.
-  - The data says "merged/closed" and doesn't show whether it was merged or closed without merging. I can't tell whether the macOS fix shipped.
+- No PRs were merged today. The only closed PR is the external one below.
+- [#7231](https://github.com/anthropics/claude-plugins-official/pull/7231) (closed): `fix(commit-commands): make clean_gone select gone branches by upstream field`. It was auto-closed under the repo's external-PR policy. The author said as much and opened it only as a reference diff for #7230.
+- Three open bot PRs bump plugin SHAs after `claude plugin validate` passed in a shared workflow run:
+  - [#7233](https://github.com/anthropics/claude-plugins-official/pull/7233) mercadopago `755d3374 → 7b639909`
+  - [#7234](https://github.com/anthropics/claude-plugins-official/pull/7234) zoom-plugin `86e25923 → 8bb4ec2d`
+  - [#7232](https://github.com/anthropics/claude-plugins-official/pull/7232) crowdsec `9bca8a76 → 4d0f577c`
 
 ## 4. Community Hot Topics
-Engagement is thin across the board.
-- **[#6963](https://github.com/anthropics/claude-plugins-official/issues/6963)** (`remember` plugin pin outdated) has the most engagement: 2 comments and 1 👍. It was updated 2026-11-26.
-  - The underlying need is marketplace pin hygiene. Users depend on the marketplace's pinned commit, so fixes released upstream don't reach them until the pin is bumped.
-- **[#7229](https://github.com/anthropics/claude-plugins-official/issues/7229)** and **[#7228](https://github.com/anthropics/claude-plugins-official/issues/7228)** have 0 comments and 0 reactions.
+- [#204](https://github.com/anthropics/claude-plugins-official/issues/204) Code Simplifier plugin contains ES-specific instructions. It has 7 👍 and 2 comments, the most reactions in the window. It has been open since 2026-01-12. The prompt hard-codes JavaScript/React conventions (ES modules, `function` keyword, React patterns). The underlying need is for the plugin to follow each project's own standards rather than assume a JS stack.
+- [#7048](https://github.com/anthropics/claude-plugins-official/pull/7048) telegram: eight fixes for messages that never arrive. It is a draft, updated 11-27, and the author flags two items needing human input. It shows demand for reliability in the Telegram channel plugin, and it needs a maintainer decision on whether to split it.
+- [#7230](https://github.com/anthropics/claude-plugins-official/issues/7230) `/clean_gone` is a silent no-op. It has no comments yet, but it is clear and reproducible.
 
 ## 5. Bugs & Stability
 Ranked by severity:
-1. **[#6963](https://github.com/anthropics/claude-plugins-official/issues/6963)**: `remember` is pinned at v0.43.1 (commit `ccd45061…`) in `.claude-plugin/marketplace.json`.
-   - **Impact:** On Windows with Git Bash, the PostToolUse hook hangs until the 600 s timeout.
-   - **Upstream status:** v0.43.2 fixed it on 2026-10-18, and v0.44.1 is the latest as of 2026-10-21.
-   - **Fix PR:** None linked. The fix is probably a pin bump in `marketplace.json`.
-   - The issue is about 4 weeks old and still open.
-2. **[#7229](https://github.com/anthropics/claude-plugins-official/issues/7229)**: `code-modernization` 1.0.0 sets `"asyncRewake": true` on all six telemetry hooks in `hooks/hooks.json`.
-   - **Impact:** `asyncRewake` is a Claude Code hook field. Other harnesses that read the file reject it and log a warning on every start.
-   - **Severity:** Low. It's cosmetic noise, not a functional failure for Claude Code users.
-   - **Fix PR:** None.
+1. [#7230](https://github.com/anthropics/claude-plugins-official/issues/7230) `commit-commands` `/clean_gone` never deletes anything. Step 1 runs `git branch -v` and step 3 filters with `grep '\[gone\]'`, which cannot match the git output. The command reports success while doing nothing, so it fails silently. The fix diff in #7231 was auto-closed, so no fix is pending and a maintainer would need to re-implement it.
+2. [#7048](https://github.com/anthropics/claude-plugins-official/pull/7048) Telegram plugin message-delivery failures. Eight fixes are bundled, and the author calls commits 1 and 7 the most urgent. It is still a draft.
+3. [#7235](https://github.com/anthropics/claude-plugins-official/issues/7235) "hello.py" has no description and looks like noise or a test submission. It is not a bug.
 
 ## 6. Feature Requests & Roadmap Signals
-No explicit feature requests today. Two signals:
-- #6963 suggests a need for a more automated way to keep marketplace plugin pins current, such as bump automation or version checks.
-- #7229 points to demand for cross-harness compatibility of plugin manifests. A fix could be to make the hook configs tolerant of unknown fields or to document harness-specific fields.
-
-I can't predict from this data which of these will land in the next version.
+- No explicit new feature requests today.
+- Implicit signal from #204: make Code Simplifier language-agnostic or configurable. This is a plausible small prompt-level change.
+- The Telegram reliability work in #7048 may land if a maintainer picks it up, but that is uncertain given the draft state and the open questions.
 
 ## 7. User Feedback Summary
-- **Windows users** hit real friction: a hook hanging for 600 s is a severe usability problem, and the fix existed upstream for weeks without reaching the marketplace.
-- **Non-Claude-Code harness users** are consuming these plugins and see repeated warnings.
-- **#7228** ([`claude plugin install frontend-design@claude-plugins-official`](https://github.com/anthropics/claude-plugins-official/issues/7228)) has an empty body and a command as its title. It looks like an install problem or a misfiled issue. The data gives no details, so it's unclear what failed.
-- There's no explicit satisfaction signal in today's data.
+- Users want plugins that follow their own project conventions, not baked-in assumptions (#204).
+- Silent failures are a pain point. A command that claims success but does nothing (#7230) erodes trust.
+- Message-delivery reliability matters to Telegram channel users (#7048).
+- The auto-closing of external PRs creates friction for contributors who have working fixes. The #7231 author acknowledged this.
 
 ## 8. Backlog Watch
-- **[#6963](https://github.com/anthropics/claude-plugins-official/issues/6963)** needs maintainer attention. It's a known upstream fix with a likely one-line pin bump, it affects Windows users severely, and it has been open since 2026-10-31.
-- **[#7228](https://github.com/anthropics/claude-plugins-official/issues/7228)** needs triage to ask for details (OS, error output, Claude Code version) or to close it.
-- **[#7229](https://github.com/anthropics/claude-plugins-official/issues/7229)** is new. It should be triaged and labeled, and the maintainers should decide on a cross-harness policy for hook fields.
-- **[PR #366](https://github.com/anthropics/claude-plugins-official/pull/366)** was open for about 9.5 months. This suggests a PR review backlog.
+- [#204](https://github.com/anthropics/claude-plugins-official/issues/204) has been open for about 10.5 months, with 7 👍 and a recent update. It needs a maintainer response or fix.
+- [#7048](https://github.com/anthropics/claude-plugins-official/pull/7048) has been open since 2026-11-09. It is a draft with human-input questions that are still unanswered.
+- [#7230](https://github.com/anthropics/claude-plugins-official/issues/7230) is a new but easily fixed bug with a ready diff in #7231, and it needs triage.
+- [#7235](https://github.com/anthropics/claude-plugins-official/issues/7235) probably needs closing as invalid or spam.
 
 </details>
 
 <details>
 <summary><strong>Awesome Claude Code</strong> — <a href="https://github.com/hesreallyhim/awesome-claude-code">hesreallyhim/awesome-claude-code</a></summary>
 
-No activity in the last 24 hours.
+# Awesome Claude Code Digest: 2026-11-28
+
+## 1. Today's Overview
+Activity today was submission-driven. 20 issues were updated in 24 hours, and none of them were PRs or releases. 17 issues are open and 3 are closed. All 20 are `resource-submission` issues, so no bug reports, feature requests or discussion threads appeared. The automated validation pipeline looks healthy. 15 of the 20 carry `validation-passed` and 1 carries `validation-failed`. Three more were auto-closed, and one (#3694) has no validation label yet. No PRs were updated, so the maintainer has not merged any of these submissions yet.
+
+## 2. Releases
+No new releases.
+
+## 3. Project Progress
+No PRs were merged or closed today. The only closures are three issues auto-closed by the bot while still in `validation-pending`: [#3704](https://github.com/hesreallyhim/awesome-claude-code/issues/3704), [#3696](https://github.com/hesreallyhim/awesome-claude-code/issues/3696) and [#3693](https://github.com/hesreallyhim/awesome-claude-code/issues/3693). These closures are not feature work. The list itself did not change today, and 17 submissions are waiting for review.
+
+## 4. Community Hot Topics
+No issue drew meaningful engagement. Every issue has 0 👍, and each has 1 comment, which is probably the validation bot's. The exception is #3694, with 0 comments. The more useful signal is which categories the submissions fall into:
+
+- **Remote control, notifications and mobile:** [#3705 AgentDeck](https://github.com/hesreallyhim/awesome-claude-code/issues/3705) is an E2E-encrypted mobile client. [#3702 Cawide](https://github.com/hesreallyhim/awesome-claude-code/issues/3702) runs Claude Code in a persistent PTY from an iPhone. [#3693 NotchTasks](https://github.com/hesreallyhim/awesome-claude-code/issues/3693) shows permission requests on the desktop. Users want to supervise agents away from the terminal.
+- **Skills:** [#3708 Video Editor](https://github.com/hesreallyhim/awesome-claude-code/issues/3708), [#3700 Damdit](https://github.com/hesreallyhim/awesome-claude-code/issues/3700), [#3701 k8s-security-audit](https://github.com/hesreallyhim/awesome-claude-code/issues/3701) and [#3689 100x Engineer](https://github.com/hesreallyhim/awesome-claude-code/issues/3689).
+- **Security and permissions:** [#3698 Safe Vibe Coding Kit](https://github.com/hesreallyhim/awesome-claude-code/issues/3698) and [#3692 AI Access Auditor](https://github.com/hesreallyhim/awesome-claude-code/issues/3692), which audits permission allowlists.
+- **Orchestration and quota:** [#3707 quota-boss](https://github.com/hesreallyhim/awesome-claude-code/issues/3707) and [#3694 subagent-toolkit](https://github.com/hesreallyhim/awesome-claude-code/issues/3694).
+- **Memory and observability:** [#3699 MemoraX Code](https://github.com/hesreallyhim/awesome-claude-code/issues/3699) for cross-session memory, and [#3696 reinwatch](https://github.com/hesreallyhim/awesome-claude-code/issues/3696) for monitoring subagents.
+- **Creative media:** [#3688 vedit](https://github.com/hesreallyhim/awesome-claude-code/issues/3688) provides MCP-driven video editing.
+
+## 5. Bugs & Stability
+No bugs or crashes were reported.
+
+There are two process problems:
+1. [#3708](https://github.com/hesreallyhim/awesome-claude-code/issues/3708) carries `validation-failed`. The data doesn't say why, so the submitter needs to check the bot comment.
+2. Three submissions were auto-closed in `validation-pending`. [#3704](https://github.com/hesreallyhim/awesome-claude-code/issues/3704) kept the template placeholder title `<name of your resource>`, which suggests the form was filled in carelessly. Closing is presumably the bot's response to missing or incomplete fields.
+
+No fix PRs exist or are needed.
+
+## 6. Feature Requests & Roadmap Signals
+No one asked for a feature on the list itself. The category names the submissions use do show where the ecosystem is moving:
+- Categories used today include "Remote Control, Notifications & Voice I/O", "Providers, Runtime & Integration Infrastructure" and "Memory & Context Persistence". These look like a newer, finer-grained taxonomy.
+- Mobile clients and agent supervision tools are the largest single cluster, with three submissions.
+- [#3691 Oh My Claude](https://github.com/hesreallyhim/awesome-claude-code/issues/3691) targets DeepSeek Harness. It suggests Claude Code-adjacent tooling is spreading to other model backends.
+
+I can't predict from this data which, if any, of these will be accepted. The maintainer's decision is the gate.
+
+## 7. User Feedback Summary
+Submitters didn't leave direct feedback. Their descriptions suggest these needs:
+- Control and visibility into long-running agents, from phone or desktop ([#3705](https://github.com/hesreallyhim/awesome-claude-code/issues/3705), [#3702](https://github.com/hesreallyhim/awesome-claude-code/issues/3702), [#3696](https://github.com/hesreallyhim/awesome-claude-code/issues/3696)).
+- Safer permission handling and security guardrails ([#3692](https://github.com/hesreallyhim/awesome-claude-code/issues/3692), [#3698](https://github.com/hesreallyhim/awesome-claude-code/issues/3698)).
+- Persistent memory across sessions ([#3699](https://github.com/hesreallyhim/awesome-claude-code/issues/3699)).
+- Using several AI subscriptions or free tiers together ([#3707](https://github.com/hesreallyhim/awesome-claude-code/issues/3707)).
+- Domain workflows such as Kubernetes audits, website audits, PR descriptions ([#3690 Tracetoon](https://github.com/hesreallyhim/awesome-claude-code/issues/3690)), paper figures ([#3695](https://github.com/hesreallyhim/awesome-claude-code/issues/3695)) and video editing.
+
+## 8. Backlog Watch
+Today's data covers only issues updated in the last 24 hours, so it can't show long-standing items. It shows these points:
+- 17 open submissions are awaiting maintainer review, and 14 of them have already passed validation. That is a queue of roughly 14 items ready to act on. Reviewing them would stop it growing.
+- [#3694 subagent-toolkit](https://github.com/hesreallyhim/awesome-claude-code/issues/3694) has no validation label and no comments. The validation bot may have missed it, because its title lacks the `[Resource]:` prefix variants other issues use. Maintainers should check that the workflow ran.
+- [#3708](https://github.com/hesreallyhim/awesome-claude-code/issues/3708) is the only `validation-failed` item. It needs a fix from the submitter or a maintainer ruling.
+
+**Health assessment:** Submission volume is high and automation handles intake well. The maintainer review step is the bottleneck, and no PR activity was recorded today.
 
 </details>
 
@@ -446,51 +447,51 @@ No activity in the last 24 hours.
 # Awesome Agent Skills Digest — 2026-11-28
 
 ## 1. Today's Overview
-Activity is low-to-moderate and almost entirely submission-driven. There were 0 issues, 0 releases, and 12 PRs updated in the last 24h (9 open, 3 closed). All 12 PRs are "Add skill" submissions to the curated list, and the data shows no comments or reactions on any of them. The queue is growing faster than it is being processed: five new PRs (#1505–#1509) arrived on 2026-11-27. Maintainer throughput looks thin. Only 3 PRs were closed, and none of them shows a merge.
+Activity today was submission-only. Six PRs were opened and none were merged or closed. No issues were updated and there were no releases. All six are community "add a skill/listing" requests (#1510–#1515). None has comments or reactions yet. Maintainer review capacity is the bottleneck, not contributor interest. The project's health is good as a discovery hub, but triage keeps up poorly with the inflow.
 
 ## 2. Releases
 No new releases.
 
 ## 3. Project Progress
-Three PRs were closed. The data does not say whether any were merged, so treat them as closed/not confirmed merged.
-- [#1393](https://github.com/VoltAgent/awesome-agent-skills/pull/1393) `makevoid/motion-graphics-music-video-skill-noimage` (Specialized Domains, media production). It was open 16 days, from 2026-11-11 to 2026-11-27.
-- [#1503](https://github.com/VoltAgent/awesome-agent-skills/pull/1503) `char5742/autotroph-verified-data` (Specialized Domains). It connects to 5 schema-verified MCP APIs (SEC EDGAR XBRL, EU TED, USAspending/SAM.gov and others). It was closed the same day it was opened.
-- [#1501](https://github.com/VoltAgent/awesome-agent-skills/pull/1501) `arxhr007/ramp`, a WCAG 2.2 accessibility enforcement skill (Development and Testing). It was also closed the same day it was opened.
-
-Same-day closures usually point to a failed submission check or a duplicate. The data doesn't give the reason.
+No PRs were merged or closed in the last 24 hours, so no content was added to the list today. Six submissions are waiting for review.
 
 ## 4. Community Hot Topics
-No PR has comments or 👍 reactions. The comment counts are reported as undefined and reactions are 0. The themes in the submissions are:
-- **Development and Testing tools:** [#1508](https://github.com/VoltAgent/awesome-agent-skills/pull/1508) 100x Engineer Skill (349 stars, MIT, formal-properties-before-coding workflow). [#1507](https://github.com/VoltAgent/awesome-agent-skills/pull/1507) client-secret-leak-scanner (read-only, 109-check web security audit). [#1506](https://github.com/VoltAgent/awesome-agent-skills/pull/1506) AnySearch. [#1505](https://github.com/VoltAgent/awesome-agent-skills/pull/1505) oss-api-scout. [#1500](https://github.com/VoltAgent/awesome-agent-skills/pull/1500) Databuddy analytics.
-- **Specialized Domains:** [#1509](https://github.com/VoltAgent/awesome-agent-skills/pull/1509) GoVisit search-places. [#1504](https://github.com/VoltAgent/awesome-agent-skills/pull/1504) quantset/skills (7 finance skills, including DCF valuation and comps analysis).
-- **Marketing and SEO:** [#1502](https://github.com/VoltAgent/awesome-agent-skills/pull/1502) hermoso (11 ad and campaign skills). [#1499](https://github.com/VoltAgent/awesome-agent-skills/pull/1499) backlink-brand-mention-builder (white-hat SEO/GEO).
+No item has comments or 👍 reactions, so there are no "hot" threads. The submissions cluster into these themes:
 
-The underlying needs are:
-- Skills that wrap MCP servers and hosted services, such as analytics, search, and market data.
-- Vertical skills for finance and marketing.
-- Security and quality guardrails.
-- Cross-agent compatibility with Claude Code, Cursor, Codex and Copilot.
+| PR | Theme | Notes |
+|---|---|---|
+| [#1515](https://github.com/VoltAgent/awesome-agent-skills/pull/1515) | Creative and media | A pack of 87 free MIT skills from Skillry: B-roll effects, launch scenes, PPT decks |
+| [#1514](https://github.com/VoltAgent/awesome-agent-skills/pull/1514) | Security | Insomnia MCP and skill, with about 160 SAST/DAST/CVE tools across 10 engines. It is listed on the Official MCP Registry. |
+| [#1513](https://github.com/VoltAgent/awesome-agent-skills/pull/1513) | Payments and commerce | PACT (Protocol for Agent-initiated Commerce Transactions). The author flags an acronym clash with an unrelated project. |
+| [#1512](https://github.com/VoltAgent/awesome-agent-skills/pull/1512) | Knowledge and reference | Edgepedia, a keyless, read-only encyclopedia with 519,000+ cited articles |
+| [#1511](https://github.com/VoltAgent/awesome-agent-skills/pull/1511) | Marketing | NameIO plugin, 15 GEO/AEO and SEO skills paired with a hosted OAuth 2.1 MCP server |
+| [#1510](https://github.com/VoltAgent/awesome-agent-skills/pull/1510) | Crypto and finance | ours.meme, perp market creation on BNB Chain |
+
+Underlying needs:
+- Contributors use the list as a distribution channel.
+- Many submissions bundle an MCP server with a skill, so the line between "skill" and "MCP integration" is blurring.
+- Domain-specific skills (security, payments, marketing) are growing.
 
 ## 5. Bugs & Stability
-No bugs, crashes, or regressions were reported. There were no issues.
+No bugs, crashes or regressions were reported. This is a curated list, not a runtime project.
 
 ## 6. Feature Requests & Roadmap Signals
-No explicit feature requests were filed. Indirect signals from the submissions:
-- Growing demand for **marketing/GEO** and **finance** categories. The Marketing section has a new entrant, and finance skills now come as a bundle.
-- Several submissions disclose that the submitter is affiliated with the skill or is a vendor (#1509, #1506). This suggests the list's contribution rules may need clearer provenance and disclosure guidance.
-- Submitters cite install counts or stars as quality evidence (#1509, #1508). A minimum-adoption bar could become a formal criterion, though this is inference.
+There were no explicit feature requests. The PRs suggest some signals:
+- **Taxonomy pressure.** Submissions such as #1514, #1511 and #1512 are MCP-centric. The maintainers may need clearer rules on what counts as a "skill" versus an MCP server.
+- **Category growth.** Security, Marketing, Specialized Domains and Creative are active areas. These sections may need subcategories.
+- **Bulk packs.** #1515 (87 skills) and #1514 (160 tools) raise the question of whether a repo gets one line or several.
 
 ## 7. User Feedback Summary
-There is no direct user feedback, because there are no comments. From the submissions:
-- Contributors want visibility in the list's categories, especially Development and Testing, which is the busiest destination.
-- Submitters value a clear license (MIT is cited repeatedly), a public repo containing a `SKILL.md`, and multi-agent support.
-- Prevention-first and read-only designs (#1501, #1507) are being used as selling points.
+There was no direct user feedback. Contributor behavior shows:
+- Contributors follow the list rules and mention alphabetical ordering, licensing (MIT) and valid `SKILL.md` frontmatter (#1513, #1512).
+- #1513 shows awareness of naming collisions in the ecosystem.
+- Several submissions are promotional, for example #1510 (a crypto product) and #1514 (a security tool). Quality and relevance vetting will matter for the list's credibility.
 
 ## 8. Backlog Watch
-- **Stale PR:** [#1393](https://github.com/VoltAgent/awesome-agent-skills/pull/1393) took 16 days to close. This is the clearest sign of review latency.
-- **Unreviewed PRs:** nine are open and none has a comment. [#1499](https://github.com/VoltAgent/awesome-agent-skills/pull/1499), [#1500](https://github.com/VoltAgent/awesome-agent-skills/pull/1500), [#1502](https://github.com/VoltAgent/awesome-agent-skills/pull/1502) and [#1504](https://github.com/VoltAgent/awesome-agent-skills/pull/1504) are the oldest, opened 2026-11-26. They need maintainer triage before the queue grows further.
-- **Numbering gap:** PR numbers run from #1393 to #1509 while this window shows only 12 PRs. Many of the PRs in between may be older, still open, or already resolved, so the true backlog may be larger than this window shows.
-- **Process suggestion:** a PR template or automated checks (license, `SKILL.md` present, link validity, disclosure) could cut review time and explain same-day closures.
+All six PRs are new (created 2026-11-28), so none is overdue. The PR numbers run up to #1515 and today's PRs have not been triaged. I can't tell from today's data how large the older backlog is. I'd recommend that maintainers:
+- Review the security and finance-related submissions (#1514, #1510) for safety and trust, since they involve offensive-security tooling and financial-trading functionality.
+- Resolve the "skill vs. MCP" scope question before merging #1514, #1511 and #1512.
+- Check older open PRs for staleness. They are not in today's 24-hour window.
 
 </details>
 
