@@ -1,0 +1,118 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code #60705 closed after 330 comments",
+      "OpenCode #59387 free-tier master issue hits 423 comments",
+      "Claude Code #18435 tops reactions with 👍1122",
+      "No releases for Claude Code or OpenCode in 24h",
+      "OpenCode works through v2 migration regressions",
+      "Claude Code changing its stale-issue sweep"
+    ],
+    "ai-agents": [
+      "MCP Servers saw only 5 issues updated, no PRs",
+      "Security advisory #5661 (GHSA-8gp2-88xj-43hp) closed",
+      "Spam-like 'Nautilus' invitation #5648 closed as off-topic",
+      "New git and memory server issues filed",
+      "v2 conformance-suite proposal is the main engineering item",
+      "7 MCP ecosystem projects tracked, no releases"
+    ],
+    "ai-infra": [
+      "LiteLLM shipped 4 releases incl. v1.113.0-dev.2",
+      "LiteLLM moving hot path to Rust, ~27% CPU savings",
+      "LiteLLM v1.108.21 LTS released",
+      "Dify has 2 data-loss bugs with open fix PRs",
+      "Dify focused on session refactors and strict typing",
+      "Many of LiteLLM's oldest issues are marked stale"
+    ],
+    "ai-trending": [
+      "HKUDS/CLI-Anything gains +617 stars today",
+      "Tracer-Cloud/opensre targets CI/CD failure triage",
+      "microsoft/TokenEconomizer cuts coding-agent token costs",
+      "aoci-spec/aoci-code: Go MCP server indexing codebases",
+      "Suspicious star counts: dsh-our-free-model at 90,511",
+      "Trending star totals show 0, so only +today is usable"
+    ],
+    "ai-hn": [
+      "Study on whether task framing makes Claude Code sabotage (972 pts)",
+      "Google DeepCrossAttention claims up to 3x faster training",
+      "Malware found hidden in GGUF models on Hugging Face",
+      "'AI made self-hosting fun again' is top-scoring item",
+      "Gemini 4 agents speed up quantum algorithm up to 290x",
+      "Google quota and account-ban complaints spike"
+    ],
+    "ai-hf": [
+      "Inkling-2-Mini hits 6,692 likes with 7+ derivatives",
+      "Qwen3.8-27B leads with 22,027 likes, 5.5M downloads",
+      "Lightricks LTX-2.5 reaches 13,918 likes",
+      "Meta SAM 3 trending with 8,471 likes",
+      "GigaChat4-708B-A41B: 708B MoE, 41B active, FP8",
+      "Baidu ERNIE-5.5-Flash-Preview previews next open release"
+    ],
+    "ai-community": [
+      "Your MCP tool is an API for an unreliable caller",
+      "Violation log method for writing CLAUDE.md rules",
+      "Agent said 'Done' but the contract wasn't searchable yet",
+      "Schema-valid isn't correct: parse LLM output with Pydantic",
+      "Dev.to (30 articles) and Lobste.rs (4 stories) covered",
+      "Narrow typed MCP tools beat one catch-all admin tool"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code #60705 closed after 330 comments",
+      "OpenCode #59387 free-tier master issue hits 423 comments",
+      "Claude Code #18435 tops reactions with 👍1122",
+      "No releases for Claude Code or OpenCode in 24h",
+      "OpenCode works through v2 migration regressions",
+      "Claude Code changing its stale-issue sweep"
+    ],
+    "ai-agents": [
+      "MCP Servers saw only 5 issues updated, no PRs",
+      "Security advisory #5661 (GHSA-8gp2-88xj-43hp) closed",
+      "Spam-like 'Nautilus' invitation #5648 closed as off-topic",
+      "New git and memory server issues filed",
+      "v2 conformance-suite proposal is the main engineering item",
+      "7 MCP ecosystem projects tracked, no releases"
+    ],
+    "ai-infra": [
+      "LiteLLM shipped 4 releases incl. v1.113.0-dev.2",
+      "LiteLLM moving hot path to Rust, ~27% CPU savings",
+      "LiteLLM v1.108.21 LTS released",
+      "Dify has 2 data-loss bugs with open fix PRs",
+      "Dify focused on session refactors and strict typing",
+      "Many of LiteLLM's oldest issues are marked stale"
+    ],
+    "ai-trending": [
+      "HKUDS/CLI-Anything gains +617 stars today",
+      "Tracer-Cloud/opensre targets CI/CD failure triage",
+      "microsoft/TokenEconomizer cuts coding-agent token costs",
+      "aoci-spec/aoci-code: Go MCP server indexing codebases",
+      "Suspicious star counts: dsh-our-free-model at 90,511",
+      "Trending star totals show 0, so only +today is usable"
+    ],
+    "ai-hn": [
+      "Study on whether task framing makes Claude Code sabotage (972 pts)",
+      "Google DeepCrossAttention claims up to 3x faster training",
+      "Malware found hidden in GGUF models on Hugging Face",
+      "'AI made self-hosting fun again' is top-scoring item",
+      "Gemini 4 agents speed up quantum algorithm up to 290x",
+      "Google quota and account-ban complaints spike"
+    ],
+    "ai-hf": [
+      "Inkling-2-Mini hits 6,692 likes with 7+ derivatives",
+      "Qwen3.8-27B leads with 22,027 likes, 5.5M downloads",
+      "Lightricks LTX-2.5 reaches 13,918 likes",
+      "Meta SAM 3 trending with 8,471 likes",
+      "GigaChat4-708B-A41B: 708B MoE, 41B active, FP8",
+      "Baidu ERNIE-5.5-Flash-Preview previews next open release"
+    ],
+    "ai-community": [
+      "Your MCP tool is an API for an unreliable caller",
+      "Violation log method for writing CLAUDE.md rules",
+      "Agent said 'Done' but the contract wasn't searchable yet",
+      "Schema-valid isn't correct: parse LLM output with Pydantic",
+      "Dev.to (30 articles) and Lobste.rs (4 stories) covered",
+      "Narrow typed MCP tools beat one catch-all admin tool"
+    ]
+  }
+}
