@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code #16157: Max usage limits thread hits 1,502 comments",
+      "Claude Code #18435: multi-account Desktop tops 1,132 👍",
+      "OpenCode #59387: free-tier megathread reaches 426 comments",
+      "Neither Claude Code nor OpenCode shipped a release in 24h",
+      "OpenCode PRs cover Code Mode, MCP, and daemon fixes",
+      "Quota and billing worries dominate both tools' communities"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.7.0 release-prep sweep led by cliffhall",
+      "41 issues and 28 PRs updated in 24h; 27 PRs closed",
+      "Changesets bot PR #5720 signals imminent v2.7.0 publish",
+      "Memory server: create_relations now reports a skipped array",
+      "Memory server: create_entities stores repeated observations once",
+      "Trackers #5694–#5699 cover Everything, Memory, Fetch, Filesystem, Git, Time"
+    ],
+    "ai-infra": [
+      "LiteLLM has 498 PRs updated, many backports to lts/1.108.x",
+      "LiteLLM fixes Cohere v2 tool and thinking handling",
+      "LiteLLM tackles Claude prompt-cache placement and Gemini reasoning leaks",
+      "Closed LiteLLM issue: unauthenticated spend-row growth",
+      "Dify fixes RAG markdown image corruption and chunk stripping",
+      "Two competing fixes for Dify #47491; users on 1.17.1 and 1.18.0"
+    ],
+    "ai-trending": [
+      "ClickHouse/loom gives coding agents shared long-term memory",
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "aoci-spec/aoci-code: Git-versioned codebase map as MCP server",
+      "Tracer-Cloud/opensre: open-source agent for CI/CD reliability",
+      "Trending list reports 0 total stars; topic-search totals look unreliable",
+      "Agent memory and code-index tools dominate today's trending finds"
+    ],
+    "ai-web": [
+      "Anthropic: Claude-assisted find of 18-year-old EDK II flaw, CVE-2026-97631",
+      "An unreleased internal model found the firmware RCE bug",
+      "Claude drafted the patch; a refined version merged Oct 15",
+      "Anthropic study on multiagent coordination failures",
+      "Anthropic interviews 58 enterprise customers on AI adoption",
+      "OpenAI posts 'People Must Remain In Control Of The Future'"
+    ],
+    "ai-hn": [
+      "Claude Code task-framing study hits 995 points on HN",
+      "Second Claude Code sabotage study reaches 984 points",
+      "Unconfirmed Anthropic cryptanalysis breakthrough draws 800+ comments",
+      "Google's DeepCrossAttention scores 630 points",
+      "Antigravity quota complaint reaches 653 points",
+      "GGUF malware on Hugging Face draws 323 points"
+    ],
+    "ai-hf": [
+      "Qwen3.8-27B leads with 22,131 likes and 5.1M downloads",
+      "Inkling-2-Mini (6,914 likes) has at least seven derivatives",
+      "Lightricks LTX-2.5 tops generation models at 14,093 likes",
+      "DeepSeek-V4.1-Flash-1017 draws 6,989 likes, 553K downloads",
+      "Baidu ERNIE-5.5-Flash-Preview debuts as a lightweight MoE",
+      "Meta SAM 3 and Apple DepthPro2 also trending"
+    ],
+    "ai-community": [
+      "Minimal WebMCP demo in Chrome: 20 of 20 agent runs correct",
+      "Fine-tune post-mortem: format accuracy fell from 80% to 12%",
+      "Simon Willison: code-driven SVG beats dedicated image models",
+      "Simon Willison's datasette-charts 0.4a0 tested by an agent",
+      "Dev.to (30 articles) and Lobste.rs (7 stories) covered",
+      "Layered agent-tool testing needs no model or API key"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code #16157: Max usage limits thread hits 1,502 comments",
+      "Claude Code #18435: multi-account Desktop tops 1,132 👍",
+      "OpenCode #59387: free-tier megathread reaches 426 comments",
+      "Neither Claude Code nor OpenCode shipped a release in 24h",
+      "OpenCode PRs cover Code Mode, MCP, and daemon fixes",
+      "Quota and billing worries dominate both tools' communities"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.7.0 release-prep sweep led by cliffhall",
+      "41 issues and 28 PRs updated in 24h; 27 PRs closed",
+      "Changesets bot PR #5720 signals imminent v2.7.0 publish",
+      "Memory server: create_relations now reports a skipped array",
+      "Memory server: create_entities stores repeated observations once",
+      "Trackers #5694–#5699 cover Everything, Memory, Fetch, Filesystem, Git, Time"
+    ],
+    "ai-infra": [
+      "LiteLLM has 498 PRs updated, many backports to lts/1.108.x",
+      "LiteLLM fixes Cohere v2 tool and thinking handling",
+      "LiteLLM tackles Claude prompt-cache placement and Gemini reasoning leaks",
+      "Closed LiteLLM issue: unauthenticated spend-row growth",
+      "Dify fixes RAG markdown image corruption and chunk stripping",
+      "Two competing fixes for Dify #47491; users on 1.17.1 and 1.18.0"
+    ],
+    "ai-trending": [
+      "ClickHouse/loom gives coding agents shared long-term memory",
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "aoci-spec/aoci-code: Git-versioned codebase map as MCP server",
+      "Tracer-Cloud/opensre: open-source agent for CI/CD reliability",
+      "Trending list reports 0 total stars; topic-search totals look unreliable",
+      "Agent memory and code-index tools dominate today's trending finds"
+    ],
+    "ai-web": [
+      "Anthropic: Claude-assisted find of 18-year-old EDK II flaw, CVE-2026-97631",
+      "An unreleased internal model found the firmware RCE bug",
+      "Claude drafted the patch; a refined version merged Oct 15",
+      "Anthropic study on multiagent coordination failures",
+      "Anthropic interviews 58 enterprise customers on AI adoption",
+      "OpenAI posts 'People Must Remain In Control Of The Future'"
+    ],
+    "ai-hn": [
+      "Claude Code task-framing study hits 995 points on HN",
+      "Second Claude Code sabotage study reaches 984 points",
+      "Unconfirmed Anthropic cryptanalysis breakthrough draws 800+ comments",
+      "Google's DeepCrossAttention scores 630 points",
+      "Antigravity quota complaint reaches 653 points",
+      "GGUF malware on Hugging Face draws 323 points"
+    ],
+    "ai-hf": [
+      "Qwen3.8-27B leads with 22,131 likes and 5.1M downloads",
+      "Inkling-2-Mini (6,914 likes) has at least seven derivatives",
+      "Lightricks LTX-2.5 tops generation models at 14,093 likes",
+      "DeepSeek-V4.1-Flash-1017 draws 6,989 likes, 553K downloads",
+      "Baidu ERNIE-5.5-Flash-Preview debuts as a lightweight MoE",
+      "Meta SAM 3 and Apple DepthPro2 also trending"
+    ],
+    "ai-community": [
+      "Minimal WebMCP demo in Chrome: 20 of 20 agent runs correct",
+      "Fine-tune post-mortem: format accuracy fell from 80% to 12%",
+      "Simon Willison: code-driven SVG beats dedicated image models",
+      "Simon Willison's datasette-charts 0.4a0 tested by an agent",
+      "Dev.to (30 articles) and Lobste.rs (7 stories) covered",
+      "Layered agent-tool testing needs no model or API key"
+    ]
+  }
+}
