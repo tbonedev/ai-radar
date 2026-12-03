@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.335 adds `claude mcp add --web`",
+      "Claude Code adds Tab completion for slash-command args",
+      "OpenCode v2.4.4: plugin hook can answer model requests",
+      "Claude Code Max usage limits: #16157 hits 1,505 comments",
+      "OpenCode free-tier limits issue #59387 draws 435 comments",
+      "OpenCode migrating its client to native Rust CLI (cli-rs)"
+    ],
+    "ai-agents": [
+      "MCP servers saw only 5 open issues and no PRs today",
+      "#5636: interface-diff discards the git error on default base",
+      "Four of five issues from one reporter, MicroMilo",
+      "Bugs found in the git and filesystem reference servers",
+      "Issues verified against v2/main (002bcceed159)",
+      "No new releases and no merged or closed PRs"
+    ],
+    "ai-infra": [
+      "LiteLLM moving its core to Rust: router-core, native gateway",
+      "LiteLLM ships v1.112.1 mainline and v1.108.23 LTS",
+      "Cross-tenant cache leaks reported in LiteLLM",
+      "Dify's Agent Squid egress proxy found too permissive",
+      "Dify stabilizing Agent v2 and External Agent runtime",
+      "Dify has no release in 24h; latest tag is 1.20.0"
+    ],
+    "ai-trending": [
+      "ClickHouse/loom: shared memory for coding agents, with MCP",
+      "Tracer-Cloud/opensre: CI/CD reliability agent, +302 stars",
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "aoci-spec/aoci-code: Go MCP server with Git-versioned index",
+      "Trending star totals read 0 for every repo",
+      "Some topic-search star counts look farmed (93k, 62k)"
+    ],
+    "ai-web": [
+      "Eight tech giants back a joint post-quantum crypto statement",
+      "OpenAI and Anthropic sign the same PQC statement",
+      "Anthropic wellbeing study of 2,000 Claude users",
+      "Frontier Red Team tests LLMs at finding logic bugs",
+      "Anthropic's Redeploying Claude Fable 5 post resurfaces",
+      "OpenAI adds 3 new entries, metadata only"
+    ],
+    "ai-hn": [
+      "WireGuard maintainer announces post-quantum plans",
+      "Post-quantum cryptography dominates the HN front page",
+      "CellGemma predicts cell responses for cancer research (303 pts)",
+      "DeepMind uses agents and formal verification for quantum algorithms",
+      "Dwarkesh urges labs to release their internal models",
+      "Developer says Anthropic suspended them in a critical week"
+    ],
+    "ai-arxiv": [
+      "StratEdit cuts overthinking with 0.3% weight edits, no RL",
+      "Generative Curriculum Learning for LLM pretraining",
+      "LLM-judge study covers 19,269 financial QA items",
+      "Unwrite deletes records from linear attention memory",
+      "Papers on multi-surface prompt-injection attacks",
+      "Agent harness evolution and multi-agent handoff errors studied"
+    ],
+    "ai-hf": [
+      "Qwen3.8-27B leads with 20,827 likes, 4.8M downloads",
+      "Lightricks LTX-2.5 tops generation with 13,814 likes",
+      "Inkling-2-Mini derivatives draw millions of downloads",
+      "DeepSeek-V4.1-Flash-1017 hits 5,232 likes",
+      "Amazon-FMR/Ergo debuts a new `ergo` architecture",
+      "Meta's SAM 3 and FLUX.3 Klein round out the week"
+    ],
+    "ai-community": [
+      "Replaying 17 support chats caught a model upgrade regression",
+      "Fine-tuning failed a third time: eval gate had reversed sign",
+      "Providers fill the LLM usage object differently",
+      "Banned-pattern regex checks cost under a tenth of a cent",
+      "Validate your eval gate on known-good and known-bad models",
+      "Digest picks only posts with concrete methods or measured results"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.335 adds `claude mcp add --web`",
+      "Claude Code adds Tab completion for slash-command args",
+      "OpenCode v2.4.4: plugin hook can answer model requests",
+      "Claude Code Max usage limits: #16157 hits 1,505 comments",
+      "OpenCode free-tier limits issue #59387 draws 435 comments",
+      "OpenCode migrating its client to native Rust CLI (cli-rs)"
+    ],
+    "ai-agents": [
+      "MCP servers saw only 5 open issues and no PRs today",
+      "#5636: interface-diff discards the git error on default base",
+      "Four of five issues from one reporter, MicroMilo",
+      "Bugs found in the git and filesystem reference servers",
+      "Issues verified against v2/main (002bcceed159)",
+      "No new releases and no merged or closed PRs"
+    ],
+    "ai-infra": [
+      "LiteLLM moving its core to Rust: router-core, native gateway",
+      "LiteLLM ships v1.112.1 mainline and v1.108.23 LTS",
+      "Cross-tenant cache leaks reported in LiteLLM",
+      "Dify's Agent Squid egress proxy found too permissive",
+      "Dify stabilizing Agent v2 and External Agent runtime",
+      "Dify has no release in 24h; latest tag is 1.20.0"
+    ],
+    "ai-trending": [
+      "ClickHouse/loom: shared memory for coding agents, with MCP",
+      "Tracer-Cloud/opensre: CI/CD reliability agent, +302 stars",
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "aoci-spec/aoci-code: Go MCP server with Git-versioned index",
+      "Trending star totals read 0 for every repo",
+      "Some topic-search star counts look farmed (93k, 62k)"
+    ],
+    "ai-web": [
+      "Eight tech giants back a joint post-quantum crypto statement",
+      "OpenAI and Anthropic sign the same PQC statement",
+      "Anthropic wellbeing study of 2,000 Claude users",
+      "Frontier Red Team tests LLMs at finding logic bugs",
+      "Anthropic's Redeploying Claude Fable 5 post resurfaces",
+      "OpenAI adds 3 new entries, metadata only"
+    ],
+    "ai-hn": [
+      "WireGuard maintainer announces post-quantum plans",
+      "Post-quantum cryptography dominates the HN front page",
+      "CellGemma predicts cell responses for cancer research (303 pts)",
+      "DeepMind uses agents and formal verification for quantum algorithms",
+      "Dwarkesh urges labs to release their internal models",
+      "Developer says Anthropic suspended them in a critical week"
+    ],
+    "ai-arxiv": [
+      "StratEdit cuts overthinking with 0.3% weight edits, no RL",
+      "Generative Curriculum Learning for LLM pretraining",
+      "LLM-judge study covers 19,269 financial QA items",
+      "Unwrite deletes records from linear attention memory",
+      "Papers on multi-surface prompt-injection attacks",
+      "Agent harness evolution and multi-agent handoff errors studied"
+    ],
+    "ai-hf": [
+      "Qwen3.8-27B leads with 20,827 likes, 4.8M downloads",
+      "Lightricks LTX-2.5 tops generation with 13,814 likes",
+      "Inkling-2-Mini derivatives draw millions of downloads",
+      "DeepSeek-V4.1-Flash-1017 hits 5,232 likes",
+      "Amazon-FMR/Ergo debuts a new `ergo` architecture",
+      "Meta's SAM 3 and FLUX.3 Klein round out the week"
+    ],
+    "ai-community": [
+      "Replaying 17 support chats caught a model upgrade regression",
+      "Fine-tuning failed a third time: eval gate had reversed sign",
+      "Providers fill the LLM usage object differently",
+      "Banned-pattern regex checks cost under a tenth of a cent",
+      "Validate your eval gate on known-good and known-bad models",
+      "Digest picks only posts with concrete methods or measured results"
+    ]
+  }
+}
