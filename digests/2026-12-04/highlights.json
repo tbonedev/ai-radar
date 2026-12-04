@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.336 adds admin-managed hooks",
+      "Claude Code gains managed status line for enterprises",
+      "Claude Code supports Bedrock and cloud base URLs",
+      "OpenCode adds suspend/resume for Code Mode scripts",
+      "OpenCode cli-rs: Rust TUI rewrite PR series",
+      "OpenCode free-tier megathread hits 437 comments"
+    ],
+    "ai-agents": [
+      "Awesome MCP Servers hit by 191 PRs, 164 still open",
+      "Docker MCP Registry sees 50 PRs in 24 hours",
+      "Awesome Claude Code receives about 25 submissions",
+      "No project shipped a release in the MCP ecosystem",
+      "MCP Registry integrity audit #1862 closed",
+      "Demand rising for hosted remote MCP servers and agent memory"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.114.0-dev.1 and v1.108.24 LTS patch",
+      "LiteLLM 1.111.x startup break with prisma 0.15",
+      "Dify adds 429 retries for Agent nodes",
+      "Dify offers BYOK fallback when hosted credits run out",
+      "protobuf 5.29.6 CVE-2025-4565 flagged in LiteLLM",
+      "Dify LTS backport PRs #47828 and #47829"
+    ],
+    "ai-trending": [
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "ClickHouse/loom gives agents shared long-term memory",
+      "thesysdev/openui proposes open generative UI standard",
+      "DIYgod/pinky lets MCP agents drive iPhone and Android",
+      "Trending scraper shows 0 total stars, a data artifact",
+      "Topic-search star totals look inflated and unreliable"
+    ],
+    "ai-web": [
+      "Anthropic launches Claude Science, an AI workbench",
+      "Nine companies sign post-quantum cryptography statement",
+      "Anthropic reviews Claude use in 2026 US midterms",
+      "Frontier Red Team: containing AI agents with honeytokens",
+      "Claude Science integrates PubMed, Jupyter and R",
+      "OpenAI adds 2 new articles, metadata only"
+    ],
+    "ai-hn": [
+      "MiniMax-M4 open-weight multimodal MoE hits 539 points",
+      "Flux 3.1 Image released by Black Forest Labs",
+      "DeepMind uses agents to find quantum algorithms",
+      "OpenAI reportedly missing revenue targets and raising capital",
+      "Honeypots proposed to counter hacking agents",
+      "Debate on end of freelance web development"
+    ],
+    "ai-arxiv": [
+      "Study asks if self-improving agents improve at improving",
+      "Linear Representation Hypothesis broken into seven claims",
+      "Watermarking found to undermine LLM uncertainty estimates",
+      "PLAIDEval: instruction-following dataset with verifiers",
+      "Video world models trained in under 50 GPU-hours",
+      "Verifier-guided speculative decoding boosts efficiency"
+    ],
+    "ai-hf": [
+      "Qwen3.8-27B leads with 20,941 likes",
+      "Qwen4-35B-A3B MoE (3B active) already has GGUF variants",
+      "Lightricks LTX-2.5 tops video models with 14,015 likes",
+      "Inkling-2-Mini spawns large derivative ecosystem",
+      "Amazon-FMR/Ergo is a rare open Amazon release",
+      "MiniCPM5-15B-A2.5B targets efficient on-device use"
+    ],
+    "ai-community": [
+      "Issue-First Development workflow for AI coding agents",
+      "Approval memory design: no TTL, event-driven re-confirm",
+      "AI writes insurance appeals for 9 cents, second AI grades",
+      "Plannotator: review agent plans before code is written",
+      "Dev.to supplies 30 articles, Lobste.rs 6 stories",
+      "Generator-plus-grader pattern makes verification cheap"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.336 adds admin-managed hooks",
+      "Claude Code gains managed status line for enterprises",
+      "Claude Code supports Bedrock and cloud base URLs",
+      "OpenCode adds suspend/resume for Code Mode scripts",
+      "OpenCode cli-rs: Rust TUI rewrite PR series",
+      "OpenCode free-tier megathread hits 437 comments"
+    ],
+    "ai-agents": [
+      "Awesome MCP Servers hit by 191 PRs, 164 still open",
+      "Docker MCP Registry sees 50 PRs in 24 hours",
+      "Awesome Claude Code receives about 25 submissions",
+      "No project shipped a release in the MCP ecosystem",
+      "MCP Registry integrity audit #1862 closed",
+      "Demand rising for hosted remote MCP servers and agent memory"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.114.0-dev.1 and v1.108.24 LTS patch",
+      "LiteLLM 1.111.x startup break with prisma 0.15",
+      "Dify adds 429 retries for Agent nodes",
+      "Dify offers BYOK fallback when hosted credits run out",
+      "protobuf 5.29.6 CVE-2025-4565 flagged in LiteLLM",
+      "Dify LTS backport PRs #47828 and #47829"
+    ],
+    "ai-trending": [
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "ClickHouse/loom gives agents shared long-term memory",
+      "thesysdev/openui proposes open generative UI standard",
+      "DIYgod/pinky lets MCP agents drive iPhone and Android",
+      "Trending scraper shows 0 total stars, a data artifact",
+      "Topic-search star totals look inflated and unreliable"
+    ],
+    "ai-web": [
+      "Anthropic launches Claude Science, an AI workbench",
+      "Nine companies sign post-quantum cryptography statement",
+      "Anthropic reviews Claude use in 2026 US midterms",
+      "Frontier Red Team: containing AI agents with honeytokens",
+      "Claude Science integrates PubMed, Jupyter and R",
+      "OpenAI adds 2 new articles, metadata only"
+    ],
+    "ai-hn": [
+      "MiniMax-M4 open-weight multimodal MoE hits 539 points",
+      "Flux 3.1 Image released by Black Forest Labs",
+      "DeepMind uses agents to find quantum algorithms",
+      "OpenAI reportedly missing revenue targets and raising capital",
+      "Honeypots proposed to counter hacking agents",
+      "Debate on end of freelance web development"
+    ],
+    "ai-arxiv": [
+      "Study asks if self-improving agents improve at improving",
+      "Linear Representation Hypothesis broken into seven claims",
+      "Watermarking found to undermine LLM uncertainty estimates",
+      "PLAIDEval: instruction-following dataset with verifiers",
+      "Video world models trained in under 50 GPU-hours",
+      "Verifier-guided speculative decoding boosts efficiency"
+    ],
+    "ai-hf": [
+      "Qwen3.8-27B leads with 20,941 likes",
+      "Qwen4-35B-A3B MoE (3B active) already has GGUF variants",
+      "Lightricks LTX-2.5 tops video models with 14,015 likes",
+      "Inkling-2-Mini spawns large derivative ecosystem",
+      "Amazon-FMR/Ergo is a rare open Amazon release",
+      "MiniCPM5-15B-A2.5B targets efficient on-device use"
+    ],
+    "ai-community": [
+      "Issue-First Development workflow for AI coding agents",
+      "Approval memory design: no TTL, event-driven re-confirm",
+      "AI writes insurance appeals for 9 cents, second AI grades",
+      "Plannotator: review agent plans before code is written",
+      "Dev.to supplies 30 articles, Lobste.rs 6 stories",
+      "Generator-plus-grader pattern makes verification cheap"
+    ]
+  }
+}
