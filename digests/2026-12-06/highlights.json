@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.337 adds /plugin install from git address",
+      "OpenCode v2.4.5 ships resilient MCP connections",
+      "Claude Code #38335 hits 883 comments, 476 👍",
+      "OpenCode #59387 draws 440 comments on free-tier confusion",
+      "OpenCode PRs: fallback chain and Rust TUI rewrite",
+      "Both communities focus on quota and cost transparency"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.7.0 released, security-driven",
+      "About 30 GHSA advisories published and closed in one day",
+      "Each advisory shipped with its own fix PR",
+      "All 33 PRs updated in 24h are merged or closed",
+      "server-filesystem 2.4.2 and server-memory 2.2.3 published",
+      "Open issues: CI flakiness and a performance regression"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.113.0-rc.2, v1.112.2 and v1.108.25 LTS",
+      "LiteLLM saw 500 PRs and 67 issues in 24h",
+      "Dify's RBAC migration may over-grant access",
+      "Dify refactors tracked under #39993 and #45584",
+      "LiteLLM adds Gradium STT (#55856) and QuickRouter (#55951)",
+      "Claude translation fixes across Vertex, Bedrock and Anthropic"
+    ],
+    "ai-trending": [
+      "jundot/omlx: Apple Silicon LLM server with SSD KV cache",
+      "thesysdev/openui: open generative UI standard, +969 stars",
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "aoci-spec/aoci-code: Git-versioned code index MCP server",
+      "VoltAgent/awesome-design-md gains +687 stars today",
+      "Trending data reports 0 total stars for every repo"
+    ],
+    "ai-web": [
+      "Kaplan: 'Measuring model capabilities for pacing the frontier'",
+      "Anthropic shares its own pretraining loss curve",
+      "Responds to OpenAI's Pachocki on shared 'common limits'",
+      "Anthropic Economics page: few layoffs but reduced hiring",
+      "Claude Science workbench page refreshed",
+      "OpenAI posted no new content; Anthropic had 3 articles"
+    ],
+    "ai-hn": [
+      "Did AI rediscover an NSA-known attack? 960 pts, 644 comments",
+      "MiniMax-M4 open-weight multimodal MoE hits 564 points",
+      "OpenAI disproves smooth 4D Poincaré conjecture",
+      "Missed OpenAI revenue targets trigger tech sell-off",
+      "WireGuard reports ongoing AI discoveries",
+      "Claude's persistent jailbreak weaknesses draw discussion"
+    ],
+    "ai-arxiv": [
+      "'Waiting for Gödel' asks if agents improve at improving",
+      "Learning to Learn Experiential Knowledge from past trajectories",
+      "Watermarking undermines LLM uncertainty quantification",
+      "PLAIDEval unifies 11 instruction-following benchmarks",
+      "Attention and speculative decoding get cheaper",
+      "Diffusion pushed to one-step image and video generation"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 4,907 likes, Apache-2.0 MoE",
+      "At least eight Qwen4 derivatives trending (GGUF, FP8)",
+      "Qwen3.8-27B holds most likes at 21,001",
+      "Lightricks LTX-2.5 follows with 14,263 likes",
+      "Thinking Machines Inkling-2-Mini: 3,973 likes, looped architecture",
+      "Amazon-FMR/Ergo: 2,318 likes on only 20K downloads"
+    ],
+    "ai-community": [
+      "Gemma 4 E2B on a 4 GB GTX 1650 Ti, 127k-token test",
+      "Small model found only 1 in 8 hidden codes",
+      "A successful tool call can still miss the UI deadline",
+      "Artificial Analysis v5: 60% weight on private test sets",
+      "AA-Briefcase agent run took about two hours",
+      "Keep a private held-out set for your own evals"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.337 adds /plugin install from git address",
+      "OpenCode v2.4.5 ships resilient MCP connections",
+      "Claude Code #38335 hits 883 comments, 476 👍",
+      "OpenCode #59387 draws 440 comments on free-tier confusion",
+      "OpenCode PRs: fallback chain and Rust TUI rewrite",
+      "Both communities focus on quota and cost transparency"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.7.0 released, security-driven",
+      "About 30 GHSA advisories published and closed in one day",
+      "Each advisory shipped with its own fix PR",
+      "All 33 PRs updated in 24h are merged or closed",
+      "server-filesystem 2.4.2 and server-memory 2.2.3 published",
+      "Open issues: CI flakiness and a performance regression"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.113.0-rc.2, v1.112.2 and v1.108.25 LTS",
+      "LiteLLM saw 500 PRs and 67 issues in 24h",
+      "Dify's RBAC migration may over-grant access",
+      "Dify refactors tracked under #39993 and #45584",
+      "LiteLLM adds Gradium STT (#55856) and QuickRouter (#55951)",
+      "Claude translation fixes across Vertex, Bedrock and Anthropic"
+    ],
+    "ai-trending": [
+      "jundot/omlx: Apple Silicon LLM server with SSD KV cache",
+      "thesysdev/openui: open generative UI standard, +969 stars",
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "aoci-spec/aoci-code: Git-versioned code index MCP server",
+      "VoltAgent/awesome-design-md gains +687 stars today",
+      "Trending data reports 0 total stars for every repo"
+    ],
+    "ai-web": [
+      "Kaplan: 'Measuring model capabilities for pacing the frontier'",
+      "Anthropic shares its own pretraining loss curve",
+      "Responds to OpenAI's Pachocki on shared 'common limits'",
+      "Anthropic Economics page: few layoffs but reduced hiring",
+      "Claude Science workbench page refreshed",
+      "OpenAI posted no new content; Anthropic had 3 articles"
+    ],
+    "ai-hn": [
+      "Did AI rediscover an NSA-known attack? 960 pts, 644 comments",
+      "MiniMax-M4 open-weight multimodal MoE hits 564 points",
+      "OpenAI disproves smooth 4D Poincaré conjecture",
+      "Missed OpenAI revenue targets trigger tech sell-off",
+      "WireGuard reports ongoing AI discoveries",
+      "Claude's persistent jailbreak weaknesses draw discussion"
+    ],
+    "ai-arxiv": [
+      "'Waiting for Gödel' asks if agents improve at improving",
+      "Learning to Learn Experiential Knowledge from past trajectories",
+      "Watermarking undermines LLM uncertainty quantification",
+      "PLAIDEval unifies 11 instruction-following benchmarks",
+      "Attention and speculative decoding get cheaper",
+      "Diffusion pushed to one-step image and video generation"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 4,907 likes, Apache-2.0 MoE",
+      "At least eight Qwen4 derivatives trending (GGUF, FP8)",
+      "Qwen3.8-27B holds most likes at 21,001",
+      "Lightricks LTX-2.5 follows with 14,263 likes",
+      "Thinking Machines Inkling-2-Mini: 3,973 likes, looped architecture",
+      "Amazon-FMR/Ergo: 2,318 likes on only 20K downloads"
+    ],
+    "ai-community": [
+      "Gemma 4 E2B on a 4 GB GTX 1650 Ti, 127k-token test",
+      "Small model found only 1 in 8 hidden codes",
+      "A successful tool call can still miss the UI deadline",
+      "Artificial Analysis v5: 60% weight on private test sets",
+      "AA-Briefcase agent run took about two hours",
+      "Keep a private held-out set for your own evals"
+    ]
+  }
+}
