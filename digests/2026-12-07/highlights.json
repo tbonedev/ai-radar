@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code #38335: Max-plan quota drain, 885 comments",
+      "Claude Code #107757 tops reactions with 816 👍",
+      "OpenCode #59387 free-tier problems hit 442 comments",
+      "OpenCode has 10 key PRs updated; Claude Code has 0",
+      "Neither tool shipped a release in the last 24 hours",
+      "Both communities want quota and rate-limit visibility"
+    ],
+    "ai-agents": [
+      "MCP Servers: 8 issues updated, no PRs or releases",
+      "reservoir-cmyk filed 5 test-coverage hardening issues",
+      "filesystem edit_file mixed line endings bug (#5829)",
+      "Flaky Windows CI test in memory server (#5819)",
+      "Issues reference v2 and the 2026-07-28 protocol era",
+      "Seven projects tracked, including Docker MCP Registry"
+    ],
+    "ai-infra": [
+      "LiteLLM v1.114.0-dev.2 pre-release and v1.108.26 LTS patch",
+      "LiteLLM throughput regression reported (#56532)",
+      "LiteLLM adds StepFun, Modelry, OpenRouter Batches",
+      "Dify secret leak (#47861) has no listed fix",
+      "LiteLLM spend-data loss issues #34805 and #35531 unfixed",
+      "Dify Agent 429 handling still open (#47788)"
+    ],
+    "ai-trending": [
+      "RinDig/icm-architect jumps +2,810 as an agent skill",
+      "jundot/omlx: Apple Silicon inference server with SSD cache",
+      "Niko1221/Strata: C++ engine gains +1,171 in a day",
+      "thesysdev/openui proposes an open standard for generative UI",
+      "yetone/magpie pools paid coding-plan subscriptions",
+      "Trending list shows ⭐0 for every repo, so stars are unreliable"
+    ],
+    "ai-web": [
+      "Anthropic closes IPO at $83.00 per share",
+      "IPO gross proceeds about $93.5B; stock trades as ANT",
+      "Anthropic and OpenAI joint statement on cryptography flaws",
+      "Both labs reported weaknesses to the US government first",
+      "Kaplan publishes pretraining loss curve and pacing proposal",
+      "OpenAI had no new content; Anthropic added 3 articles"
+    ],
+    "ai-hn": [
+      "Anthropic–OpenAI cryptography statement: 1191 points",
+      "Did AI rediscover an NSA-known ECC attack? 989 points",
+      "OpenAI claims smooth 4D Poincaré conjecture disproved",
+      "OpenSSH moves to hybrid post-quantum keys",
+      "Claude-flown $100 drone draws attention",
+      "Mistral Vibe and OpenAI mcpfs show coding-agent activity"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B: Apache-2.0 multimodal MoE sparks derivatives",
+      "Qwen3.8-27B leads with 21,063 likes, 4.3M downloads",
+      "Lightricks LTX-2.5 tops video generation at 14,427 likes",
+      "Amazon-FMR/Ergo debuts on a new architecture, 2,449 likes",
+      "thinkingmachines/Inkling-2-Mini hits 350K downloads",
+      "Google MedGemma 2 and CellGemma, IBM Granite-Docling v2 trend"
+    ],
+    "ai-community": [
+      "AGENTS.md rules still ignored 9.87% of the time",
+      "Fake company data beat prompt injection in 1,428 runs",
+      "Python set in tool list can break prompt caching",
+      "Sorting tools deterministically fixes cache invalidation",
+      "Make prompt injection a type error with untrusted text types",
+      "Dev.to (30 articles) and Lobste.rs (8 stories) covered"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code #38335: Max-plan quota drain, 885 comments",
+      "Claude Code #107757 tops reactions with 816 👍",
+      "OpenCode #59387 free-tier problems hit 442 comments",
+      "OpenCode has 10 key PRs updated; Claude Code has 0",
+      "Neither tool shipped a release in the last 24 hours",
+      "Both communities want quota and rate-limit visibility"
+    ],
+    "ai-agents": [
+      "MCP Servers: 8 issues updated, no PRs or releases",
+      "reservoir-cmyk filed 5 test-coverage hardening issues",
+      "filesystem edit_file mixed line endings bug (#5829)",
+      "Flaky Windows CI test in memory server (#5819)",
+      "Issues reference v2 and the 2026-07-28 protocol era",
+      "Seven projects tracked, including Docker MCP Registry"
+    ],
+    "ai-infra": [
+      "LiteLLM v1.114.0-dev.2 pre-release and v1.108.26 LTS patch",
+      "LiteLLM throughput regression reported (#56532)",
+      "LiteLLM adds StepFun, Modelry, OpenRouter Batches",
+      "Dify secret leak (#47861) has no listed fix",
+      "LiteLLM spend-data loss issues #34805 and #35531 unfixed",
+      "Dify Agent 429 handling still open (#47788)"
+    ],
+    "ai-trending": [
+      "RinDig/icm-architect jumps +2,810 as an agent skill",
+      "jundot/omlx: Apple Silicon inference server with SSD cache",
+      "Niko1221/Strata: C++ engine gains +1,171 in a day",
+      "thesysdev/openui proposes an open standard for generative UI",
+      "yetone/magpie pools paid coding-plan subscriptions",
+      "Trending list shows ⭐0 for every repo, so stars are unreliable"
+    ],
+    "ai-web": [
+      "Anthropic closes IPO at $83.00 per share",
+      "IPO gross proceeds about $93.5B; stock trades as ANT",
+      "Anthropic and OpenAI joint statement on cryptography flaws",
+      "Both labs reported weaknesses to the US government first",
+      "Kaplan publishes pretraining loss curve and pacing proposal",
+      "OpenAI had no new content; Anthropic added 3 articles"
+    ],
+    "ai-hn": [
+      "Anthropic–OpenAI cryptography statement: 1191 points",
+      "Did AI rediscover an NSA-known ECC attack? 989 points",
+      "OpenAI claims smooth 4D Poincaré conjecture disproved",
+      "OpenSSH moves to hybrid post-quantum keys",
+      "Claude-flown $100 drone draws attention",
+      "Mistral Vibe and OpenAI mcpfs show coding-agent activity"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B: Apache-2.0 multimodal MoE sparks derivatives",
+      "Qwen3.8-27B leads with 21,063 likes, 4.3M downloads",
+      "Lightricks LTX-2.5 tops video generation at 14,427 likes",
+      "Amazon-FMR/Ergo debuts on a new architecture, 2,449 likes",
+      "thinkingmachines/Inkling-2-Mini hits 350K downloads",
+      "Google MedGemma 2 and CellGemma, IBM Granite-Docling v2 trend"
+    ],
+    "ai-community": [
+      "AGENTS.md rules still ignored 9.87% of the time",
+      "Fake company data beat prompt injection in 1,428 runs",
+      "Python set in tool list can break prompt caching",
+      "Sorting tools deterministically fixes cache invalidation",
+      "Make prompt injection a type error with untrusted text types",
+      "Dev.to (30 articles) and Lobste.rs (8 stories) covered"
+    ]
+  }
+}
