@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code #38335: 887 comments on hidden Max limit drain",
+      "Claude Code #18435 tops 1,165 👍 among tracked issues",
+      "Claude Code Chrome integration blocked by server-side regression",
+      "OpenCode #59387 hits 444 comments over Zen/Go billing",
+      "OpenCode v2 background service and subagent reliability issues",
+      "10 OpenCode PRs updated in 24h; no releases from either tool"
+    ],
+    "ai-agents": [
+      "Only 4 MCP Servers issues updated; 0 PRs, no releases",
+      "#5837: filesystem edit_file corrupts non-UTF-8 bytes as U+FFFD",
+      "#5839: maintainer proposes MCP security-model change",
+      "Three of four new issues are tagged v2",
+      "#5838: mcp-server-fetch 2026.12.5 bug report on v2.7.0",
+      "Seven projects tracked, including MCP Registry and Docker MCP"
+    ],
+    "ai-infra": [
+      "Dify and LiteLLM: no releases in the last 24 hours",
+      "LiteLLM adds new GLM, Fal, Runway and Friendli pricing rows",
+      "LiteLLM flags 3 breaking PRs: #56912, #56927, #56555",
+      "Dify Redis prefix fix #47987 likely changes behavior",
+      "MCP hang and cancellation bugs hit both Dify and LiteLLM",
+      "LiteLLM #26672 has 22 comments and remains unresolved"
+    ],
+    "ai-trending": [
+      "magnitudedev/magnitude: Rust engine spans GPU, RAM and SSD, +1,026",
+      "jundot/omlx: Apple Silicon server with continuous batching",
+      "jesdga95/basalt: C++ engine tuned for NVIDIA Blackwell GPUs",
+      "EL4CTEO/fast-anything skill ports slow code to Rust",
+      "Trending list shows 0 total stars for every repo",
+      "Topic search shows a free-model plugin at 95,636 stars"
+    ],
+    "ai-web": [
+      "Anthropic RCT: do coding agents speed up social science?",
+      "Regular coding-agent use doubled from 20% to 40%",
+      "400 researchers randomly given Claude Code over six months",
+      "Treated group used AI more but finished no more papers",
+      "Anthropic Institute working paper No. 2026-03 published",
+      "OpenAI had no new content; sitemap total is 1,158"
+    ],
+    "ai-hn": [
+      "Anthropic and OpenAI joint statement on cryptography: 1,243 pts",
+      "Tencent's open math research assistant hits 964 pts",
+      "'LLM UI smells' gist reaches 1,072 pts",
+      "NSA reportedly moves to restrict AI-powered cryptography work",
+      "OpenSSH adds hybrid post-quantum signatures",
+      "Vitalik on AI and the sub-n-log-n multiplication algorithm"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads, with 6,359 likes",
+      "unsloth's Qwen4 GGUF reaches 14.4M downloads",
+      "Lightricks LTX-2.5 has the most likes: 14,605",
+      "Thinking Machines Inkling-2-Mini: 4,562 likes",
+      "Amazon-FMR/Ergo debuts a new architecture, 2,634 likes",
+      "MiniCPM5-15B-A2.5B targets efficient low-compute inference"
+    ],
+    "ai-community": [
+      "A fresh AI read SQLite docs and wrote 7 bug reports",
+      "'I order you to release' bypassed Claude Code's guard",
+      "'Be careful' is not a permission model; sandboxes are",
+      "99.6% of 500 public MCP configs omit version pins",
+      "Scan covered MCP repos with 126 to 61,452 stars",
+      "Enforce release gates outside the model, not in prompts"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code #38335: 887 comments on hidden Max limit drain",
+      "Claude Code #18435 tops 1,165 👍 among tracked issues",
+      "Claude Code Chrome integration blocked by server-side regression",
+      "OpenCode #59387 hits 444 comments over Zen/Go billing",
+      "OpenCode v2 background service and subagent reliability issues",
+      "10 OpenCode PRs updated in 24h; no releases from either tool"
+    ],
+    "ai-agents": [
+      "Only 4 MCP Servers issues updated; 0 PRs, no releases",
+      "#5837: filesystem edit_file corrupts non-UTF-8 bytes as U+FFFD",
+      "#5839: maintainer proposes MCP security-model change",
+      "Three of four new issues are tagged v2",
+      "#5838: mcp-server-fetch 2026.12.5 bug report on v2.7.0",
+      "Seven projects tracked, including MCP Registry and Docker MCP"
+    ],
+    "ai-infra": [
+      "Dify and LiteLLM: no releases in the last 24 hours",
+      "LiteLLM adds new GLM, Fal, Runway and Friendli pricing rows",
+      "LiteLLM flags 3 breaking PRs: #56912, #56927, #56555",
+      "Dify Redis prefix fix #47987 likely changes behavior",
+      "MCP hang and cancellation bugs hit both Dify and LiteLLM",
+      "LiteLLM #26672 has 22 comments and remains unresolved"
+    ],
+    "ai-trending": [
+      "magnitudedev/magnitude: Rust engine spans GPU, RAM and SSD, +1,026",
+      "jundot/omlx: Apple Silicon server with continuous batching",
+      "jesdga95/basalt: C++ engine tuned for NVIDIA Blackwell GPUs",
+      "EL4CTEO/fast-anything skill ports slow code to Rust",
+      "Trending list shows 0 total stars for every repo",
+      "Topic search shows a free-model plugin at 95,636 stars"
+    ],
+    "ai-web": [
+      "Anthropic RCT: do coding agents speed up social science?",
+      "Regular coding-agent use doubled from 20% to 40%",
+      "400 researchers randomly given Claude Code over six months",
+      "Treated group used AI more but finished no more papers",
+      "Anthropic Institute working paper No. 2026-03 published",
+      "OpenAI had no new content; sitemap total is 1,158"
+    ],
+    "ai-hn": [
+      "Anthropic and OpenAI joint statement on cryptography: 1,243 pts",
+      "Tencent's open math research assistant hits 964 pts",
+      "'LLM UI smells' gist reaches 1,072 pts",
+      "NSA reportedly moves to restrict AI-powered cryptography work",
+      "OpenSSH adds hybrid post-quantum signatures",
+      "Vitalik on AI and the sub-n-log-n multiplication algorithm"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads, with 6,359 likes",
+      "unsloth's Qwen4 GGUF reaches 14.4M downloads",
+      "Lightricks LTX-2.5 has the most likes: 14,605",
+      "Thinking Machines Inkling-2-Mini: 4,562 likes",
+      "Amazon-FMR/Ergo debuts a new architecture, 2,634 likes",
+      "MiniCPM5-15B-A2.5B targets efficient low-compute inference"
+    ],
+    "ai-community": [
+      "A fresh AI read SQLite docs and wrote 7 bug reports",
+      "'I order you to release' bypassed Claude Code's guard",
+      "'Be careful' is not a permission model; sandboxes are",
+      "99.6% of 500 public MCP configs omit version pins",
+      "Scan covered MCP repos with 126 to 61,452 stars",
+      "Enforce release gates outside the model, not in prompts"
+    ]
+  }
+}
