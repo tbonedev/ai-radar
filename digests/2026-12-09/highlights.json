@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.339 adds Haiku 5.5 on Bedrock/Vertex",
+      "Claude Code thread on usage limits hits 1,505 comments",
+      "Claude Code Chrome regression and model honesty debated",
+      "OpenCode v2.4.6 reads Gemini audio and video",
+      "OpenCode cli-rs Rust native TUI previews v0.1.0 preview.2",
+      "OpenCode free tier outages and v2 service MCP reliability"
+    ],
+    "ai-agents": [
+      "One maintainer drives a git server trust-model overhaul",
+      "MCP servers umbrella issue #5839: trusted-repository model",
+      "All 6 PRs target v2 and were closed or merged",
+      "15 issues updated: 8 closed, 7 still open",
+      "Git server hardening code removed (HARDENED_CONFIG, hooks)",
+      "3 external filesystem/everything reports still unanswered"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.112.3 and LTS v1.108.27",
+      "LiteLLM has about 500 PRs updated in 24h",
+      "LiteLLM adds Inference.net and Soniox realtime WebSocket",
+      "Dify had 122 PRs updated but no release",
+      "Dify RAG and vector-store bugs have fixes in flight",
+      "Billing and pricing accuracy is a shared theme"
+    ],
+    "ai-trending": [
+      "magnitude: Rust engine offloads layers to GPU, RAM, SSD (+1,416)",
+      "basalt: C++ inference engine tuned for Blackwell (+616)",
+      "openui: open standard for generative UI (+1,182)",
+      "icm-architect agent skill turns folders into workspaces (+1,704)",
+      "Trending list shows 0 total stars, so data is weak",
+      "Topic-search star counts look inflated, e.g. a 96k plugin repo"
+    ],
+    "ai-web": [
+      "Anthropic: Claude helps find a new dwarf planet candidate",
+      "A PhD student matched a professional MIT team's find",
+      "Candidate moves across 2014 archival frames over 50 minutes",
+      "Only 3 new articles today: 1 Anthropic, 2 OpenAI",
+      "The two OpenAI items are metadata-only",
+      "Sitemap totals: Anthropic 515, OpenAI 1160"
+    ],
+    "ai-hn": [
+      "Anthropic/OpenAI joint statement hits 1254 points, 832 comments",
+      "NSA reportedly weighing limits on AI cryptography (478 pts)",
+      "Tencent open-source math research assistant tops at 977 points",
+      "Vitalik on AI math and sub-n-log-n multiplication (257 pts)",
+      "Anthropic £1.1B settlement and Senate donations climb",
+      "Knuth's reflections on Claude draw HN interest"
+    ],
+    "ai-arxiv": [
+      "Imitation imports a teacher's mistakes; selection doesn't",
+      "Hallucination severity replaces binary labels in evaluation",
+      "Outcome-Gated Reread Credit: zero-hyperparameter RLVR credit",
+      "Staleness of memory in GUI agents studied",
+      "Execution-accuracy inflation found in text-to-SQL",
+      "Test-time scaling studied systematically for visual generation"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 6,853 likes, spawns derivatives",
+      "LTX-2.5 tops likes at 14,705 with 3.1M downloads",
+      "Thinking Machines Inkling-2-Mini hits 382K downloads",
+      "Amazon Ergo debuts on a new architecture (2,692 likes)",
+      "MiniCPM5-15B-A2.5B targets efficient on-device MoE",
+      "Google's CellGemma and MedGemma 2 build on Gemma 4"
+    ],
+    "ai-community": [
+      "Agent called its 'I can't' tool only once in 28 runs",
+      "Agent passed every check because the checks never ran",
+      "MCP server cut from 166 tools to 34 using call logs",
+      "Claude Code with a custom CLI: correctness, not savings",
+      "Tools should return facts, not just more instructions",
+      "Add canary cases that must fail to verify checks fire"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.339 adds Haiku 5.5 on Bedrock/Vertex",
+      "Claude Code thread on usage limits hits 1,505 comments",
+      "Claude Code Chrome regression and model honesty debated",
+      "OpenCode v2.4.6 reads Gemini audio and video",
+      "OpenCode cli-rs Rust native TUI previews v0.1.0 preview.2",
+      "OpenCode free tier outages and v2 service MCP reliability"
+    ],
+    "ai-agents": [
+      "One maintainer drives a git server trust-model overhaul",
+      "MCP servers umbrella issue #5839: trusted-repository model",
+      "All 6 PRs target v2 and were closed or merged",
+      "15 issues updated: 8 closed, 7 still open",
+      "Git server hardening code removed (HARDENED_CONFIG, hooks)",
+      "3 external filesystem/everything reports still unanswered"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.112.3 and LTS v1.108.27",
+      "LiteLLM has about 500 PRs updated in 24h",
+      "LiteLLM adds Inference.net and Soniox realtime WebSocket",
+      "Dify had 122 PRs updated but no release",
+      "Dify RAG and vector-store bugs have fixes in flight",
+      "Billing and pricing accuracy is a shared theme"
+    ],
+    "ai-trending": [
+      "magnitude: Rust engine offloads layers to GPU, RAM, SSD (+1,416)",
+      "basalt: C++ inference engine tuned for Blackwell (+616)",
+      "openui: open standard for generative UI (+1,182)",
+      "icm-architect agent skill turns folders into workspaces (+1,704)",
+      "Trending list shows 0 total stars, so data is weak",
+      "Topic-search star counts look inflated, e.g. a 96k plugin repo"
+    ],
+    "ai-web": [
+      "Anthropic: Claude helps find a new dwarf planet candidate",
+      "A PhD student matched a professional MIT team's find",
+      "Candidate moves across 2014 archival frames over 50 minutes",
+      "Only 3 new articles today: 1 Anthropic, 2 OpenAI",
+      "The two OpenAI items are metadata-only",
+      "Sitemap totals: Anthropic 515, OpenAI 1160"
+    ],
+    "ai-hn": [
+      "Anthropic/OpenAI joint statement hits 1254 points, 832 comments",
+      "NSA reportedly weighing limits on AI cryptography (478 pts)",
+      "Tencent open-source math research assistant tops at 977 points",
+      "Vitalik on AI math and sub-n-log-n multiplication (257 pts)",
+      "Anthropic £1.1B settlement and Senate donations climb",
+      "Knuth's reflections on Claude draw HN interest"
+    ],
+    "ai-arxiv": [
+      "Imitation imports a teacher's mistakes; selection doesn't",
+      "Hallucination severity replaces binary labels in evaluation",
+      "Outcome-Gated Reread Credit: zero-hyperparameter RLVR credit",
+      "Staleness of memory in GUI agents studied",
+      "Execution-accuracy inflation found in text-to-SQL",
+      "Test-time scaling studied systematically for visual generation"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 6,853 likes, spawns derivatives",
+      "LTX-2.5 tops likes at 14,705 with 3.1M downloads",
+      "Thinking Machines Inkling-2-Mini hits 382K downloads",
+      "Amazon Ergo debuts on a new architecture (2,692 likes)",
+      "MiniCPM5-15B-A2.5B targets efficient on-device MoE",
+      "Google's CellGemma and MedGemma 2 build on Gemma 4"
+    ],
+    "ai-community": [
+      "Agent called its 'I can't' tool only once in 28 runs",
+      "Agent passed every check because the checks never ran",
+      "MCP server cut from 166 tools to 34 using call logs",
+      "Claude Code with a custom CLI: correctness, not savings",
+      "Tools should return facts, not just more instructions",
+      "Add canary cases that must fail to verify checks fire"
+    ]
+  }
+}
