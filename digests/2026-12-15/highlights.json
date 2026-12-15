@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.347 adds /eval-builder beta",
+      "Claude Code #34229 phone verification: 757 comments",
+      "Multi-account switching tops Claude Code 👍 at 1,202",
+      "OpenCode #59387 free tier thread hits 467 comments",
+      "OpenCode v2 subagent and service reliability issues",
+      "Both tools shift toward background multi-agent workflows"
+    ],
+    "ai-agents": [
+      "MCP filesystem server #5968: 210 MB log eats 1.8 GB RSS",
+      "Issue #5970 proposes opt-in compact JSON for directory_tree",
+      "Only 2 issues, 0 PRs across 7 MCP projects",
+      "MCP servers project quiet: no merges or releases",
+      "Filesystem v2.4.3 efficiency problems have no fix yet",
+      "Bounded, streaming reads requested for read_text_file"
+    ],
+    "ai-infra": [
+      "LiteLLM P1: JSON-defined providers drop tools (#48145)",
+      "Dify HITL timeout resume fails on PostgreSQL (#48456)",
+      "LiteLLM closed ~13 issues, mostly older ones",
+      "Dify public web app passport fix gets 3 backports",
+      "LiteLLM has a 6-PR MCP session handling effort",
+      "No releases from Dify or LiteLLM in 24h"
+    ],
+    "ai-trending": [
+      "mksglu/context-mode cuts agent context bytes 99%, +1,527 stars",
+      "AlexsJones/llmfit Rust CLI matches your hardware to models",
+      "ClickHouse/loom: shared code-anchored agent memory via MCP",
+      "EL4CTEO/fast-anything profiles and speeds up slow commands",
+      "Trending star counts show ⭐0 and are unverified",
+      "SEO-spam shells like AutoLabel-Forge excluded from report"
+    ],
+    "ai-web": [
+      "Anthropic: AI may be doubling its capabilities progress rate",
+      "Risk report raises misalignment risk from very low to low",
+      "Newest internal model 'Model 7' behind the risk update",
+      "Anthropic previews Model Hardware Standard (MHS) for agents",
+      "19 new articles: 10 Anthropic, 9 OpenAI",
+      "Anthropic RSI economic model published"
+    ],
+    "ai-hn": [
+      "OpenAI 'Skydive' announcement hits 1,125 points on HN",
+      "Google's Gemini Agent draws strong interest",
+      "AI agent cracks HDCP 2.x using keys from 303 monitors",
+      "AI writes the equivalent of the public internet every 15 days",
+      "DeepSeek v4.1 Flash 1214 hands-on gets 170 points",
+      "Ask HN: How do you deal with AI anxiety?"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 9,648 likes, Apache-2.0 MoE",
+      "Lightricks LTX-2.5 tops likes at 15,631, 3.26M downloads",
+      "DeepSeek-V4.1-Flash-1214 has 2,125 likes but 0 downloads",
+      "Thinking Machines Inkling-2-Mini: 486,022 downloads",
+      "A dozen-plus Qwen4 quantizations and fine-tunes trending",
+      "Ideogram 4.6, Magenta RealTime 3 and Vidu-S3 active"
+    ],
+    "ai-community": [
+      "113 mutations test whether AI-written tests really catch bugs",
+      "Four things that look like proof a tool call succeeded",
+      "RAG bot refused 10 of 30 in-scope questions",
+      "Agent passed eval but read the wrong document",
+      "Sentry traces reveal which document the agent read",
+      "Dev.to (30 articles) plus Lobste.rs (6 stories) covered"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.347 adds /eval-builder beta",
+      "Claude Code #34229 phone verification: 757 comments",
+      "Multi-account switching tops Claude Code 👍 at 1,202",
+      "OpenCode #59387 free tier thread hits 467 comments",
+      "OpenCode v2 subagent and service reliability issues",
+      "Both tools shift toward background multi-agent workflows"
+    ],
+    "ai-agents": [
+      "MCP filesystem server #5968: 210 MB log eats 1.8 GB RSS",
+      "Issue #5970 proposes opt-in compact JSON for directory_tree",
+      "Only 2 issues, 0 PRs across 7 MCP projects",
+      "MCP servers project quiet: no merges or releases",
+      "Filesystem v2.4.3 efficiency problems have no fix yet",
+      "Bounded, streaming reads requested for read_text_file"
+    ],
+    "ai-infra": [
+      "LiteLLM P1: JSON-defined providers drop tools (#48145)",
+      "Dify HITL timeout resume fails on PostgreSQL (#48456)",
+      "LiteLLM closed ~13 issues, mostly older ones",
+      "Dify public web app passport fix gets 3 backports",
+      "LiteLLM has a 6-PR MCP session handling effort",
+      "No releases from Dify or LiteLLM in 24h"
+    ],
+    "ai-trending": [
+      "mksglu/context-mode cuts agent context bytes 99%, +1,527 stars",
+      "AlexsJones/llmfit Rust CLI matches your hardware to models",
+      "ClickHouse/loom: shared code-anchored agent memory via MCP",
+      "EL4CTEO/fast-anything profiles and speeds up slow commands",
+      "Trending star counts show ⭐0 and are unverified",
+      "SEO-spam shells like AutoLabel-Forge excluded from report"
+    ],
+    "ai-web": [
+      "Anthropic: AI may be doubling its capabilities progress rate",
+      "Risk report raises misalignment risk from very low to low",
+      "Newest internal model 'Model 7' behind the risk update",
+      "Anthropic previews Model Hardware Standard (MHS) for agents",
+      "19 new articles: 10 Anthropic, 9 OpenAI",
+      "Anthropic RSI economic model published"
+    ],
+    "ai-hn": [
+      "OpenAI 'Skydive' announcement hits 1,125 points on HN",
+      "Google's Gemini Agent draws strong interest",
+      "AI agent cracks HDCP 2.x using keys from 303 monitors",
+      "AI writes the equivalent of the public internet every 15 days",
+      "DeepSeek v4.1 Flash 1214 hands-on gets 170 points",
+      "Ask HN: How do you deal with AI anxiety?"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 9,648 likes, Apache-2.0 MoE",
+      "Lightricks LTX-2.5 tops likes at 15,631, 3.26M downloads",
+      "DeepSeek-V4.1-Flash-1214 has 2,125 likes but 0 downloads",
+      "Thinking Machines Inkling-2-Mini: 486,022 downloads",
+      "A dozen-plus Qwen4 quantizations and fine-tunes trending",
+      "Ideogram 4.6, Magenta RealTime 3 and Vidu-S3 active"
+    ],
+    "ai-community": [
+      "113 mutations test whether AI-written tests really catch bugs",
+      "Four things that look like proof a tool call succeeded",
+      "RAG bot refused 10 of 30 in-scope questions",
+      "Agent passed eval but read the wrong document",
+      "Sentry traces reveal which document the agent read",
+      "Dev.to (30 articles) plus Lobste.rs (6 stories) covered"
+    ]
+  }
+}
