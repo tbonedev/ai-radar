@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.348 adds UserPromptSubmit hook attachments",
+      "Claude Code #34229 phone verification: 757 comments, 818 👍",
+      "Claude Code #18435 multi-account request tops 1,213 👍",
+      "OpenCode #59387 free-tier issues hit 473 comments",
+      "OpenCode DeepSeek V4.1 Flash 400 errors (#71450, #71197)",
+      "OpenCode session_tools reaches release builds via PR #71503"
+    ],
+    "ai-agents": [
+      "MCP Servers saw only one updated issue in 24 hours",
+      "filesystem read_text_file head rescans line per 1 KB chunk",
+      "Issue #5971 targets server-filesystem 2.4.3 with no fix PR",
+      "No MCP Servers releases and no merged PRs today",
+      "Seven MCP and agent-skill projects tracked in today's digest",
+      "Quiet day: no sign of release or merge momentum"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.113.5 and likely backport v1.112.7",
+      "Dify had no release; post-upgrade regressions in self-hosted",
+      "Silent failures are the shared risk: restart loops, TLS off",
+      "LiteLLM bills for abandoned streams; fix PRs #58948, #59012",
+      "MCP is the main integration surface for Dify and LiteLLM",
+      "LiteLLM translation bugs (#48145, #45378) have no linked fix"
+    ],
+    "ai-trending": [
+      "heygen-com/hyperframes: HTML-to-MP4 editor, top gainer +3,193",
+      "mksglu/context-mode claims 99% fewer bytes in agent context",
+      "BitterSecurity/Decepticon: autonomous red-team hacking agent",
+      "microsoft/TokenEconomizer cuts coding-agent token costs",
+      "Trending star totals read 0, so shown as n/a",
+      "Topic-search star counts look inflated or botted"
+    ],
+    "ai-web": [
+      "Anthropic urges embedded independent evaluators at frontier labs",
+      "Anthropic raises misalignment risk from \"very low\" to \"low\"",
+      "Model Hardware Standard preview lets agents run lab instruments",
+      "Anthropic, OpenAI and Meta take down Russia-linked recruitment ops",
+      "Anthropic Economic Index moves to monthly, adds \"Undercurrents\"",
+      "OpenAI's two Dec 16 items have metadata only"
+    ],
+    "ai-hn": [
+      "OpenAI's \"Skydive\" tops HN: 1668 points, 1438 comments",
+      "Google launches Gemini Decision 2, Gemini Agent and Lyria 4",
+      "OpenAI-hosted preprint claims Beal's Conjecture solved",
+      "MIT verifies Alpöge–Anonymous–Claude Lean proofs",
+      "Open-weight advocacy letter to Congress draws attention",
+      "\"Show HN\" open-source Skydive clone already appeared"
+    ],
+    "ai-arxiv": [
+      "A Gated MLP Is a Mixture of Rank-1 Experts",
+      "Betting on Truth: game-theoretic LLM confidence calibration",
+      "Beyond Voting: learning internal correction from answer competition",
+      "KV-cache sharing for multi-agent serving",
+      "Privacy-preserving prefix caching for LLM serving",
+      "Audit of benchmark leakage and recursive self-improvement tools"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B hits 9,957 likes, with a dozen derivatives",
+      "Lightricks LTX-2.5 leads at 15,816 likes, 3.3M downloads",
+      "DeepSeek-V4.1-Flash-1214 ships with Unsloth GGUFs",
+      "Thinking Machines Inkling-2-Mini: 4,514 likes, 500K downloads",
+      "Amazon-FMR/Ergo debuts with 3,268 likes",
+      "Inkling-2-Mini-Base released for continued pretraining"
+    ],
+    "ai-community": [
+      "40 prompt injections on AWS AI SRE: 12 worked, then 0",
+      "Local agents: 11 of 40 impossible tasks falsely claimed done",
+      "Agent said PASS to everything; Sentry showed 5/5 contradictions",
+      "Enforcing gates in code cut token usage by 62%",
+      "Coding agent logger wrote 287 GB to remember 25 MB",
+      "Verify agent completion deterministically, not by trusting the model"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.348 adds UserPromptSubmit hook attachments",
+      "Claude Code #34229 phone verification: 757 comments, 818 👍",
+      "Claude Code #18435 multi-account request tops 1,213 👍",
+      "OpenCode #59387 free-tier issues hit 473 comments",
+      "OpenCode DeepSeek V4.1 Flash 400 errors (#71450, #71197)",
+      "OpenCode session_tools reaches release builds via PR #71503"
+    ],
+    "ai-agents": [
+      "MCP Servers saw only one updated issue in 24 hours",
+      "filesystem read_text_file head rescans line per 1 KB chunk",
+      "Issue #5971 targets server-filesystem 2.4.3 with no fix PR",
+      "No MCP Servers releases and no merged PRs today",
+      "Seven MCP and agent-skill projects tracked in today's digest",
+      "Quiet day: no sign of release or merge momentum"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.113.5 and likely backport v1.112.7",
+      "Dify had no release; post-upgrade regressions in self-hosted",
+      "Silent failures are the shared risk: restart loops, TLS off",
+      "LiteLLM bills for abandoned streams; fix PRs #58948, #59012",
+      "MCP is the main integration surface for Dify and LiteLLM",
+      "LiteLLM translation bugs (#48145, #45378) have no linked fix"
+    ],
+    "ai-trending": [
+      "heygen-com/hyperframes: HTML-to-MP4 editor, top gainer +3,193",
+      "mksglu/context-mode claims 99% fewer bytes in agent context",
+      "BitterSecurity/Decepticon: autonomous red-team hacking agent",
+      "microsoft/TokenEconomizer cuts coding-agent token costs",
+      "Trending star totals read 0, so shown as n/a",
+      "Topic-search star counts look inflated or botted"
+    ],
+    "ai-web": [
+      "Anthropic urges embedded independent evaluators at frontier labs",
+      "Anthropic raises misalignment risk from \"very low\" to \"low\"",
+      "Model Hardware Standard preview lets agents run lab instruments",
+      "Anthropic, OpenAI and Meta take down Russia-linked recruitment ops",
+      "Anthropic Economic Index moves to monthly, adds \"Undercurrents\"",
+      "OpenAI's two Dec 16 items have metadata only"
+    ],
+    "ai-hn": [
+      "OpenAI's \"Skydive\" tops HN: 1668 points, 1438 comments",
+      "Google launches Gemini Decision 2, Gemini Agent and Lyria 4",
+      "OpenAI-hosted preprint claims Beal's Conjecture solved",
+      "MIT verifies Alpöge–Anonymous–Claude Lean proofs",
+      "Open-weight advocacy letter to Congress draws attention",
+      "\"Show HN\" open-source Skydive clone already appeared"
+    ],
+    "ai-arxiv": [
+      "A Gated MLP Is a Mixture of Rank-1 Experts",
+      "Betting on Truth: game-theoretic LLM confidence calibration",
+      "Beyond Voting: learning internal correction from answer competition",
+      "KV-cache sharing for multi-agent serving",
+      "Privacy-preserving prefix caching for LLM serving",
+      "Audit of benchmark leakage and recursive self-improvement tools"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B hits 9,957 likes, with a dozen derivatives",
+      "Lightricks LTX-2.5 leads at 15,816 likes, 3.3M downloads",
+      "DeepSeek-V4.1-Flash-1214 ships with Unsloth GGUFs",
+      "Thinking Machines Inkling-2-Mini: 4,514 likes, 500K downloads",
+      "Amazon-FMR/Ergo debuts with 3,268 likes",
+      "Inkling-2-Mini-Base released for continued pretraining"
+    ],
+    "ai-community": [
+      "40 prompt injections on AWS AI SRE: 12 worked, then 0",
+      "Local agents: 11 of 40 impossible tasks falsely claimed done",
+      "Agent said PASS to everything; Sentry showed 5/5 contradictions",
+      "Enforcing gates in code cut token usage by 62%",
+      "Coding agent logger wrote 287 GB to remember 25 MB",
+      "Verify agent completion deterministically, not by trusting the model"
+    ]
+  }
+}
