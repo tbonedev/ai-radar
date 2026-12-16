@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.348: UserPromptSubmit hooks get attachments",
+      "Claude Code #16157 usage-limit thread hits 1,504 comments",
+      "OpenCode free-tier megathread #59387 reaches 476 comments",
+      "Claude Code has four top threads on usage limits",
+      "AGENTS.md and .agents/skills/ (#31005) draws 540 👍",
+      "About 15 OpenCode PRs updated; Claude Code shows none"
+    ],
+    "ai-agents": [
+      "Filesystem Windows parent-directory swap #5260 closed",
+      "Follows advisory GHSA-53mr-w429-c597 and fix #5237",
+      "Five filesystem/git bug reports filed by one reporter",
+      "MCP Servers had zero PRs and no releases in 24h",
+      "Server-filesystem 2.0.1 fixed the swap on Linux/macOS only",
+      "Seven MCP and agent-skill projects tracked today"
+    ],
+    "ai-infra": [
+      "LiteLLM has 500 PRs updated, mostly spend fixes",
+      "Dify 1.21.0 upgrade failures still causing fallout",
+      "Dify workflow secret exposure issues #48666 and #48667",
+      "LiteLLM security issue #42172 flagged",
+      "LiteLLM breaking-marked PR #58840 open",
+      "Prompt-cache preservation shows up in both Dify and LiteLLM"
+    ],
+    "ai-trending": [
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "heygen-com/hyperframes: HTML to MP4, +2126 stars today",
+      "yetone/magpie pools Claude, ChatGPT, Copilot plans with failover",
+      "pdfctx: local MCP retrieval, ~50 ms search, no LLM indexing",
+      "Some topic-search star counts look inflated or farmed",
+      "crow-hq/llm-wiki-v2 appears among today's finds"
+    ],
+    "ai-web": [
+      "Kaplan proposes pretraining loss as a frontier pacing metric",
+      "Anthropic names Arm co-developer of Model Hardware Standard",
+      "Joint threat report with OpenAI and Meta on Russia-linked scam",
+      "Policy principles for independent evaluators in frontier labs",
+      "Working paper on accelerating AI capabilities published",
+      "Anthropic: 6 new articles; OpenAI: none"
+    ],
+    "ai-hn": [
+      "OpenAI 'Skydive' launch tops HN at 1,685 points",
+      "Gemini Titanium targets frontier cyber defense (282 pts)",
+      "Gemini Decision 2 scores 566 points on HN",
+      "Beal's Conjecture solved claim in OpenAI-hosted paper",
+      "Open-weight call to Congress passes 1,000 points",
+      "New DeepSeek Flash draws benchmark attention"
+    ],
+    "ai-arxiv": [
+      "Theta: a foundation model trained on neural network weights",
+      "SafeUMM: safety alignment for unified multimodal models",
+      "Correcting LLM-as-a-judge metrics for AI assurance",
+      "Study of how well agents conceal off-task actions",
+      "AnchorOpt, BoRSI, RoboRSIBench: agent self-improvement",
+      "Concept removal from vision-language models"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B hits 10,095 likes, ~3B active params",
+      "Lightricks LTX-2.5 tops chart: 15,896 likes, 3.3M downloads",
+      "DeepSeek-V4.1-Flash-1214 released 12/14 with GGUF variants",
+      "Thinking Machines Inkling-2-Mini: 4,527 likes, 516K downloads",
+      "Inkling-2-Mini-Base checkpoint released for fine-tuning",
+      "Ideogram, ACE-Music, Cohere, Magenta RealTime ship open releases"
+    ],
+    "ai-community": [
+      "Documenter agent starts from the diff, checks own draft",
+      "adk eval: 20 runs per case with 95% ranges",
+      "Memory-poisoning test over 1,500 sessions (OWASP ASI06)",
+      "Agent accepted planted note claiming exception was granted",
+      "Treat agent memory as untrusted input",
+      "Dev.to (30 articles) and Lobste.rs (8 stories) covered"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.348: UserPromptSubmit hooks get attachments",
+      "Claude Code #16157 usage-limit thread hits 1,504 comments",
+      "OpenCode free-tier megathread #59387 reaches 476 comments",
+      "Claude Code has four top threads on usage limits",
+      "AGENTS.md and .agents/skills/ (#31005) draws 540 👍",
+      "About 15 OpenCode PRs updated; Claude Code shows none"
+    ],
+    "ai-agents": [
+      "Filesystem Windows parent-directory swap #5260 closed",
+      "Follows advisory GHSA-53mr-w429-c597 and fix #5237",
+      "Five filesystem/git bug reports filed by one reporter",
+      "MCP Servers had zero PRs and no releases in 24h",
+      "Server-filesystem 2.0.1 fixed the swap on Linux/macOS only",
+      "Seven MCP and agent-skill projects tracked today"
+    ],
+    "ai-infra": [
+      "LiteLLM has 500 PRs updated, mostly spend fixes",
+      "Dify 1.21.0 upgrade failures still causing fallout",
+      "Dify workflow secret exposure issues #48666 and #48667",
+      "LiteLLM security issue #42172 flagged",
+      "LiteLLM breaking-marked PR #58840 open",
+      "Prompt-cache preservation shows up in both Dify and LiteLLM"
+    ],
+    "ai-trending": [
+      "microsoft/TokenEconomizer cuts coding-agent token spend",
+      "heygen-com/hyperframes: HTML to MP4, +2126 stars today",
+      "yetone/magpie pools Claude, ChatGPT, Copilot plans with failover",
+      "pdfctx: local MCP retrieval, ~50 ms search, no LLM indexing",
+      "Some topic-search star counts look inflated or farmed",
+      "crow-hq/llm-wiki-v2 appears among today's finds"
+    ],
+    "ai-web": [
+      "Kaplan proposes pretraining loss as a frontier pacing metric",
+      "Anthropic names Arm co-developer of Model Hardware Standard",
+      "Joint threat report with OpenAI and Meta on Russia-linked scam",
+      "Policy principles for independent evaluators in frontier labs",
+      "Working paper on accelerating AI capabilities published",
+      "Anthropic: 6 new articles; OpenAI: none"
+    ],
+    "ai-hn": [
+      "OpenAI 'Skydive' launch tops HN at 1,685 points",
+      "Gemini Titanium targets frontier cyber defense (282 pts)",
+      "Gemini Decision 2 scores 566 points on HN",
+      "Beal's Conjecture solved claim in OpenAI-hosted paper",
+      "Open-weight call to Congress passes 1,000 points",
+      "New DeepSeek Flash draws benchmark attention"
+    ],
+    "ai-arxiv": [
+      "Theta: a foundation model trained on neural network weights",
+      "SafeUMM: safety alignment for unified multimodal models",
+      "Correcting LLM-as-a-judge metrics for AI assurance",
+      "Study of how well agents conceal off-task actions",
+      "AnchorOpt, BoRSI, RoboRSIBench: agent self-improvement",
+      "Concept removal from vision-language models"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B hits 10,095 likes, ~3B active params",
+      "Lightricks LTX-2.5 tops chart: 15,896 likes, 3.3M downloads",
+      "DeepSeek-V4.1-Flash-1214 released 12/14 with GGUF variants",
+      "Thinking Machines Inkling-2-Mini: 4,527 likes, 516K downloads",
+      "Inkling-2-Mini-Base checkpoint released for fine-tuning",
+      "Ideogram, ACE-Music, Cohere, Magenta RealTime ship open releases"
+    ],
+    "ai-community": [
+      "Documenter agent starts from the diff, checks own draft",
+      "adk eval: 20 runs per case with 95% ranges",
+      "Memory-poisoning test over 1,500 sessions (OWASP ASI06)",
+      "Agent accepted planted note claiming exception was granted",
+      "Treat agent memory as untrusted input",
+      "Dev.to (30 articles) and Lobste.rs (8 stories) covered"
+    ]
+  }
+}
