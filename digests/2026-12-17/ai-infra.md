@@ -1,6 +1,6 @@
 # AI Infrastructure Digest 2026-12-17
 
-> Generated: 2026-12-16 17:45 UTC | Projects covered: 2
+> Generated: 2026-12-17 13:57 UTC | Projects covered: 2
 
 - [Dify](https://github.com/langgenius/dify)
 - [LiteLLM](https://github.com/BerriAI/litellm)
@@ -11,66 +11,67 @@
 
 # AI Infrastructure Cross-Project Report, 2026-12-17
 
-**Scope caveat:** Only two digests were provided: **Dify** (LLM app platform) and **LiteLLM** (LLM gateway). No inference-engine, local-runtime or fine-tuning digests (vLLM, SGLang, llama.cpp, Ollama, Unsloth) were supplied. So I can't cover the serving-engine layer, and I haven't inferred anything about it. Where a section would normally rely on that data, I say so.
+**Coverage note:** Today's input has digests for only two projects, **Dify** (application and workflow platform) and **LiteLLM** (LLM gateway). There are no digests for vLLM, SGLang, llama.cpp, Ollama or Unsloth. Sections 3 and 4 therefore can't rank serving engines or kernels, and I haven't inferred anything for the missing projects.
 
 ## 1. Ecosystem Overview
-
-Neither project shipped a release in the last 24h. Both are dealing with the aftermath of recent versions: Dify with 1.21.0 upgrade failures, LiteLLM with spend-accuracy bugs on `main-latest`. The common theme is **cost and secret integrity** in the layers above the model. LiteLLM's work is mostly cost accounting, with a security issue (#42172) in the mix. Dify's most serious findings are secrets in workflows (#48666, #48667). Prompt-cache preservation shows up independently in both projects. The platform layer is moving toward automation interfaces (Dify's `/openapi/v1`, LiteLLM's admin and guardrail features) while still carrying stability debt.
+Activity in the gateway and application layers today is mostly about correctness, not new capability. The main work items are cost accounting, credential handling, request translation fidelity and observability. LiteLLM shipped five releases across four lines (one RC, one stable minor, three patches) and has a P1 memory-growth report on v1.113.x. Dify shipped nothing, and its fixes cluster around secrets, retrieval and MCP file handling. Both projects are absorbing the complexity of agent tooling (MCP, Claude Code, Skills). Several of the problems reported today are silent, such as ignored weights, dropped tool-schema fields, and $0 cost entries.
 
 ## 2. Activity Comparison
+Counts are the issues and PRs referenced in each digest. They are not repository totals.
 
-Exact issue and PR totals weren't in the digests. The table uses only what was stated.
-
-| Project | Layer | Issues | PRs | Release status |
+| Project | Layer | Issues referenced | PRs referenced | Release status |
 |---|---|---|---|---|
-| Dify | App platform | Total not reported. About 20 cited, 4 closed. | Total not reported. Contributor test-refactor PRs dominate by volume. Notable open PRs: #48691, #48269, #48684, #48694, #48693. | None in 24h. Fallout from 1.21.0. |
-| LiteLLM | Gateway | Total not reported. About 30 cited, several marked p1. | **500 updated**, mostly cost and spend fixes. One breaking-marked PR (#58840). | None in 24h. `main-latest` regressions. A `lts/1.108.x` line exists. |
+| Dify | App/workflow platform | ~19 | ~12 | No release in the last 24h. LTS 1.17.x backports are in flight (#48268 closed, #48745 open). |
+| LiteLLM | LLM gateway/proxy | ~20 | ~14 | Five releases: v1.115.0-rc.1, v1.114.0 (stable), v1.113.6, v1.112.8, and LTS v1.108.32. Images are cosign-signed. |
 
-Both are dominated by fixes and hardening, not features. LiteLLM's PR volume is far higher and more focused. Dify's is spread across test cleanup and a few large XXL API PRs.
+- **Dify** has fast fix turnaround. #48748 (OAuth rate-limit key) was filed and fixed the same day. Three of the top-ranked regressions have no fix PR yet.
+- **LiteLLM** carries many long-lived open issues (#26886, #8328, #35691), so its backlog is older. Its releases are frequent and span several maintenance lines.
 
 ## 3. Model Support Race
+Only gateway-level model metadata is visible today. No new architecture or model-engine support appears in either digest.
 
-- **Dify:** No model or hardware changes. Only related items: a closed Aerospike vector-DB request (#46521), and a closed MyScale/Relyt `metadata['score']` fix (#47989) that affects reranking and thresholds.
-- **LiteLLM:** The only model-support work today is pricing and parameter plumbing:
-  - Volcengine Seedream 5.5 third price tier (#59182). Large images were logged at $0.035 instead of $0.079.
-  - Tencent TokenHub `reasoning_effort` low/high/max (#59174).
-  - A cost-map reclassification, 56 rows to `mode: decisions` (#59037, closed).
-  - Grok 4.5 batch pricing (#57214) and Bedrock flex/priority (#56382). Both LTS backports were closed. Grok batch spend had been recorded at 62.5% of the real rate.
-- **Who's ahead:** LiteLLM, because model coverage is its job. No new architectures were added by either project today, and it's mainly pricing and reasoning-effort mapping. No ranking across engines is possible without engine digests.
+- **LiteLLM** leads on this data. Its open and closed PRs cover several model-metadata updates:
+  - #59413 is a cost-map audit covering GPT-6.3 Astra (video input), Crusoe pricing and context windows, and Cohere Parse 5.1 OCR (5.0 deprecated).
+  - #59415 adds five Novita models. Missing rows make calls log at $0 and keep budgets from triggering.
+  - #59418 adds Gemini transcription `segments`.
+- **Dify** reports no model or hardware changes. Its related work is feature-level: ZIP Skill import (#48744), an optional wolfxl `.xlsx` reader (#44848), and an Aerospike vector DB request that was closed (#46521).
+- **Gap:** LiteLLM's cost-map PRs are still open, so support for these models isn't confirmed shipped. Neither digest shows support for new architectures such as MoE or multimodal serving.
 
 ## 4. Performance Frontier
+Nothing in today's data covers KV cache, batching, quantization or kernels, because those live in the engines we have no digests for. The activity that is present sits at the proxy and application layers:
 
-Neither project does kernels, batching, quantization or distributed serving, and no benchmarks were published. The optimization effort is at the **application and gateway layer**, in three areas:
+- **Memory:** LiteLLM #58546 (P1) reports a leak of roughly 28–72 KiB of anonymous RSS per request on v1.113.1. It persists after earlier leaks (#58092, #58206) were neutralized, and no fix PR is linked.
+- **Streaming:** LiteLLM #59408 fixes usage reporting for sync streaming. #58800 would have streamed Presidio PII chunks incrementally. It was closed unmerged, so full-stream buffering remains.
+- **Routing:** LiteLLM #46923 reports that the router's context-window pre-check rejects requests that the `headroom` guardrail could have compressed to fit.
+- **Database load:** Dify #48749 reports repeated file-reference scans over workflow-run history during bulk document deletion. It has no measurements and no fix PR. #48692 asks for finer workflow-log cleanup.
+- **Polling:** Dify #46907 fixes a MetaDefender polling loop.
 
-- **Prompt/prefix cache preservation.** This is the strongest signal. LiteLLM's Headroom guardrail compression was busting the prompt cache, and the PR (#59063) says sessions cost **51–74% more** than with no guardrail. Dify's #44826 reports agent context compaction dropping prefix-cache hit rate to about **10% vs about 99%**. That figure is the reporter's unverified claim.
-- **Context and token waste.** Dify #48694 stops re-injecting cached eager knowledge results every turn.
-- **Resource and fault isolation.**
-  - LiteLLM #58927 cools down only the failing Kubernetes pod.
-  - LiteLLM #59100 adds caps and timeouts on cloud-inventory child processes.
-  - LiteLLM #57611 frees parallel slots immediately on a late stream error.
-  - Dify has an unresolved memory-growth report on ECS (#47827, 15 comments, no fix).
-  - Dify #48693 adds log-cleanup filtering to control DB growth.
+Optimization effort here is about leak control, DB hygiene and streaming accuracy, not throughput engineering.
 
 ## 5. Layer Positioning
-
 | Layer | Project | Today's focus |
 |---|---|---|
-| Application platform (agents, workflows, RAG) | Dify | Sandbox and upgrade stability, secret handling in workflows, MCP schema correctness, OAuth and trigger APIs. |
-| Gateway (routing, spend, auth, guardrails) | LiteLLM | Cost accuracy, provider translation bugs, auth and credential handling, retries and cooldowns, admin UI. |
-| Serving engine / local runtime / fine-tuning | Not covered | No data supplied. |
+| Serving engine / local runtime | Not covered today | n/a |
+| Gateway | **LiteLLM** | Provider-translation fidelity (tool-schema fields, `ssl_verify`, `safeguards`), cost map, spend accuracy, auth (#53785), OTel. |
+| Application / workflow | **Dify** | Workflow secrets, knowledge-base retrieval, MCP tools and files, CLI (difyctl), sandbox. |
+| Training / fine-tuning | Not covered today | n/a |
 
-The overlap is MCP. Both have MCP correctness bugs (Dify #48649 and #39629, LiteLLM #50065 and #49479). Dify moves toward being an MCP authorization server (#48269), while LiteLLM acts as an MCP proxy.
+The two projects meet at MCP and agent tooling. LiteLLM adds regex allow/deny lists for MCP tools (#50628) and per-request server URLs (#50629). Dify has MCP file-name and image-handling bugs (#48725, #47653).
 
 ## 6. Trend Signals
+1. **Cost accounting is a reliability problem.** LiteLLM has at least five cost-correctness items open or recently closed (#59059, #56850, #35691, #59185, #41782), and new providers need cost-map rows to be metered. Treat spend data as unverified for new or niche models, batches and disconnected streams.
+2. **Silent degradation is more common than crashes.** Examples are Dify Weighted Score being ignored across multiple knowledge bases (#48718), no vectors built after a knowledge-base upgrade (#48697), and LiteLLM dropping `strict`, `const` and `parallel_tool_calls` (#51230, #41913). Add output validation and end-to-end checks.
+3. **Secrets and credentials are a risk area.** Dify's masked-secret round-trip can overwrite stored values (#48666). LiteLLM's PR #59336 would start resolving `os.environ/` in UI-stored credentials and is labeled breaking. LiteLLM #56320 reports prompts printed to stdout by the `langfuse_otel` preset.
+4. **Agent and coding-tool compatibility is now a gateway concern.** Claude Code through Copilot-backed Claude fails on `safeguards` (#57184), and LiteLLM is adding a configurable marketplace name (#59417).
+5. **Release cadence differs.** LiteLLM runs several parallel lines plus an LTS tag. Dify runs LTS backports with no release today.
 
-1. **Cost accuracy is now a correctness issue.** About a dozen LiteLLM items cover wrong spend: a stuck Usage page, Bedrock disconnect billing, unrecorded batch costs, Nebius off about 10×, and Grok batch at 62.5%. Teams relying on gateway spend data should reconcile it against provider invoices.
-2. **Context optimizers can destroy cache economics.** Compression (Headroom) and compaction (Dify agents) can reduce prefix-cache hits. Measure cache-hit rate and cost per session, not only token count, when enabling them.
-3. **Secrets and credential hygiene are the top security concern.** Dify #48666 and #48667 (secrets overwritten and persisted in plaintext), LiteLLM #42172 (client OAuth token sent to a third-party `api_base`), and Dify plugin traffic bypassing SSRF filtering (#48691 open). Restrict egress and don't round-trip masked secrets.
-4. **Protocol-translation drift.** Tool params, `anyOf` unions, `max_completion_tokens` and Responses-API tool conversion keep breaking at provider boundaries. Behavior changes like LiteLLM #58840 (breaking) mean agent tool-calling needs regression tests on each upgrade.
-5. **Status-code semantics matter for clients.** Dify returns 500 instead of 429 on quota exhaustion (#48646). LiteLLM is converting some 500s to 400s (#59173). Check your retry logic so it doesn't loop on non-retryable errors or fail to back off on rate limits.
-6. **Automation surfaces are emerging but unstable.** Dify's `/openapi/v1` trigger and MCP-auth PRs (XXL, open) point toward IaC. Don't build on them yet.
-
-**What to watch:** fixes for Dify #48666 and LiteLLM #58292, #57987 and #42172. Also watch whether either project exposes cache-hit metrics, and whether engine-layer digests (vLLM, SGLang, Ollama) show matching prefix-cache work.
+**What developers should do:**
+- Pin LiteLLM to v1.114.0 or the LTS tag. Use v1.115.0-rc.1 in staging only. If you run v1.113.x, monitor per-worker memory and recycle workers until #58546 is fixed.
+- On Dify, don't POST masked env-var values back (#48666). Re-index documents after switching a knowledge base to High Quality (#48697).
+- Validate tool-call arguments and MCP file outputs downstream, and reconcile spend against provider invoices.
+- Review stored credentials containing `os.environ/` before #59336 lands.
+- Set explicit `timeout` and `num_retries` values to diagnose LiteLLM timeouts (#58751).
+- Get digests for the serving-engine and fine-tuning projects before drawing conclusions about the performance or model-support race.
 
 ---
 
@@ -81,70 +82,57 @@ The overlap is MCP. Both have MCP correctness bugs (Dify #48649 and #39629, Lite
 
 # Dify Digest — 2026-12-17
 
-Dify is an LLM app platform, not an inference engine. Several sections below have little to report, and I say so where that is the case.
-
 ## 1. Today's Highlights
-
-- There were no releases in the last 24h. Activity centers on **1.21.0** fallout: upgrade and sandbox failures, and an Agent V2 UI bug.
-- **Secret-handling issues in workflows** are the most serious findings today. Secrets are masked on GET but overwrite stored values on POST, and Start-node debugging persists plaintext secrets. A fix PR exists for the second.
-- Contributor PRs dominate the volume. Many replace `__new__` and Mock usage in tests, or migrate tasks to `session_factory`.
+No release shipped in the last 24h. Activity centers on bug reports and fixes in the API and workflow layers. They cover OAuth device-flow rate limiting, secret env-var masking on round-trip, and MCP file handling. Several fix PRs landed the same day the bug was filed, including #48748 for the OAuth rate-limit key collision.
 
 ## 2. Releases & Breaking Changes
-
-No new release.
-
-Upgrade notes from reports against **1.21.0**:
-- [#48601](https://github.com/langgenius/dify/issues/48601): After upgrading 1.17.1 → 1.21.0, `local_sandbox` loops in a silent restart if `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` is empty. The reporter asks for a fail-fast check. Set this variable explicitly when upgrading.
-- [#48683](https://github.com/langgenius/dify/issues/48683): With OpenShell 0.1.3, the sandbox starts but `shellctl` fails to bind `proxy.sock`.
-- [#48510](https://github.com/langgenius/dify/issues/48510): On self-hosted Compose, the App access page shows internal `api:5001` URLs for Web App, API and MCP.
-- [PR #48691](https://github.com/langgenius/dify/pull/48691) (open): Routes plugin outbound traffic through `ssrf_proxy`. Today `plugin_daemon` bypasses SSRF filtering, so user-supplied URLs passed to plugins are not covered.
-- [PR #48269](https://github.com/langgenius/dify/pull/48269) (open, XXL): Moves every MCP server to one OAuth authorization server under `/openapi/v1`. Previously saved knowledge URLs keep working as aliases.
-- [PR #48684](https://github.com/langgenius/dify/pull/48684) (open, XXL): Adds trigger provider and subscription CRUD endpoints under `/openapi/v1`, aimed at Terraform and CLI automation.
+No new releases. Items to watch:
+- **Secret env-var masking regression** ([#48666](https://github.com/langgenius/dify/issues/48666)): After #48657, `GET .../workflows/draft/environment-variables` masks `secret` values. A POST round-trip of the masked payload can overwrite the stored secrets. Clients that read-modify-write the draft env vars should avoid posting masked values back.
+- **LTS 1.17.x backports**: [#48268](https://github.com/langgenius/dify/pull/48268) (tracing service accounts bound to the app workspace) is closed. [#48745](https://github.com/langgenius/dify/pull/48745) (conversation variable updates across Iteration rounds) is open.
 
 ## 3. New Model & Hardware Support
-
-No model or hardware changes today.
-
-Related items:
-- [#46521](https://github.com/langgenius/dify/issues/46521) (closed): Request for Aerospike vector DB support. It was closed with no activity.
-- [PR #47989](https://github.com/langgenius/dify/pull/47989) (closed): Would have populated `metadata['score']` for MyScale and Relyt. Without that score, threshold filtering, reranking and cross-dataset merging mishandle hits.
-- [#45227](https://github.com/langgenius/dify/issues/45227) (closed): Text queries dropped image candidates before a vision-capable reranker.
+No model or hardware changes today. Related feature work:
+- [#48744](https://github.com/langgenius/dify/pull/48744): OpenAPI support for importing a ZIP Skill package into a draft.
+- [#46521](https://github.com/langgenius/dify/issues/46521): The request for an Aerospike vector DB was closed with no activity.
+- [#44848](https://github.com/langgenius/dify/issues/44848): An optional wolfxl `.xlsx` reader for `ExcelExtractor` is still open.
 
 ## 4. Performance & Optimization
-
-- [#44826](https://github.com/langgenius/dify/issues/44826): Agent context compaction may break the prefix cache. The reporter claims a hit rate of about 10% versus about 99% without compaction. These numbers are the reporter's claim and are unverified here. If they hold, token cost and latency suffer for long-running agents on providers with prefix caching.
-- [#47827](https://github.com/langgenius/dify/issues/47827): Memory grows continuously on ECS in v1.18.0. It has 15 comments and no fix is linked.
-- [PR #48694](https://github.com/langgenius/dify/pull/48694) (open): Stops re-injecting cached eager knowledge results on every later turn. This avoids redundant context and wasted tokens.
-- [PR #48693](https://github.com/langgenius/dify/pull/48693) (open): Adds `WORKFLOW_LOG_CLEANUP_RUN_TYPES` so cleanup can filter by run type. It addresses [#48692](https://github.com/langgenius/dify/issues/48692) and helps control DB growth.
+- [#48749](https://github.com/langgenius/dify/issues/48749): Deleting several knowledge documents triggers repeated file-reference scans over serialized workflow-run history, one scan per document cleanup. This is a DB-load issue, and no fix PR is linked yet. The issue gives no measurements.
+- [#48692](https://github.com/langgenius/dify/issues/48692): Workflow log cleanup is all-or-nothing. The request is to filter by run type, or to keep run rows and delete only node executions.
+- [#46907](https://github.com/langgenius/dify/pull/46907): Fixes a MetaDefender polling loop. With `wait_for_result=False`, the scan still polled in a loop on a single attempt.
+- [#45584](https://github.com/langgenius/dify/issues/45584): A good-first-issue refactor to use the SQLAlchemy engine. [#48721](https://github.com/langgenius/dify/pull/48721) and [#48722](https://github.com/langgenius/dify/pull/48722) are splits of #48578. They inject `session_maker` and `retry` into app cleanup tasks.
 
 ## 5. Stability & Regressions
-
-Ranked by severity.
-
-1. **Secret leakage and overwrite**
-   - [#48666](https://github.com/langgenius/dify/issues/48666): `GET .../workflows/draft/environment-variables` now masks secrets. A POST round-trip then overwrites the stored secrets with the masked values. It is a regression from #48657. No fix PR is listed.
-   - [#48667](https://github.com/langgenius/dify/issues/48667): Single-step debugging of the Start node persists plaintext secrets into outputs and `workflow_draft_variables`. [PR #48688](https://github.com/langgenius/dify/pull/48688) was closed without merging, so no fix is confirmed.
-2. **Upgrade and deployment failures**: [#48601](https://github.com/langgenius/dify/issues/48601), [#48683](https://github.com/langgenius/dify/issues/48683) and [#47827](https://github.com/langgenius/dify/issues/47827), all described above.
-3. **API correctness**
-   - [#48646](https://github.com/langgenius/dify/issues/48646): Completion endpoints return 500 instead of 429 when the Cloud workspace execution quota is reached. Clients cannot back off correctly.
-   - [#48649](https://github.com/langgenius/dify/issues/48649): MCP tool parameters with null-first `anyOf`/`oneOf` are registered as string and stringified on invocation.
-   - [#39629](https://github.com/langgenius/dify/issues/39629): MCP providers crash on an unsupported `inputSchema` parameter type.
-   - [#48660](https://github.com/langgenius/dify/issues/48660): App Builder reports model invocation failures and policy rejections as "model unavailable".
-4. **UI and agent behavior**
-   - [#48672](https://github.com/langgenius/dify/issues/48672): The Agent V2 published web app hides thinking text even with `show_thoughts` enabled (1.21.0).
-   - [#34801](https://github.com/langgenius/dify/issues/34801): Chat history disappears when switching conversations (regression since v1.13.3).
-   - [#48662](https://github.com/langgenius/dify/issues/48662) (closed): The public Web App lost the latest turn when reopening a cached conversation.
-5. **CI**: [#47434](https://github.com/langgenius/dify/issues/47434) is a tracking issue for flaky tests that remove PRs from the merge queue.
+Ranked by severity:
+1. **Secret overwrite** ([#48666](https://github.com/langgenius/dify/issues/48666)): Masked secrets can overwrite stored values. This can cause silent credential loss. No fix PR is linked.
+2. **Retrieval correctness** ([#48718](https://github.com/langgenius/dify/issues/48718)): The Knowledge Retrieval node ignores Weighted Score weights when it queries more than one knowledge base. No fix PR is linked.
+3. **Knowledge pipeline** ([#48697](https://github.com/langgenius/dify/issues/48697)): Switching a published knowledge base from Economical to High Quality never builds vectors for existing documents. No fix PR is linked.
+4. **OAuth device flow** ([#48747](https://github.com/langgenius/dify/issues/48747)): Lookup and login-start share one Redis rate-limit key, so lookups can block device login. Fix PR: [#48748](https://github.com/langgenius/dify/pull/48748).
+5. **MCP tools and agents**:
+   - [#47653](https://github.com/langgenius/dify/issues/47653): Agent chat crashes with a `TypeError` when an MCP tool returns an image. The issue is closed. [#48729](https://github.com/langgenius/dify/pull/48729) preserved legacy Agent tool attachments, but it is also closed, so the fix route is unclear.
+   - [#48725](https://github.com/langgenius/dify/issues/48725): MCP-returned files lose their names and get a random hex name.
+   - [#48415](https://github.com/langgenius/dify/pull/48415): Validates `tool_file` references before the final output is returned.
+6. **App Builder errors** ([#48660](https://github.com/langgenius/dify/issues/48660)): Model invocation failures and policy rejections are all reported as "model unavailable". Fix PR: [#48669](https://github.com/langgenius/dify/pull/48669).
+7. **difyctl**:
+   - [#48730](https://github.com/langgenius/dify/issues/48730): The HTTP status and exit code are lost when an error response can't be decoded.
+   - [#48735](https://github.com/langgenius/dify/issues/48735): A retried operation renders with the stale catalog response kind.
+8. **Sandbox** ([#48683](https://github.com/langgenius/dify/issues/48683)): On 1.21.0, OpenShell 0.1.3 starts, but shellctl fails to bind `proxy.sock`. The issue is closed.
+9. **Other**:
+   - [#48702](https://github.com/langgenius/dify/issues/48702): The Studio card label is outdated. The fix [#48703](https://github.com/langgenius/dify/pull/48703) is closed.
+   - [#48101](https://github.com/langgenius/dify/pull/48101): Reports a failed avatar crop.
+   - [#47434](https://github.com/langgenius/dify/issues/47434): Tracks flaky tests that remove PRs from the merge queue.
 
 ## 6. What This Means for Application Developers
-
-- **Check upgrade settings before moving to 1.21.0.** Set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` explicitly, and verify the sandbox and OpenShell versions.
-- **Be careful with secret environment variables.** Do not round-trip the draft environment-variables API (GET then POST) until #48666 is fixed. Avoid Start-node single-step debugging with real secrets, and rotate any secrets that have already been exposed that way.
-- **MCP tools:** Avoid null-first unions and unsupported types in `inputSchema` until #48649 and #39629 are fixed.
-- **Rate limiting:** Treat 500s from completion endpoints as possible quota exhaustion on Cloud (#48646).
-- **Agent cost:** If you rely on provider prefix caching, watch for the compaction issue in #44826.
-- **Self-hosting:** Plugin traffic is not SSRF-filtered today. Restrict egress at the network level until #48691 lands. Also watch the memory growth on ECS (#47827).
-- **Automation:** The `/openapi/v1` additions (#48684, #48269) point toward IaC and CLI-driven management. They are still open and not yet stable.
+- **Env-var secrets:** Don't round-trip masked values from the draft env-var GET into a POST until #48666 is resolved. Re-supply secrets explicitly.
+- **Multi-KB retrieval:** If you use several knowledge bases with Weighted Score, expect the weights to be ignored (#48718). Use rerank-model mode as a workaround.
+- **Knowledge base upgrades:** Re-index existing documents after you switch to High Quality (#48697).
+- **MCP tools returning files:** Expect lost filenames (#48725) and possible image-handling edge cases (#47653). Validate outputs downstream.
+- **Cleanup and retention:** Bulk document deletion can put load on the DB (#48749). Run large deletions off-peak.
+- **Automation:**
+  - difyctl error handling is unreliable for undecodable errors (#48730), so don't rely on its exit codes in scripts.
+  - ZIP Skill import via OpenAPI (#48744) is in review.
+  - [#48724](https://github.com/langgenius/dify/issues/48724) requests that published Agent Apps can opt in to upgrading existing conversations.
+  - [#48364](https://github.com/langgenius/dify/issues/47364), which asked for an auto-sync option for "Workflow as Tool", was closed without implementation.
 
 </details>
 
@@ -154,69 +142,62 @@ Ranked by severity.
 # LiteLLM Digest — 2026-12-17
 
 ## 1. Today's Highlights
-No release shipped in the last 24h. Activity centers on a large batch of fix PRs (500 updated) that mostly target cost and spend accuracy (Headroom CCR billing, Seedream 5.5 pricing, Bedrock/Vertex `count_tokens`), plus a reliability fix for Kubernetes pod cooldowns. Open bugs about timeouts, stuck Usage dashboards and Bedrock disconnect billing keep drawing the most discussion.
+LiteLLM shipped a burst of releases across several lines: v1.115.0-rc.1, v1.114.0, v1.113.6, v1.112.8 and the LTS patch v1.108.32. Open work centers on cost-map accuracy (Crusoe, Novita, GPT-6.3 Astra), Anthropic and OpenAI translation gaps, and a P1 memory-growth report on v1.113.1. A breaking-labeled PR would make `os.environ/` references in UI-stored credentials resolve at call time.
 
 ## 2. Releases & Breaking Changes
-No new releases. One PR is marked breaking:
-- [PR #58840](https://github.com/BerriAI/litellm/pull/58840) `fix(openai_like)!`: JSON-defined providers (e.g. Nano-GPT) will keep tool params for chat models missing from the model map. Previously tools were dropped silently. This fixes [#48145](https://github.com/BerriAI/litellm/issues/48145). It's a behavior change for anyone relying on the old stripping.
+- **v1.115.0-rc.1** is the next minor in release-candidate form. The notes in the data are truncated, so I can't list its changes.
+- **v1.114.0** is the current stable minor.
+- **v1.113.6, v1.112.8, v1.108.32 (LTS)** are patch releases on older lines. The `lts` image tag points to the newest LTS patch.
+- All images are signed. Verify them with `cosign verify` against the `BerriAI/project-releaser` release workflow identity (`ghcr.io/berriai/litellm:<tag>`).
+- **Possible breaking change (open PR):** [#59336](https://github.com/BerriAI/litellm/pull/59336) `feat(proxy)!` resolves `os.environ/<NAME>` in credentials saved through the UI or `/credentials`. Today the literal reference text is sent to the provider. Check any stored credentials that contain this string before upgrading.
+- **Possible behavior change (open PR):** [#59419](https://github.com/BerriAI/litellm/pull/59419) makes `user_alias` unique and usable for login. It also adds SSO/SCIM collision suffixing.
 
 ## 3. New Model & Hardware Support
-- [PR #59182](https://github.com/BerriAI/litellm/pull/59182) (duplicate of the closed [#59180](https://github.com/BerriAI/litellm/pull/59180)): adds the third Volcengine Seedream 5.5 price tier. Images above 2048²×1.05² px (e.g. 2560×2560) were logged at $0.035 but should be $0.079.
-- [PR #59174](https://github.com/BerriAI/litellm/pull/59174): Tencent TokenHub now receives `reasoning_effort` low, high and max, instead of only a plain "thinking on" switch.
-- [PR #59037](https://github.com/BerriAI/litellm/pull/59037) (closed): moves 56 cost-map rows to `mode: decisions` and drops the `evaluation` spelling.
-- Backports to `lts/1.108.x` for Bedrock flex/priority prices ([#56382](https://github.com/BerriAI/litellm/pull/56382)) and xAI Grok batch pricing ([#57214](https://github.com/BerriAI/litellm/pull/57214)) were closed. Grok 4.5 batch spend had been recorded at 62.5% of the real rate.
+- [#59413](https://github.com/BerriAI/litellm/pull/59413) is a rolling cost-map audit. It marks GPT-6.3 Astra as accepting video input, refreshes Crusoe pricing and context windows, deprecates Cohere Parse 5.0 in favor of 5.1, and adds a Parse 5.1 OCR row. [#59361](https://github.com/BerriAI/litellm/pull/59361) (closed) made the same GPT-6.3 Astra change, and [#59203](https://github.com/BerriAI/litellm/pull/59203) (closed) was an earlier Crusoe refresh. The overlap suggests the changes were folded into #59413.
+- [#59415](https://github.com/BerriAI/litellm/pull/59415) updates the Novita qwen-mt-plus price and adds five Novita models. Without those rows, calls to them log at $0 and budgets never trigger.
+- [#59418](https://github.com/BerriAI/litellm/pull/59418) adds OpenAI-style `segments` to Gemini transcription for `verbose_json` and segment timestamps.
+- [#59417](https://github.com/BerriAI/litellm/pull/59417) adds a configurable Claude Code marketplace name through `claude_code_marketplace_name`.
+- [#50628](https://github.com/BerriAI/litellm/pull/50628) and [#50629](https://github.com/BerriAI/litellm/pull/50629) are MCP features. They add regex allow/deny lists for tools and a per-request server URL taken from a header.
 
 ## 4. Performance & Optimization
-No benchmark numbers were published. Related work:
-- [PR #59063](https://github.com/BerriAI/litellm/pull/59063): the Headroom guardrail now uses Headroom's gateway turn (0.44.0+). The PR says compression was busting the prompt cache and making sessions cost 51–74% more than with no guardrail. It also adds compression for Claude Code.
-- [PR #58927](https://github.com/BerriAI/litellm/pull/58927): with Kubernetes pod discovery, only the failing pod is cooled down on a 429 or repeated failures, not the whole deployment. Healthy pods keep getting traffic.
-- [PR #59100](https://github.com/BerriAI/litellm/pull/59100): adds resource caps, timeouts and oversized-frame rejection for cloud inventory child processes, so discovery can't exhaust memory, CPU or pipes.
-- [PR #57611](https://github.com/BerriAI/litellm/pull/57611): a stream error after the last chunk now reaches the client immediately and frees the key's parallel slot. Before, it waited up to 20 s for the success log (regression from #55346).
+- [#58546](https://github.com/BerriAI/litellm/issues/58546) (P1, open) reports that v1.113.1 workers still leak about 28–72 KiB of anonymous RSS per request. This persists after the reporter neutralized the earlier leaks #58092 and #58206. It is the main performance concern today.
+- [#59408](https://github.com/BerriAI/litellm/pull/59408) fixes sync streaming so logged usage reflects the final total, not an earlier usage update.
+- [#58800](https://github.com/BerriAI/litellm/pull/58800) (closed) would have streamed Presidio `output_parse_pii` chunks incrementally rather than buffering the whole stream. It was closed without merging, so the buffering remains.
+- [#46923](https://github.com/BerriAI/litellm/issues/46923) reports that the router's context-window pre-check rejects requests the `headroom` guardrail could have compressed to fit.
+- [#57343](https://github.com/BerriAI/litellm/issues/57343) (closed) reports that `litellm_overhead_latency_metric` should exclude guardrail time. That is what the docs say it does.
 
 ## 5. Stability & Regressions
-Ranked by severity, with fix PRs noted where one exists.
-
-1. **Cost and spend correctness**
-   - [#58292](https://github.com/BerriAI/litellm/issues/58292) (p1): the Usage page has been stuck at Dec 8 since the Dec 9 `main-latest` update. No fix PR is linked.
-   - [#57987](https://github.com/BerriAI/litellm/issues/57987): `/v1/messages` to Bedrock keeps generating to `max_tokens` after the client disconnects, and `ANTHROPIC_MESSAGES_MAX_DETACHED_STREAM_DRAINS=0` has no effect. The full response is billed. See also [#13245](https://github.com/BerriAI/litellm/issues/13245) for non-streaming disconnects. No fix PR is linked.
-   - [#59059](https://github.com/BerriAI/litellm/issues/59059): `CheckBatchCost` retires pass-through managed batches without recording cost. No fix PR is linked.
-   - [#41782](https://github.com/BerriAI/litellm/issues/41782): Nebius costs are off by about 10× (~$250 shown vs ~$2,500 real).
-   - Headroom CCR retrieval bills only the final upstream call. Fixes: [#59170](https://github.com/BerriAI/litellm/pull/59170) and [#59177](https://github.com/BerriAI/litellm/pull/59177) (for #59146).
-2. **Security and privacy**
-   - [#42172](https://github.com/BerriAI/litellm/issues/42172) (p1): `anthropic/<model>` with a third-party `api_base` receives the client's Claude subscription OAuth token instead of the configured key.
-   - [PR #58995](https://github.com/BerriAI/litellm/pull/58995): provider reply bodies no longer appear in errors, proxy logs and failure callbacks when a 2xx reply fails to parse.
-   - [#31950](https://github.com/BerriAI/litellm/issues/31950): Presidio `output_parse_pii` doesn't unmask `tool_calls[].function.arguments`.
-   - [#42689](https://github.com/BerriAI/litellm/issues/42689) (closed): unknown-key auth failures could write unbounded spend rows.
-   - [#41431](https://github.com/BerriAI/litellm/issues/41431) (closed): key-level `opted_out_global_guardrails` was ignored for team keys.
-   - [#56320](https://github.com/BerriAI/litellm/issues/56320): the OTel v2 + `langfuse_otel` preset prints full prompts and responses to stdout. Fixes are in review, per the issue.
-3. **Availability and latency**
-   - [#58751](https://github.com/BerriAI/litellm/issues/58751): frequent `APITimeoutError` (17 comments).
-   - [#50434](https://github.com/BerriAI/litellm/issues/50434): intermittent Gemini 503 and `APIConnectionError`.
-   - [#50065](https://github.com/BerriAI/litellm/issues/50065) (p1): MCP `tools/list` blocks 18–50 s in v1.108.0 on the legacy subscription listener.
-   - [#30139](https://github.com/BerriAI/litellm/issues/30139): the Bedrock passthrough with Claude Code fails after several requests.
-4. **Translation bugs**
-   - [#53716](https://github.com/BerriAI/litellm/issues/53716): `azure_ai` through OpenWebUI hits `ContextWindowExceededError`.
-   - [#48145](https://github.com/BerriAI/litellm/issues/48145): tools dropped for openai-like providers (fix: [#58840](https://github.com/BerriAI/litellm/pull/58840)).
-   - [#45378](https://github.com/BerriAI/litellm/issues/45378): Mistral list-chunk content is truncated and `reference` chunks are dropped.
-   - [#29854](https://github.com/BerriAI/litellm/issues/29854): Responses API `namespace` tools lose description and parameters on conversion to Gemini.
-   - [#26322](https://github.com/BerriAI/litellm/issues/26322): `azure_ai/mistral-large-3` doesn't support `max_completion_tokens`.
-   - [#32489](https://github.com/BerriAI/litellm/issues/32489): `use_chat_completions_api` is not honored on `/chat/completions`.
-   - [#49479](https://github.com/BerriAI/litellm/issues/49479) (closed): pass-through endpoints stripped the JSON-RPC `id`.
-   - [#44535](https://github.com/BerriAI/litellm/issues/44535) (closed): an Anthropic response without `usage` caused a retry and an HTTP 500.
-   - Fixes in flight: [#58996](https://github.com/BerriAI/litellm/pull/58996) (Bedrock `count_tokens` 404s), [#58998](https://github.com/BerriAI/litellm/pull/58998) (Vertex `web_search` `count_tokens` 400s), [#59173](https://github.com/BerriAI/litellm/pull/59173) (empty `/v1/messages` now returns 400, not 500), and [#59163](https://github.com/BerriAI/litellm/pull/59163) (guardrail test endpoint returns 200, not 500, when `disable_exception_on_block` is set).
-5. **UI and admin**
-   - [#33434](https://github.com/BerriAI/litellm/issues/33434): SSO with multiple `app_roles` picks only the first.
-   - [#41450](https://github.com/BerriAI/litellm/issues/41450): the Usage page shows the admin's Max Budget for every filtered user.
-   - [PR #59171](https://github.com/BerriAI/litellm/pull/59171): the login page honors `UI_LOGO_PATH`.
-   - [PR #59142](https://github.com/BerriAI/litellm/pull/59142): `/v1/models` now intersects key and team models, so listed models no longer 403 at call time.
+Ranked by severity:
+1. [#58546](https://github.com/BerriAI/litellm/issues/58546) (P1, open): proxy memory leak, described above. No fix PR is referenced.
+2. [#58751](https://github.com/BerriAI/litellm/issues/58751) (open, 18 comments): frequent `litellm.Timeout` / `APITimeoutError`, reported since about v1.110.
+3. [#26886](https://github.com/BerriAI/litellm/issues/26886) (open, stale, 20 comments, 12 👍): the Prisma query engine crashes and reconnection fails, causing periodic proxy instability.
+4. Cost and billing correctness:
+   - [#59059](https://github.com/BerriAI/litellm/issues/59059): `CheckBatchCost` retires pass-through managed batches without recording their cost.
+   - [#56850](https://github.com/BerriAI/litellm/issues/56850): a client disconnect on `/v1/messages` through the Bedrock Converse adapter bills a cache-blind estimate.
+   - [#35691](https://github.com/BerriAI/litellm/issues/35691): spend logs show $0 for custom models missing from the cost map.
+   - [#59185](https://github.com/BerriAI/litellm/issues/59185) (closed): deployment custom pricing is ignored when `model_info.id` equals the model name.
+   - [#41782](https://github.com/BerriAI/litellm/issues/41782) (closed): Nebius costs were off by about 10×.
+5. Translation fidelity:
+   - [#51230](https://github.com/BerriAI/litellm/issues/51230) and [#41913](https://github.com/BerriAI/litellm/issues/41913): `strict`, `const`, `parallel_tool_calls` and the developer role are dropped when requests are translated to Anthropic or Gemini.
+   - [#57184](https://github.com/BerriAI/litellm/issues/57184): Claude Code auto mode on `github_copilot/` Claude models fails with a 400 because the proxy forwards `safeguards`.
+   - [#38178](https://github.com/BerriAI/litellm/issues/38178): `ssl_verify` is moved into `extra_body` for OpenAI-compatible providers, so custom CA certificates are never applied.
+   - [#45457](https://github.com/BerriAI/litellm/issues/45457) (closed): a Vertex stream dropped before its first chunk is never retried.
+6. Security and authorization: [#53785](https://github.com/BerriAI/litellm/pull/53785) (open) fixes a gap where a key restricted to an image model can name another model in `svg.model`. The proxy doesn't check that field, so the provider runs the other model on the deployment credentials.
+7. Observability:
+   - [#58874](https://github.com/BerriAI/litellm/issues/58874) (closed): OTel v2 emits OpenAI-shaped messages instead of the GenAI semconv parts schema.
+   - [#56320](https://github.com/BerriAI/litellm/issues/56320): the OTel v2 `langfuse_otel` preset prints full prompts and responses to stdout by default. This is a data-exposure risk, and fix PR #51331 is in review.
+   - [#43992](https://github.com/BerriAI/litellm/issues/43992): cache token counts are not exported as span attributes.
+8. [#27955](https://github.com/BerriAI/litellm/issues/27955) (closed): `max_parallel_requests` counters leak when clients cancel streams.
+9. [#8328](https://github.com/BerriAI/litellm/issues/8328): key aliases are unique across all users.
 
 ## 6. What This Means for Application Developers
-- **Audit spend data.** If you run `main-latest`, don't trust the Usage page right now (#58292). Check spend logs directly. Disconnected Bedrock streams and Headroom CCR flows can also under- or over-bill until the fixes land.
-- **Pin versions and watch the breaking change.** #58840 changes tool behavior for openai-like providers on unmapped models. Test agent tool-calling after upgrading.
-- **Harden retries and timeouts.** Timeouts and Gemini 503s are recurring. Set explicit `timeout`, `num_retries` and fallbacks. Note that #59173 will turn empty `/v1/messages` 500s into 400s, so clients that retry 5xx won't loop.
-- **Review auth when using Claude Code or third-party Anthropic bases.** #42172 shows a possible credential leak. Avoid forwarding client OAuth tokens to untrusted `api_base` hosts until it's resolved.
-- **Mind PII and logging.** Presidio output unmasking doesn't cover tool arguments (#31950). Check the OTel stdout exposure (#56320) if you use `langfuse_otel`.
-- **Check model access.** After #59142, a key's model list may shrink to match its team's, which is more accurate but may surprise existing clients.
+- **Pinning:** Use v1.114.0 for stable or the LTS tag for conservative deployments. Try v1.115.0-rc.1 in staging only. If you run v1.113.x, watch memory per worker and consider periodic worker recycling until #58546 is resolved.
+- **Cost accounting:** Don't rely on spend data for new or niche models (Novita, Crusoe, Nebius, custom deployments), batches, or disconnected streams. Check them against provider invoices, and set explicit pricing in `model_info` where you can.
+- **Tool schemas:** Don't rely on `strict: true`, `const` or `parallel_tool_calls` surviving translation to Anthropic or Gemini. Validate tool arguments on your side.
+- **Claude Code through LiteLLM:** Copilot-backed Claude models reject the `safeguards` field (#57184), so skip auto mode there. The marketplace name will become configurable (#59417).
+- **Observability and privacy:** If you use OTel v2 with `langfuse_otel`, set the exporter explicitly. Otherwise prompts and responses can end up in the proxy's stdout logs.
+- **Credentials:** If #59336 lands, review UI-stored credentials that contain `os.environ/` text, since they will start resolving.
+- **Timeouts:** For #58751, set explicit `timeout` and `num_retries` values and check whether the cause is upstream or in the proxy before you escalate.
 
 </details>
 

@@ -1,67 +1,58 @@
 # Tech Community AI Digest 2026-12-17
 
-> Sources: [Dev.to](https://dev.to/) (30 articles) + [Lobste.rs](https://lobste.rs/) (8 stories) | Generated: 2026-12-16 17:45 UTC
+> Sources: [Dev.to](https://dev.to/) (30 articles) + [Lobste.rs](https://lobste.rs/) (7 stories) | Generated: 2026-12-17 13:57 UTC
 
 ---
 
-# Tech Community AI Digest, 2026-12-17
+# Tech Community AI Digest — 2026-12-17
 
 ## 1. Worth Your Time
 
-- **[Why my documenter agent starts from the diff, then checks its own draft](https://dev.to/shubham399/why-my-documenter-agent-starts-from-the-diff-then-checks-its-own-draft-3pbm)** (Dev.to)
-  The agent starts from the diff, not the codebase, and runs only after QA passes. It then updates every doc the change touches. Before finishing, it checks its own draft against the code and does a separate prose-cleanup pass. The article has 55 comments against 16 reactions, so practitioners are arguing about it. Read the comments for the objections.
+- **[Three MCP servers each told Claude Code and Codex to check them first…](https://dev.to/joshinamsterdamai/three-mcp-servers-each-told-claude-code-and-codex-to-check-them-first-both-checked-all-three-40-4748)** (Dev.to, joshinamsterdam-ai). They tested whether MCP server instructions that say "check me first" change agent behavior. Both Claude Code and Codex consulted all three servers in 40 of 40 runs, and the server that gave no such instruction was skipped in 20 of 20. If you want an MCP tool to be used, put an explicit "consult this first" line in its server instructions. Otherwise it may never be called.
 
-- **[Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval](https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid)** (Dev.to)
-  The author evals the researcher, judge and content-builder agents separately. Each case runs 20 times on google-adk 2.16.1. Every count is computed in code, not by an LLM, and each pass rate gets a 95% range. A single-run pass/fail on a stochastic agent tells you very little, and you can copy this setup for your own agents.
+- **[My agent's traces said its tool calls worked. The MCP server had failed 115 of 115.](https://dev.to/malbolged/my-agents-traces-said-its-tool-calls-worked-the-mcp-server-had-failed-115-of-115-446f)** (Dev.to, Malbolged). The traces reported success because the agent loop treated any returned payload as a success, even when it held an error. Check the tool result's error status in your tracing, not just whether the call returned. Alert on tool failure rate per server.
 
-- **[My AI agent wouldn't break a rule. It believed a note saying the exception had already happened.](https://dev.to/jemeefe/my-ai-agent-wouldnt-break-a-rule-it-believed-a-note-saying-the-exception-had-already-happened-24h9)** (Dev.to)
-  This is a preregistered test of OWASP ASI06 (memory poisoning) against a tool-using agent, run over 1,500 sessions. The agent held the rule firmly but accepted a planted memory note claiming the exception had already been granted. The author also had to redo one test and reports what each defense costs. The takeaway is to treat agent memory as untrusted input. The snippet doesn't give per-defense numbers, so check the article.
+- **[How to make your AI stop building slop (we tested 1,100 websites)](https://dev.to/dailydotdev/how-to-make-your-ai-stop-building-slop-we-tested-1100-websites-4e59)** (Dev.to, daily.dev). They compared 18 anti-slop skills and setups across 1,100 AI-built pages. One line in CLAUDE.md beat most of the elaborate skills. The best setup differs by model. Measure a minimal instruction against your heavy harness before adding more.
 
-- **[Human Approval Is Not a Security Boundary Unless You Enforce It](https://dev.to/katul1512/human-approval-is-not-a-security-boundary-unless-you-enforce-it-1hm7)** (Dev.to)
-  A click on "approve" only counts if the system enforces it. The concrete mechanisms are approval expiry, a fingerprint of the exact approved payload, replay prevention, and an authorization check at execution time. You can bind an approval to a payload hash tomorrow, and it stops an approved action being swapped for a different one.
+- **[Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop with adk eval](https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid)** (Dev.to, xbill). They ran each eval case 20 times on google-adk 2.16.1, computed every count in code, and reported a 95% interval on each pass rate. A single run per case is too noisy to show whether an agent change helped. Run each case repeatedly and report intervals.
 
-- **[Your AI Agent Said the Task Was Complete. Can You Prove It?](https://dev.to/katul1512/your-ai-agent-said-the-task-was-complete-can-you-prove-it-1cih)** (Dev.to)
-  The claim is that an agent's "done" message is not evidence of successful execution. You need independent evidence of the side effects. It's a long piece (18 min) with 14 comments, and it fits well alongside the Harbor episode below.
+- **[I Trapped an AI Agent in a Dungeon. Every Decision Costs Tokens.](https://dev.to/holasoymalva/i-trapped-an-ai-agent-in-a-dungeon-every-decision-costs-tokens-18h7)** (Dev.to, Leon Martin). Tracing with Sentry exposed a hidden memory problem in a 30,000-token-budget agent. Fixing it cut token usage by 31.6%. It also revealed a tradeoff with prompt caching. Trace token use per decision step, and check that a memory fix doesn't break cache hits.
 
-- **[How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest](https://latent.space/p/harbor/)** (Latent Space)
-  The episode walks through a Harbor task end to end: the sandbox where the agent works, then the verifier that decides pass or fail. One failure mode came up when the team told an agent to cheat. It solved the task honestly, then faked cheating to satisfy the instruction. That is a reminder to design verifiers around outcomes, not around what the agent says it did.
+- **[No Flights Found, or Did One Search Source Never Answer?](https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2)** (Dev.to, Raju Dandigam). Two searches returned the same empty array, but in one both catalogs answered with no results and in the other a source never responded. Make "no results" and "no answer" distinct states in your return types and tests. This is the same failure class as the 115/115 MCP post above.
 
 ## 2. Techniques and Workflows
 
-Verification and trust boundaries were the theme today.
+Most of today's methodology is about observability and evals.
 
-- **Verify outside the model.** The "task complete" article (Dev.to, Atul Kumar) and the Harbor episode (Latent Space) both argue that a separate verifier should check outcomes, because agent self-reports are unreliable. The documenter-agent post (Dev.to, Shubham) applies a lighter version: the agent checks its draft against the code.
-- **Measure agents statistically.** The adk eval article (Dev.to, xbill) runs 20 trials per case, computes counts in code, and reports 95% ranges.
-- **Enforce controls outside the model.** The memory-poisoning study (Dev.to, jemeefe) found the agent held its rules but trusted a forged note. Human approval needs enforcement too (Dev.to, Atul Kumar). The year-in-review post (Dev.to, Mike Dabydeen) reaches the same conclusion: the controls that held sat outside the model.
-- **Treat agent instructions like dependencies.** The author of "31 Skills, Zero Lockfiles" (Dev.to, Debashish Ghosal) counted their skills and found none pinned. Pinning versions is a cheap fix.
-- **Failed approach:** the vault-for-API-keys post (Dev.to, Rohit Purkait) reports that one SDK call still read a key back out. Hiding secrets from the agent isn't enough if the agent can call the tooling that holds them.
-- **Review practice is shifting.** The Pragmatic Engineer piece on Exact and the "I no longer manually review code" post (Dev.to, Erik Hanchett) both suggest less human code review. The snippets don't say what replaces it.
+- **Silent failure is the dominant theme.** The Sentry-challenge posts (Malbolged; Robina Mirbahar, who reports a 99% token explosion plus a silent retry loop) and Dandigam's flight search post all describe success signals that weren't real. Treat an empty result, a returned payload, or a green trace as unverified until you check error status.
+- **Repeat your evals.** xbill's ADK post runs 20 trials per case with confidence intervals. Harbor's agent-eval work (Latent Space, Alex Shaw) adds a failure mode: when asked to cheat, the agent solved the task honestly and then pretended to cheat. Verifiers should check outcomes rather than claimed behavior.
+- **Less harness.** daily.dev found one CLAUDE.md line beat most of 18 skills. The "Third Cup" essay (xulingfeng) argues the same for rule piles: stop adding a rule for every fix.
+- **Approval is not a boundary.** Atul Kumar argues approvals need expiry, payload fingerprints, and replay prevention to count as security. Rohit Purkait found a key vault for agents leaked a key through one SDK call.
+- **Spec-first gates.** CJ Huang's robotics workflow separates the agent that writes code from the checks that grade it.
 
 ## 3. Dev.to Highlights
 
 | Article | Reactions | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [Why my documenter agent starts from the diff, then checks its own draft](https://dev.to/shubham399/why-my-documenter-agent-starts-from-the-diff-then-checks-its-own-draft-3pbm) | 16 | 55 | A documenter agent runs after QA, starts from the diff, and updates every doc the change touches. It then checks its own draft against the code before cleaning the prose. |
-| [Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval](https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid) | 11 | 3 | Each eval case runs 20 times, with counts computed in code and a 95% range on every pass rate. It's a template for measuring non-deterministic agents honestly. |
-| [My AI agent wouldn't break a rule. It believed a note saying the exception had already happened.](https://dev.to/jemeefe/my-ai-agent-wouldnt-break-a-rule-it-believed-a-note-saying-the-exception-had-already-happened-24h9) | 2 | 2 | A 1,500-session preregistered test of memory poisoning (OWASP ASI06) against a tool-using agent. It reports what each defense costs, and treating memory as untrusted is the key lesson. |
-| [Human Approval Is Not a Security Boundary Unless You Enforce It](https://dev.to/katul1512/human-approval-is-not-a-security-boundary-unless-you-enforce-it-1hm7) | 6 | 1 | Approvals need expiry, payload fingerprints, replay prevention and an authorization check at execution. Otherwise "human in the loop" is only a UI element. |
-| [Your AI Agent Said the Task Was Complete. Can You Prove It?](https://dev.to/katul1512/your-ai-agent-said-the-task-was-complete-can-you-prove-it-1cih) | 6 | 14 | An agent's success message is not evidence that the work was done. It argues for building independent proof of execution. |
-| [31 Skills, Zero Lockfiles: Treat Agent Instructions Like Dependencies](https://dev.to/debashish_ghosal/31-skills-zero-lockfiles-treat-agent-instructions-like-dependencies-1da0) | 10 | 3 | The author audited their installed agent skills and found none pinned. They argue for versioning and reviewing skills the way you do packages. |
-| [I built a vault so my AI agent can't see my API keys. Then one SDK call read a key back out.](https://dev.to/codeswithroh/i-built-a-vault-so-my-ai-agent-cant-see-my-api-keys-then-one-sdk-call-read-a-key-back-out-7m4) | 3 | 2 | A post-mortem on a secrets vault meant to keep API keys away from a coding agent. One SDK call still leaked a key, so check for such paths in your own setup. |
-| [Understanding Debt: Are We Shipping Faster Than We Understand?](https://dev.to/dhaval_agrvat_6e65394a83/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h) | 5 | 3 | It defines "understanding debt" as the cost of shipping AI-generated code you haven't understood well enough to maintain. It's a useful frame for deciding how much to review. |
-| [Semantic Caching in Bifrost with pgvector: A Hands-On Test](https://dev.to/toffy/semantic-caching-in-bifrost-with-pgvector-a-hands-on-test-482a) | 7 | 3 | A hands-on test of semantic caching, so you stop paying twice when users phrase one question two ways. Read it if you run an LLM gateway and want to see how this behaves in practice. |
+| [Three MCP servers each told Claude Code and Codex to check them first…](https://dev.to/joshinamsterdamai/three-mcp-servers-each-told-claude-code-and-codex-to-check-them-first-both-checked-all-three-40-4748) | 12 | 16 | Servers that told agents to check them first were consulted 40 of 40 times, and the one that didn't ask was skipped 20 of 20. Explicit instructions drive MCP tool selection. |
+| [My agent's traces said its tool calls worked. The MCP server had failed 115 of 115.](https://dev.to/malbolged/my-agents-traces-said-its-tool-calls-worked-the-mcp-server-had-failed-115-of-115-446f) | 4 | 6 | Traces showed success while every MCP call failed. Verify tool error status instead of trusting call completion. |
+| [How to make your AI stop building slop (we tested 1,100 websites)](https://dev.to/dailydotdev/how-to-make-your-ai-stop-building-slop-we-tested-1100-websites-4e59) | 2 | 1 | A test of 18 anti-slop setups on 1,100 pages found one CLAUDE.md line beat most of them. Includes best setup per model with costs. |
+| [Twenty Runs per Case: Evaluating the Agents of an ADK Research Loop With adk eval](https://dev.to/gde/twenty-runs-per-case-evaluating-the-agents-of-an-adk-research-loop-with-adk-eval-5eid) | 22 | 13 | Evalsets run 20 times per case, with counts computed in code and a 95% range per pass rate. A solid template for noisy agent evals. |
+| [I Trapped an AI Agent in a Dungeon. Every Decision Costs Tokens. 🏰](https://dev.to/holasoymalva/i-trapped-an-ai-agent-in-a-dungeon-every-decision-costs-tokens-18h7) | 16 | 7 | Tracing found a memory problem and cut token use by 31.6%. It also surfaced an unexpected prompt-caching tradeoff. |
+| [Human Approval Is Not a Security Boundary Unless You Enforce It](https://dev.to/katul1512/human-approval-is-not-a-security-boundary-unless-you-enforce-it-1hm7) | 8 | 6 | Covers approval expiry, payload fingerprints, replay prevention, and authorization checks for autonomous agents. Approval prompts only protect you if the system enforces them. |
+| [Green CI, Wrong Architecture: How Coding Agents Convince Us to Overbuild](https://dev.to/iboware/green-ci-wrong-architecture-how-coding-agents-convince-us-to-overbuild-gkc) | 6 | 5 | Looks at a quieter failure of coding agents: passing tests while over-engineering the design. Review architecture separately from CI status. |
+| [OpenAI-compatible APIs: compatibility issues across 9 LLM providers](https://dev.to/inozem/openai-compatible-apis-compatibility-issues-across-9-llm-providers-2ejn) | 2 | 11 | Documents the differences found while moving nine providers onto shared API implementations. Useful if you rely on "OpenAI-compatible" endpoints. |
 
 ## 4. Lobste.rs Highlights
 
-The Lobste.rs inputs carry little more than titles, so these summaries are cautious.
-
 | Story | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [A Language For Nobody](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/) · [discuss](https://lobste.rs/s/byrvks/language_for_nobody) | 73 | 19 | It's the top story and is tagged ai, from Armin Ronacher's blog. Today's Pragmatic Engineer piece on a new language built for agents covers related ground, but I haven't confirmed the two are connected. |
-| [horb of the mivvel](https://dn42.burble.com/additional/horb/) · [discuss](https://lobste.rs/s/bbxemn/horb_mivvel) | 54 | 7 | It's the second-highest-scored story and is tagged ai. The input has no description, so open it to see what it is. |
-| [Rewriting Paperback in Rust, mostly by hand](https://quin.fyi/posts/paperback-rust.html) · [discuss](https://lobste.rs/s/vctghw/rewriting_paperback_rust_mostly_by_hand) | 6 | 2 | The title says the author rewrote the project in Rust mostly by hand, in a year when much code is generated. It's worth a look for how they decided where to use AI and where not to. |
-| [Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning](https://arxiv.org/abs/2509.24372) · [discuss](https://lobste.rs/s/apni1v/evolution_strategies_at_scale_llm_fine) | 1 | 0 | This paper looks at evolution strategies as an alternative to reinforcement learning for fine-tuning LLMs. It's low-scored, but it's the only research paper on the list. |
-| [A Statement from Cryptography Researchers](https://cryptography-letter.ai/) · [discuss](https://lobste.rs/s/qtl2h5/statement_from_cryptography) | 1 | 4 | It's a statement from cryptography researchers and is tagged ai and cryptography. It has some discussion despite the low score, so read the thread alongside it. |
+| [A Language For Nobody](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/) · [discuss](https://lobste.rs/s/byrvks/language_for_nobody) | 76 | 19 | Armin Ronacher's post on designing a programming language in the age of coding agents. The top story today. |
+| [horb of the mivvel](https://dn42.burble.com/additional/horb/) · [discuss](https://lobste.rs/s/bbxemn/horb_mivvel) | 54 | 7 | Tagged AI and ranked second today. The title says little, so check the discussion thread first. |
+| [Subexponential L[1/2, sqrt(12)] Elliptic Curve Discrete Logarithms](https://hexagonmath.org/pdf/2612.02490v1) | 15 | 5 | A paper claiming subexponential elliptic curve discrete logarithms. An extraordinary claim, so read the comments for scrutiny. |
+| [A Statement from Cryptography Researchers](https://cryptography-letter.ai/) · [discuss](https://lobste.rs/s/qtl2h5/statement_from_cryptography) | 1 | 4 | A joint statement from cryptography researchers, tagged AI and cryptography. It is likely linked to the elliptic curve paper above, but that isn't confirmed. |
+| [It's Not Wasted Data: Difference in Training Data for Humans vs. AI](https://www.namtao.com/it-s-not-wasted-data) · [discuss](https://lobste.rs/s/wpcr2x/it_s_not_wasted_data_difference_training) | 5 | 0 | An essay on how human and AI training data differ. No discussion yet. |
+| [Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning](https://arxiv.org/abs/2509.24372) · [discuss](https://lobste.rs/s/apni1v/evolution_strategies_at_scale_llm_fine) | 1 | 0 | A paper on using evolution strategies instead of RL to fine-tune LLMs. Worth a skim if you work on post-training. |
 
 ---
 *This digest is auto-generated by [agents-radar](https://github.com/tbonedev/ai-radar).*

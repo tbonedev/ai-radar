@@ -1,80 +1,80 @@
 # Hugging Face Trending Models Digest 2026-12-17
 
-> Source: [Hugging Face Hub](https://huggingface.co/) | 30 models | Generated: 2026-12-16 17:45 UTC
+> Source: [Hugging Face Hub](https://huggingface.co/) | 30 models | Generated: 2026-12-17 13:57 UTC
 
 ---
 
 # Hugging Face Trending Models Digest — 2026-12-17
 
-## 1. Today's Highlights
+## Today's Highlights
 
-Alibaba's **Qwen4-35B-A3B** dominates the chart: the official release has 10,095 likes, and about a dozen community quantizations, fine-tunes and uncensored variants sit alongside it. DeepSeek's **V4.1-Flash-1214** is the second major open-weight LLM family with a cluster of derivatives. **Lightricks LTX-2.5** is the most-liked model of the day at 15,896 likes and 3,327,061 downloads. Thinking Machines' **Inkling-2-Mini** (4,527 likes) is a notable debut from a new lab. Ideogram, ACE-Music, Cohere and Google's Magenta RealTime each shipped open releases in image, music and speech.
+Alibaba's **Qwen4-35B-A3B** dominates the board. The official release has 10,294 likes, and about a dozen community derivatives sit beside it: GGUF quantizations, uncensored and abliterated variants, and a coding distillation. **DeepSeek-V4.1-Flash-1214** follows the same pattern, with quantizations and uncensored forks appearing within days. Lightricks' **LTX-2.5** leads multimodal with 16,040 likes, the highest on the list. Meta's **SAM 3** (8,915 likes) and Thinking Machines' **Inkling-2-Mini** (4,569 likes) are the other notable launches.
 
-## 2. Trending Models
+## Trending Models
 
 ### 🧠 Language Models
 
 | Model | Author | Likes | Downloads | Summary |
 | :--- | :--- | ---: | ---: | :--- |
-| [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Qwen | 10,095 | 355,962 | Apache-2.0 multimodal mixture-of-experts model with 35B total parameters and roughly 3B active per token. It is trending as the base for most of today's derivatives. |
-| [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | deepseek-ai | 3,149 | 44,508 | DeepSeek's latest Flash-tier image-text-to-text model, released on 12/14. It has already drawn GGUF and uncensored variants. |
-| [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | thinkingmachines | 4,527 | 516,525 | Conversational MoE model using the new `inkling2_loop` architecture. It draws strong interest for a first-generation release, with 516,525 downloads. |
-| [thinkingmachines/Inkling-2-Mini-Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base) | thinkingmachines | 473 | 7,124 | Pretrained base checkpoint of Inkling-2-Mini. It is aimed at researchers who want to fine-tune or study the architecture. |
-| [Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) | Nanbeige | 1,624 | 16,770 | Compact 3B text-generation model. It has strong likes for its size, which suggests it is popular for on-device use. |
-| [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) | BILGEM-AI | 568 | 6,670 | 9B base model built on the Qwen3 architecture by BİLGEM. It is likely aimed at Turkish-language use. |
-| [Cloudflare/clef-2](https://huggingface.co/Cloudflare/clef-2) | Cloudflare | 439 | 2,855 | Cloudflare's model built on the `qwen4_moe` architecture. It signals infrastructure vendors adopting Qwen4 as a base. |
-| [baidu/Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) | baidu | 3,410 | 47,014 | Vision-language model on the `deepseek_vl_v2` architecture, tagged for SVG generation. Its 3,410 likes are high relative to its downloads. |
+| [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | deepseek-ai | 3,451 | 66,827 | Image-text-to-text "Flash" model in the DeepSeek V4.1 line. It is trending because it has already produced several quantized and uncensored derivatives. |
+| [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Qwen | 10,294 | 378,565 | Apache-2.0 mixture-of-experts model with a 35B total and 3B active parameter design, and image-text input. It is the base for most of today's community derivatives. |
+| [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | thinkingmachines | 4,569 | 533,226 | Conversational image-text model with a custom `inkling2_loop` architecture. It draws strong interest for a first-party release from a newer lab. |
+| [thinkingmachines/Inkling-2-Mini-Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base) | thinkingmachines | 510 | 8,236 | Base (pretrained) checkpoint of Inkling-2-Mini, an MoE model. It is aimed at researchers who want to fine-tune from the raw weights. |
+| [Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) | Nanbeige | 1,668 | 18,506 | Compact 3B text-generation LLM. It has strong likes for its size, which suggests interest in small on-device models. |
+| [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) | BILGEM-AI | 624 | 7,510 | 9B base model on the Qwen3 architecture from Türkiye's BİLGEM. It is notable as a national-institute open model. |
+| [Cloudflare/clef-2](https://huggingface.co/Cloudflare/clef-2) | Cloudflare | 487 | 3,436 | Image-text-to-text model built on the `qwen4_moe` architecture. It is a rare model release from an infrastructure provider. |
+| [LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb) | LoyalAI | 338 | 90,204 | Ternary-weight GGUF model that fits in about 6 GB and supports tool use. Its downloads are high relative to its likes, which suggests it is being used for local deployment. |
 
 ### 🎨 Multimodal & Generation
 
 | Model | Author | Likes | Downloads | Summary |
 | :--- | :--- | ---: | ---: | :--- |
-| [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) | Lightricks | 15,896 | 3,327,061 | Open video model covering text-to-video, image-to-video and video-to-video. It is the most-liked model of the day. |
-| [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) | ideogram-ai | 1,269 | 8,624 | Open-weight dev release of Ideogram's image model with image-editing support. It is notable as a proprietary lab publishing weights. |
-| [ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy) | ideogram-ai | 1,095 | 409,761 | Single-file ComfyUI packaging of Ideogram-4.6-dev. Its 409,761 downloads far exceed the diffusers version, showing the ComfyUI audience. |
-| [ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) | ACE-Music | 938 | 7,849 | Fast song-generation model in the open music-generation space. It trends on the speed of the Flash variant. |
-| [google/magenta-realtime-3](https://huggingface.co/google/magenta-realtime-3) | google | 604 | 21,217 | Google's real-time music model, shipped in TFLite format for on-device use. It supports text-to-audio and audio-to-audio. |
-| [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) | CohereLabs | 1,122 | 36,710 | Second-generation open speech recognition model from Cohere. It shows a text-focused lab expanding into audio. |
-| [fishaudio/realtime1-mini-thinker](https://huggingface.co/fishaudio/realtime1-mini-thinker) | fishaudio | 237 | 1,128 | Audio-in, text-out "thinker" model for realtime voice agents. It is an early entry in speech-native agent models. |
-| [facebook/grog3d](https://huggingface.co/facebook/grog3d) | facebook | 431 | 862 | Sparse-view 3D scene reconstruction model. It has few downloads but draws research interest. |
+| [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) | Lightricks | 16,040 | 3,390,345 | Open video model covering image-to-video, text-to-video and video-to-video. It has the most likes on the list. |
+| [facebook/sam3](https://huggingface.co/facebook/sam3) | facebook | 8,915 | 1,139,636 | Meta's Segment Anything 3, a mask-generation model with video support. Its 1.1M downloads show it is already in broad use. |
+| [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) | ideogram-ai | 1,326 | 9,175 | Open "dev" weights of Ideogram's image generation and editing model. It matters because Ideogram previously offered its models only through a hosted service. |
+| [ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy) | ideogram-ai | 1,176 | 431,816 | Single-file ComfyUI packaging of Ideogram 4.6 dev. It has about 47x the downloads of the original repo, so the ComfyUI workflow is clearly the main way people use it. |
+| [ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) | ACE-Music | 1,037 | 9,008 | Text-to-audio model for full song generation. It is trending as an open-weight music generator. |
+| [fishaudio/realtime1-mini-thinker](https://huggingface.co/fishaudio/realtime1-mini-thinker) | fishaudio | 300 | 1,418 | Audio-to-text model for realtime voice agents. It targets low-latency conversational use. |
+| [baidu/Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) | baidu | 3,462 | 49,907 | Baidu's image-to-text model for SVG generation, built on the DeepSeek-VL2 architecture. Its likes are high compared with its downloads, which suggests it is being bookmarked more than deployed. |
 
 ### 🔧 Specialized Models
 
 | Model | Author | Likes | Downloads | Summary |
 | :--- | :--- | ---: | ---: | :--- |
-| [SteelmanLabs/Dexter-1-0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) | SteelmanLabs | 539 | 2,962 | Sub-1B vision-language-action model for computer and browser use. It is notable for putting GUI agents in under a billion parameters. |
-| [facebook/universal-brain-base](https://huggingface.co/facebook/universal-brain-base) | facebook | 510 | 52,104 | Brain-decoding model covering EEG and fMRI. It is an unusual neuroscience entry on the list. |
+| [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) | CohereLabs | 1,163 | 40,276 | Second-generation speech recognition model from Cohere. It is a rare ASR release from a lab known mainly for text models. |
+| [SteelmanLabs/Dexter-1-0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) | SteelmanLabs | 588 | 3,645 | Sub-1B vision-language-action model for computer-use and browser-use agents. It is trending because of the small size of a GUI agent. |
+| [Sandflow/dust-research-v1-9b](https://huggingface.co/Sandflow/dust-research-v1-9b) | Sandflow | 237 | 1,089 | 9B research-oriented model on the `qwen3_5` base, tagged for image-to-3D. It is early, with limited adoption so far. |
 
 ### 📦 Fine-tunes & Quantizations
 
 | Model | Author | Likes | Downloads | Summary |
 | :--- | :--- | ---: | ---: | :--- |
-| [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | unsloth | 4,087 | 33,426,285 | Unsloth's GGUF build of Qwen4-35B-A3B. It has the most downloads on the list at 33,426,285. |
-| [AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) | AtomicChat | 3,961 | 13,017,502 | Uncensored GGUF of Qwen4-35B-A3B. It has 13,017,502 downloads, which shows strong demand for unrestricted variants. |
-| [SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF) | SC117 | 1,373 | 7,272,867 | Abliterated, uncensored GGUF with dynamic quantization. It has 7,272,867 downloads. |
-| [ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) | ISTA-DASLab | 2,326 | 5,044,120 | Mixed-precision GGUF using the GSQ and RCO quantization methods. It comes from a research lab, so it also works as a method showcase. |
-| [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) | strata-engine | 1,162 | 2,134,126 | Community MoE GGUF variant of Qwen4-35B-A3B. It has over 2M downloads. |
-| [sergiogmn/Qwen4-35B-A3B-Cyber-GGUF](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF) | sergiogmn | 612 | 1,443,710 | Cybersecurity-oriented imatrix GGUF of Qwen4-35B-A3B. It adds a domain-specialized option to the Qwen4 family. |
-| [ukisai/Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) | ukisai | 598 | 4,901 | Community variant of Qwen4-35B-A3B in safetensors format. It has low downloads for its likes. |
-| [shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB](https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB) | shinmegamiboson | 424 | 114,200 | Roughly 3.5-bit trellis quantization that shrinks the model to 10.6GB. It is aimed at consumer GPUs. |
-| [banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF](https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF) | banyohavlusu23 | 302 | 211,777 | Coding-focused GGUF distilled from Fable 5 outputs. It shows community distillation from proprietary models. |
-| [unsloth/DeepSeek-V4.1-Flash-1214-GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | unsloth | 306 | 550,650 | Unsloth's GGUF build of DeepSeek-V4.1-Flash-1214. It appeared within days of the base release. |
-| [OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored](https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored) | OpenUncensored | 446 | 4,032 | Uncensored fine-tune of DeepSeek-V4.1-Flash-1214. It is one of several unrestricted variants of the model. |
-| [AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF) | AtomicChat | 390 | 160,942 | Uncensored GGUF of DeepSeek-V4.1-Flash-1214 using GSQ-RCO quantization. It applies the same recipe AtomicChat used on Qwen4. |
+| [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | unsloth | 4,190 | 34,959,868 | Unsloth's GGUF build of Qwen4-35B-A3B. It has the most downloads on the list by a wide margin, at about 35M. |
+| [AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) | AtomicChat | 4,127 | 13,846,172 | Uncensored GGUF of Qwen4-35B-A3B. It has nearly as many likes as the unsloth build, and demand for uncensored variants is clearly high. |
+| [SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF) | SC117 | 1,445 | 7,815,924 | Abliterated GGUF that removes refusal behavior through weight edits. It has 7.8M downloads, which is high for an individual contributor. |
+| [ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) | ISTA-DASLab | 2,405 | 5,480,647 | Research-lab mixed-precision GGUF using the GSQ and RCO quantization methods. It is trending as an academic alternative to the usual community quants. |
+| [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) | strata-engine | 1,210 | 2,238,992 | MoE GGUF variant of Qwen4-35B-A3B from the Strata project. It has 2.2M downloads. |
+| [unsloth/DeepSeek-V4.1-Flash-1214-GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | unsloth | 352 | 1,021,422 | GGUF quantization of DeepSeek-V4.1-Flash-1214. It passed 1M downloads within days of the base release. |
+| [ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF) | ukisai | 317 | 365,086 | GSQ-RCO GGUF quantization of the Swift fine-tune of Qwen4. It stacks two community layers: fine-tune and quantization. |
+| [banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF](https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF) | banyohavlusu23 | 393 | 285,698 | Qwen4 GGUF distilled for coding from outputs of Fable 5. It shows continued interest in distilling frontier proprietary models into open weights. |
+| [AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF) | AtomicChat | 452 | 269,389 | Uncensored GSQ-RCO GGUF of DeepSeek-V4.1-Flash. It brings the Qwen-style uncensored treatment to DeepSeek. |
+| [shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB](https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB) | shinmegamiboson | 467 | 119,805 | 3.5-bit trellis quantization that shrinks Qwen4-35B-A3B to 10.6 GB. It targets 12–16 GB consumer GPUs. |
+| [ukisai/Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) | ukisai | 643 | 5,602 | Full-precision fine-tune of Qwen4-35B-A3B. It is the parent of the Swift GGUF listed above. |
+| [OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored](https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored) | OpenUncensored | 520 | 5,347 | Uncensored safetensors fine-tune of DeepSeek-V4.1-Flash-1214. It is the full-weight source for the uncensored GGUFs. |
 
-## 3. Ecosystem Signal
+## Ecosystem Signal
 
-Qwen4 is the clear momentum leader. Its derivatives account for about a third of the list, and Cloudflare's clef-2 builds on the `qwen4_moe` architecture. DeepSeek V4.1 is second, with its own GGUF and uncensored variants. Thinking Machines' Inkling-2 shows that new labs can still gain traction with open weights.
+Qwen4 is the dominant family. Fourteen of the 30 entries are Qwen4 or Qwen4-derived, and the official 35B-A3B release is among the most-liked models on the list. The family now has a full community pipeline of GGUFs, abliterations, distillations and custom quants. DeepSeek V4.1 Flash is the second family with a visible derivative layer, and it is following the same path a few days behind.
 
-Open weights dominate the list. Ideogram, Cohere and Google also published open checkpoints in image, speech and music. Proprietary labs appear mainly through distillation, such as the Fable-5-distilled coding GGUF.
+Open weights hold the strongest position. Apache-2.0 licensing, MoE designs with about 3B active parameters, and 10–35 GB quantizations put frontier-class capability on consumer hardware. Uncensored and abliterated variants account for a large share of downloads, so users are showing a clear preference for removing refusals.
 
-Quantization activity is intense. The GSQ-RCO and trellis-style methods compete with standard GGUF builds. Uncensored and abliterated variants draw heavy downloads, with 13,017,502 on AtomicChat's build. Download counts for GGUF builds far exceed those for the originals, so most users run these models locally.
+Quantization is now a research area in its own right. GSQ-RCO and trellis-based methods compete with the established unsloth builds. Distilling a proprietary model (Fable 5) into open weights is a notable trend. New entrants such as Thinking Machines, Cloudflare and Cohere's ASR model show that more labs are releasing open weights.
 
-## 4. Worth Exploring
+## Worth Exploring
 
-1. **[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)** — The reference model for the day's biggest trend. It is Apache-2.0 and active-parameter-light, and it is the base for the many derivatives.
-2. **[thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)** — The `inkling2_loop` architecture is new, and a base checkpoint is available alongside it for study.
-3. **[SteelmanLabs/Dexter-1-0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B)** — A sub-1B GUI-agent model. It is worth testing for browser automation on very small hardware.
+1. **[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)**: This is the reference model for the biggest ecosystem on the board. Its Apache-2.0 license and 3B active parameters make it practical to run, and it is the base for most of the community variants.
+2. **[Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5)**: It is the most-liked model today and covers several video tasks in one open checkpoint. It is worth testing as an open alternative to hosted video generation.
+3. **[shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB](https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB)**: This is useful for studying how trellis quantization performs at low bit-widths. It is also the quickest way to run a 35B MoE on a single consumer GPU.
 
 ---
 *This digest is auto-generated by [agents-radar](https://github.com/tbonedev/ai-radar).*
