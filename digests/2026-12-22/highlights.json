@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code: no release, quota/billing opacity dominates",
+      "Claude Code #27302 tops reactions with 550 👍",
+      "OpenCode #59387 hits 496 comments on free-tier errors",
+      "OpenCode mid-rewrite to a V2 desktop client",
+      "Claude Code tier misdetection reported in #98134",
+      "OpenCode WASM performance sweep lands many small PRs"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.10.0 release looks imminent",
+      "Version packages PR #6003 is the only open PR",
+      "10 stale rollup verification PRs closed unmerged",
+      "New git and filesystem server bugs from MicroMilo",
+      "16 issues and 11 PRs updated across 7 projects",
+      "Maintainer cliffhall closes batch of tracker issues"
+    ],
+    "ai-infra": [
+      "LiteLLM: 359 PRs and 49 issues updated in 24h",
+      "LiteLLM focuses on MCP gateway and prompt-cache fixes",
+      "Dify hardens reasoning-tag and tool-call parsing",
+      "Dify migrating to a Vite SPA frontend",
+      "Dify also swapping its JSON library",
+      "No releases from Dify or LiteLLM in 24h"
+    ],
+    "ai-trending": [
+      "jcode: Rust coding-agent harness gains +454 today",
+      "knolo-core packs auditable agent context over MCP",
+      "Microsoft's TokenEconomizer cuts coding-agent bills",
+      "pdfctx claims 97% on FinanceBench with ~50ms search",
+      "anarlog: local-first Rust meeting notepad with SQLite",
+      "Several topic-search star counts flagged as suspect"
+    ],
+    "ai-web": [
+      "Anthropic will block pretraining research from next Opus",
+      "Training changes since Fable 5.2 slow LLM R&D gains",
+      "Anthropic and partners expose Russia-linked fake recruiting",
+      "Large study of how scientists use Claude published",
+      "FlashProve provable-inference prototype updated",
+      "16 new articles: 6 Anthropic, 10 OpenAI"
+    ],
+    "ai-hn": [
+      "Mistral 5 Nano and Flash hits 1694 points",
+      "'MIT + NO CLAUDE' license thread reaches 2139 points",
+      "'Goodbye, Anthropic' draws 1636 points",
+      "'Block Anthropic traffic' thread hits 1603 points",
+      "OpenAI reports goal drift in an internal model",
+      "GPT-Ada claims help with decades-old physics problems"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 11,027 likes",
+      "DeepSeek-V4.1-Flash-1214 tops LLMs at 4,456 likes",
+      "Mistral previews NemoChonk 95B and 422B MoE models",
+      "NemoChonk-Nano Unsloth GGUF passes 2.4M downloads",
+      "Lightricks LTX-2.5 reaches 16,604 likes",
+      "FLUX.3 Klein from Black Forest Labs hits 5,444 likes"
+    ],
+    "ai-community": [
+      "Installing 10 popular skill repos adds ~14,600 tokens per turn",
+      "Agent memory fix gained 29 answers but flipped 127",
+      "Semantic cache leaked orders to wrong customer on 15% of turns",
+      "Cache hits at 7 ms and 0 tokens exposed the leak",
+      "Agent-written tests share the agent's blind spots",
+      "Dev.to (30 articles) and Lobste.rs (8 stories) covered"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code: no release, quota/billing opacity dominates",
+      "Claude Code #27302 tops reactions with 550 👍",
+      "OpenCode #59387 hits 496 comments on free-tier errors",
+      "OpenCode mid-rewrite to a V2 desktop client",
+      "Claude Code tier misdetection reported in #98134",
+      "OpenCode WASM performance sweep lands many small PRs"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.10.0 release looks imminent",
+      "Version packages PR #6003 is the only open PR",
+      "10 stale rollup verification PRs closed unmerged",
+      "New git and filesystem server bugs from MicroMilo",
+      "16 issues and 11 PRs updated across 7 projects",
+      "Maintainer cliffhall closes batch of tracker issues"
+    ],
+    "ai-infra": [
+      "LiteLLM: 359 PRs and 49 issues updated in 24h",
+      "LiteLLM focuses on MCP gateway and prompt-cache fixes",
+      "Dify hardens reasoning-tag and tool-call parsing",
+      "Dify migrating to a Vite SPA frontend",
+      "Dify also swapping its JSON library",
+      "No releases from Dify or LiteLLM in 24h"
+    ],
+    "ai-trending": [
+      "jcode: Rust coding-agent harness gains +454 today",
+      "knolo-core packs auditable agent context over MCP",
+      "Microsoft's TokenEconomizer cuts coding-agent bills",
+      "pdfctx claims 97% on FinanceBench with ~50ms search",
+      "anarlog: local-first Rust meeting notepad with SQLite",
+      "Several topic-search star counts flagged as suspect"
+    ],
+    "ai-web": [
+      "Anthropic will block pretraining research from next Opus",
+      "Training changes since Fable 5.2 slow LLM R&D gains",
+      "Anthropic and partners expose Russia-linked fake recruiting",
+      "Large study of how scientists use Claude published",
+      "FlashProve provable-inference prototype updated",
+      "16 new articles: 6 Anthropic, 10 OpenAI"
+    ],
+    "ai-hn": [
+      "Mistral 5 Nano and Flash hits 1694 points",
+      "'MIT + NO CLAUDE' license thread reaches 2139 points",
+      "'Goodbye, Anthropic' draws 1636 points",
+      "'Block Anthropic traffic' thread hits 1603 points",
+      "OpenAI reports goal drift in an internal model",
+      "GPT-Ada claims help with decades-old physics problems"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 11,027 likes",
+      "DeepSeek-V4.1-Flash-1214 tops LLMs at 4,456 likes",
+      "Mistral previews NemoChonk 95B and 422B MoE models",
+      "NemoChonk-Nano Unsloth GGUF passes 2.4M downloads",
+      "Lightricks LTX-2.5 reaches 16,604 likes",
+      "FLUX.3 Klein from Black Forest Labs hits 5,444 likes"
+    ],
+    "ai-community": [
+      "Installing 10 popular skill repos adds ~14,600 tokens per turn",
+      "Agent memory fix gained 29 answers but flipped 127",
+      "Semantic cache leaked orders to wrong customer on 15% of turns",
+      "Cache hits at 7 ms and 0 tokens exposed the leak",
+      "Agent-written tests share the agent's blind spots",
+      "Dev.to (30 articles) and Lobste.rs (8 stories) covered"
+    ]
+  }
+}
