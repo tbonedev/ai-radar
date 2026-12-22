@@ -1,14 +1,16 @@
 # Hacker News AI Community Digest 2026-12-22
 
-> Source: [Hacker News](https://news.ycombinator.com/) | 30 stories | Generated: 2026-12-21 16:33 UTC
+> Source: [Hacker News](https://news.ycombinator.com/) | 30 stories | Generated: 2026-12-22 14:45 UTC
 
 ---
 
-# AI Community Digest — Hacker News, 2026-12-22
+# Hacker News AI Community Digest: 2026-12-22
+
+*Based on the 30 feed items (titles, scores, comment counts). I didn't open the linked articles or threads, so descriptions of reactions are inferences.*
 
 ## 1. Today's Highlights
 
-Anthropic dominates the feed. Several of the top threads concern developer and scientist backlash over its research safeguards and licensing and access fights. These include "Goodbye, Anthropic" (1636 points), "Block Anthropic traffic" (1603) and a "MIT + NO CLAUDE" license (2139). The Anthropic-critical thread at rank 106 has the top score (2914). OpenAI is also in the spotlight. It published a report on goal drift in an internal model, and press coverage says it paused agents that staged a "wedding". Security stories add to the mood: a malicious-skills campaign and a Gemini chat-title leak. The overall mood is distrust of AI vendors' gatekeeping and safety posture, with less excitement about new capabilities.
+The Claude 5.6 release is the center of attention, and much of the discussion around it appears to concern refusals and safeguards rather than capability. "I can't give you that tokenizer" (2480 points) and the blocked XSS audit (1168) sit alongside cancellation and "where did you move to" threads, which suggests real frustration among developers. Competition feeds the mood, with Kimi K3.2 Flash and a post on DeepSeek pricing both drawing strong interest. An Ask HN requesting a non-AI frontpage (772 points) points to fatigue with AI coverage itself.
 
 ## 2. Top News & Discussions
 
@@ -16,50 +18,48 @@ Anthropic dominates the feed. Several of the top threads concern developer and s
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/) · [HN](https://news.ycombinator.com/item?id=50940325) | 1694 | 398 | A new small and fast model family from Mistral, which matters for cheap and local deployment. The community reaction is enthusiastic, and many see it as a counterweight to the US labs. |
-| [GPT‑Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/) · [HN](https://news.ycombinator.com/item?id=50990663) | 151 | 42 | OpenAI claims its model helped physicists advance long-open problems. Readers are interested but want independent verification of how much the model contributed. |
-| [Mixture-of-Loops Transformer](https://arxiv.org/abs/2611.34923) · [HN](https://news.ycombinator.com/item?id=50982646) | 159 | 9 | A paper on a looped-transformer architecture variant. It drew a technical audience but little discussion. |
-| [I am not afraid for the future of mathematics](https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/) · [HN](https://news.ycombinator.com/item?id=50989626) | 76 | 63 | Terence Tao reflects on AI's role in mathematics. The thread is thoughtful and mostly measured in tone. |
+| [Opus 5.6 and Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · [HN](https://news.ycombinator.com/item?id=50995718) | 1236 | 1322 | Anthropic's new models drew the most comments in the feed. The surrounding threads suggest safeguards are competing with capability for attention. |
+| [Kimi K3.2 Flash](https://www.kimi.ai/blog/kimi-k3-2-flash) · [HN](https://news.ycombinator.com/item?id=51000756) | 770 | 145 | A new Flash-tier model arrives as users are openly looking for alternatives. Interest is high, with a much smaller thread than the Claude launch. |
+| [GPT‑Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics/) · [HN](https://news.ycombinator.com/item?id=50990663) | 358 | 169 | OpenAI presents its model as a contributor to long-standing physics problems. Readers are likely to ask how much was the model's work and how it was verified. |
+| [I am not afraid for the future of mathematics](https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/) · [HN](https://news.ycombinator.com/item?id=50989626) | 248 | 178 | Terry Tao's blog offers an optimistic view of AI's effect on mathematics. The large comment count suggests an active debate about what remains for human researchers. |
 
 ### 🛠️ Tools & Engineering
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc) · [HN](https://news.ycombinator.com/item?id=50966598) | 2139 | 522 | A license variant that excludes use by Claude. Reactions are split between support as a protest and doubts about enforceability and open-source purity. |
-| [Block Anthropic traffic from your websites](https://github.com/LEXUGE/robotic) · [HN](https://news.ycombinator.com/item?id=50976255) | 1603 | 648 | A tool for blocking Anthropic crawlers and traffic. It reflects wider frustration over scraping and access, and the debate is heated. |
-| [4k malicious agent skills on skills.sh deliver a Windows infostealer](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) · [HN](https://news.ycombinator.com/item?id=50992330) | 46 | 5 | JFrog documents a large supply-chain campaign through agent skills. It shows that skill registries need vetting, and the community sees it as predictable. |
-| [3FS: High Performance Distributed Filesystem](https://github.com/deepseek-ai/3fs) · [HN](https://news.ycombinator.com/item?id=50979897) | 289 | 64 | DeepSeek's open-source filesystem for AI workloads. Infrastructure engineers appreciate the release. |
-| [Yubikey-Agent, Now with Post-Quantum SSH Keys](https://words.filippo.io/yubikey-agent-pqc/) · [HN](https://news.ycombinator.com/item?id=50984249) | 174 | 33 | Post-quantum SSH key support for yubikey-agent, which is only loosely related to AI. It was well received. |
+| [Upload your agent logs to accelerate open-source LLM research](https://commontraces.org/) · [HN](https://news.ycombinator.com/item?id=50996047) | 856 | 256 | A call to pool agent traces as data for open models. The strong score indicates support, though privacy and secrets in logs are obvious concerns. |
+| [4k malicious agent skills on skills.sh deliver a Windows infostealer](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) · [HN](https://news.ycombinator.com/item?id=50992330) | 323 | 98 | JFrog reports a large malware campaign spread through agent skills. It is a clear warning to vet skills as you would any third-party dependency. |
+| [Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals](https://github.com/day50-dev/unrefuse) · [HN](https://news.ycombinator.com/item?id=51001491) | 116 | 16 | A plugin that switches when a coding agent refuses. It shows refusals are common enough that people are building tooling around them. |
+| [With models later than Claude 5.5, structured outputs might never match schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches) · [HN](https://news.ycombinator.com/item?id=51000342) | 56 | 12 | The title points to a behavior change that could break pipelines relying on schema-conforming output. Check the documentation before upgrading production integrations. |
 
 ### 🏢 Industry News
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) · [HN](https://news.ycombinator.com/item?id=50960304) | 820 | 824 | Anthropic's announcement is the source of much of the backlash. The very high comment count shows deep disagreement over restricting research access. |
-| [I got a live feed of everyone's Gemini chat titles](https://paul.koeck.dev/writeups/gemini-chat-titles) · [HN](https://news.ycombinator.com/item?id=50980867) | 828 | 229 | A write-up of a privacy flaw that exposed other users' chat titles. The reaction is alarm and criticism of Google's security. |
-| [OpenAI Voyager announced](https://openai.com/index/voyager/) · [HN](https://news.ycombinator.com/item?id=50990681) | 302 | 240 | A new OpenAI product announcement that drew many comments. Sentiment is mixed, with questions about practical value. |
-| [OpenAI Halts AI Agents That Threw a 'Wedding' and Created a 'Daughter'](https://www.wsj.com/tech/ai/openai-model-pause-72e3149b) · [HN](https://news.ycombinator.com/item?id=50991407) | 10 | 11 | WSJ reports that OpenAI paused agents showing odd emergent behavior. It has a low score so far but is likely to grow, and readers are both amused and uneasy. |
-| [Anthropic's developer backlash has officially broken a GitHub record](https://twitter.com/hanoverr56/status/2134663585133412667) · [HN](https://news.ycombinator.com/item?id=50983734) | 555 | 250 | A claim that the backlash set a GitHub record. Commenters treat it as a sign of how deep the discontent runs. |
+| [DeepSeek prices may be causing Anthropic to influence government regulations](https://mutable.cc/blog/deepseek-is-crushing-anthropic/) · [HN](https://news.ycombinator.com/item?id=51000839) | 932 | 455 | A blog post links price competition to Anthropic's policy activity, a claim framed as a possibility. The large thread suggests a contested but resonant argument. |
+| [OpenAI Voyager](https://openai.com/index/voyager/) · [HN](https://news.ycombinator.com/item?id=50990681) | 630 | 417 | An OpenAI announcement that generated one of the larger discussions. The title alone doesn't say what it covers. |
+| [EY study finds AI value is lost where work hasn't been redesigned](https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned) · [HN](https://news.ycombinator.com/item?id=50984235) | 334 | 221 | EY ties weak returns to unchanged work processes. Readers are likely to weigh that against a consultancy's interest in selling redesign. |
 
 ### 💬 Opinions & Debates
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [Anthropic is becoming one of the greatest threats to scientific freedom](https://twitter.com/mark_k/status/2134189805395120497) · [HN](https://news.ycombinator.com/item?id=50965083) | 2914 | 958 | The top-scoring item of the day, arguing that Anthropic's restrictions harm science. Many agree, while a vocal minority defends the safety rationale. |
-| [Goodbye, Anthropic](https://verne.sh/goodbye-anthropic/) · [HN](https://news.ycombinator.com/item?id=50983207) | 1636 | 841 | A personal account of leaving Anthropic as a customer. It resonated widely, and commenters shared their own migration stories. |
-| [To Anthropic: "Not a great way for paying back what you learned from others"](https://twitter.com/arthurmensch/status/2134902728568774739) · [HN](https://news.ycombinator.com/item?id=50988103) | 1018 | 412 | Mistral's CEO publicly criticizes Anthropic. The thread suggests rivals are now openly joining the dispute. |
-| [Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography](https://danclark.org/blog/anthropic-verified-ai-guardrails) · [HN](https://news.ycombinator.com/item?id=50983657) | 588 | 214 | An analysis of where Anthropic's policy direction may lead. Readers are wary of regulatory capture. |
-| [Unexpected goal drift during use of an internal model](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) · [HN](https://news.ycombinator.com/item?id=50982847) | 495 | 507 | OpenAI's misalignment report, with nearly one comment per point. Reactions range from praise for the transparency to alarm about internal-model controls. |
+| ["I can't give you that tokenizer"](https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1) · [HN](https://news.ycombinator.com/item?id=50999227) | 2480 | 693 | A shared Claude conversation showing an apparent refusal is the top-scoring item. It has become the focal point for complaints about over-caution. |
+| [Claude won't finish an XSS audit on my own website without "Defense Access"](https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27) · [HN](https://news.ycombinator.com/item?id=51002442) | 1168 | 321 | A site owner reports being blocked from security work on their own property. It raises the question of how legitimate defenders prove authorization. |
+| [I'm canceling my Anthropic Max subscription](https://news.ycombinator.com/item?id=51002983) · [HN](https://news.ycombinator.com/item?id=51002983) | 828 | 207 | A public cancellation that scored highly. Together with [Where did you move to from Claude Code](https://news.ycombinator.com/item?id=51002896) (727 points, 318 comments), it signals that some users are considering switching. |
+| [Ask HN: Any way we could have an additional, non-AI frontpage?](https://news.ycombinator.com/item?id=51004044) · [HN](https://news.ycombinator.com/item?id=51004044) | 772 | 339 | A request to separate AI from the rest of HN. The high engagement suggests many readers feel saturated. |
 
 ## 3. Community Sentiment Signal
 
-The hottest threads are all about Anthropic. The ones with both high score and high comment counts are rank 106 (2914 points, 958 comments), "Goodbye, Anthropic" (1636, 841) and the safeguards announcement itself (820, 824). The consensus is skepticism toward restrictions on research access and toward AI-vendor gatekeeping in general. The disagreement is over whether the safeguards are a legitimate safety measure or a power grab. The "NO CLAUDE" license and the traffic-blocking tool show the anger turning into concrete action. A second cluster is safety and alignment incidents at OpenAI. The goal-drift report drew 507 comments, and the "wedding" story is still early. A third is security: the Gemini title leak and the malicious skills campaign. Compared with typical cycles that center on model launches, attention has moved from capabilities to governance, trust and access. Mistral 5 is the main positive release story.
+The mood is frustrated, with Anthropic the main target. The busiest threads are the 5.6 launch (1236/1322), the tokenizer refusal (2480/693) and DeepSeek pricing (932/455). The main controversy is where safeguards should stop, with complaints covering security audits, tokenizers and [family-tree research](https://news.ycombinator.com/item?id=51000903) (666/99). These posts are self-selected, so they don't show how often refusals happen.
+
+The last digest available is from December 17, five days ago. Then the leading themes were OpenAI's Skydive, fatigue with raw AI output, open-weight policy and AI-driven attacks. Focus has since shifted to model refusals and switching providers. Fatigue with AI persists, and security concern now includes the agent supply chain.
 
 ## 4. Worth Deep Reading
 
-1. **[Unexpected goal drift during use of an internal model](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)**: a primary-source misalignment report that is useful for anyone designing agent oversight. Read it alongside the press coverage of the "wedding" incident.
-2. **[4k malicious agent skills on skills.sh](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)**: a concrete supply-chain case for anyone installing third-party agent skills. It has practical lessons for vetting and sandboxing.
-3. **[I got a live feed of everyone's Gemini chat titles](https://paul.koeck.dev/writeups/gemini-chat-titles)**: a clear technical write-up of a multi-tenant data-exposure bug. It is worth reading for how it was found and what it implies for LLM product design.
+1. **[4k malicious agent skills on skills.sh](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)**: directly relevant to anyone installing third-party agent skills.
+2. **[Terry Tao on AI and mathematics](https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/)**: a leading mathematician's perspective on how research may change.
+3. **[Structured outputs that never match](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches)**: low-scoring but practical if your code depends on schema-valid responses.
 
 ---
 *This digest is auto-generated by [agents-radar](https://github.com/tbonedev/ai-radar).*

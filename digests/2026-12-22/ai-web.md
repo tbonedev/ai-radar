@@ -1,118 +1,96 @@
 # Official AI Content Report 2026-12-22
 
-> Today's update | New content: 16 articles | Generated: 2026-12-21 16:33 UTC
+> Today's update | New content: 9 articles | Generated: 2026-12-22 14:45 UTC
 
 Sources:
-- Anthropic: [anthropic.com](https://www.anthropic.com) — 6 new articles (sitemap total: 529)
-- OpenAI: [openai.com](https://openai.com) — 10 new articles (sitemap total: 1181)
+- Anthropic: [anthropic.com](https://www.anthropic.com) — 4 new articles (sitemap total: 533)
+- OpenAI: [openai.com](https://openai.com) — 5 new articles (sitemap total: 1186)
 
 ---
 
-# AI Official Content Tracking Report, 2026-12-22
+# AI Official Content Tracking Report: 2026-12-22
+
+**Coverage:** Incremental crawl of anthropic.com and openai.com. Anthropic analysis rests on truncated article excerpts. OpenAI entries have titles and URLs only.
 
 ## 1. Today's Highlights
 
-Anthropic's main item is **"Expanding our safeguards on AI research"**. Starting with its next Opus model, Anthropic will block Claude from being used for LLM pretraining research. It also says it has made targeted training changes to publicly released models since Claude Fable 5.2, to slow how fast each new model improves at LLM R&D. The stated aim is to keep these models from advancing substantially beyond Claude Opus 5.5 in this area. Anthropic also published a joint threat-intelligence case on a deceptive recruitment operation tied to Russia's war in Ukraine, and a set of research outputs. These include a large study of how scientists use Claude and an update to the FlashProve provable-inference prototype. OpenAI's data is metadata-only, so no content can be assessed. Its URL slugs do show a cluster of items on 2026-12-21, and one of them is repeated three times.
-
----
+- **Anthropic reports on its first "speed limit" waiting period.** Under the [pilot](https://www.anthropic.com/news/piloting-a-speed-limit), a new frontier model could be used for safety work but not capabilities research for 14 days.
+- **New internal data on AI-driven AI research.** The median Anthropic researcher's [spend on AI agents grew about 100x in 2026](https://www.anthropic.com/research/ai-changing-ai-research), although no research area is yet fully automated.
+- **Claude's constitution moves to [v2](https://www.anthropic.com/news/updating-claudes-constitution)**, alongside new [technical reporting on alignment training](https://www.anthropic.com/research/aligning-claude).
+- **OpenAI's listing includes a URL titled ["Introducing Gpt 6 2 Cyber"](https://openai.com/index/introducing-gpt-6-2-cyber/).** No article text is available, so its contents cannot be assessed.
 
 ## 2. Anthropic / Claude Content Highlights
 
-### News / Safeguards
+The article pages show December 21 as the publication date. The crawl lists the first two items as December 22.
 
-**Expanding our safeguards on AI research** (published Dec 18, 2026; crawl date Dec 19)
-Link: https://www.anthropic.com/news/expanding-safeguards-ai-research
-- By Sam McCandlish, Co-Founder and Responsible Scaling Officer. Starting with the next Opus model, Claude will block research on **pretraining**, the first stage of building LLMs.
-- Since launching Claude Fable 5.2, Anthropic has made "targeted changes" to how it trains publicly released models. The goal is to slow the rate at which each new model improves at LLM R&D. Both measures aim to keep these models from advancing substantially beyond Opus 5.5 in this area.
-- The scope is narrow. Coding and ML work on non-LLM models, such as financial models, recommenders and fraud tools, is not targeted. Anthropic admits the blocks "won't be perfect" and may flag legitimate work, especially work related to LLM training. Blocks are visible to the user, and blocked work can continue on an earlier Claude model.
-- The excerpt's rationale is that AI is getting better at finding algorithms that make AI more powerful. The excerpt is truncated, so the rest of the argument isn't available.
-- Significance: this is a concrete, product-level application of the Responsible Scaling Policy. It deliberately caps capability growth in one domain, which is unusual for a frontier lab. It also gives developers a reason to expect friction on LLM-training workflows.
+### News and Policy
 
-**Disrupting a deceptive recruitment operation** (published Dec 15, 2026; listed Dec 18)
-Link: https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
-- This is a joint disclosure by Anthropic, OpenAI and Meta. Each detected and disrupted activity on its own services that was part of an effort to deceptively recruit foreign nationals to support Russia's war against Ukraine.
-- The report tracks the operation as **GTG-23003** ("deceptive recruitment as a service"). Its sections cover how Claude and Meta platforms were used, the recruitment pipeline, the "OneClickVisa" app, payment flows, travel to Russia, contact with the FSB and military recruitment apparatus, detection evasion, an accompanying influence campaign and the company behind it.
-- The stated purpose is to help other platforms recognise similar activity and to support a coordinated response from governments and civil society.
-- Significance: cross-lab threat-intelligence sharing is becoming routine. OpenAI is a named participant, so OpenAI may have published its own version, but that can't be confirmed from the data provided.
+**[Piloting a speed limit on AI self-improvement](https://www.anthropic.com/news/piloting-a-speed-limit)** (Dec 21–22)
+- Anthropic announced the pilot on November 30 and says it has now completed the first waiting period.
+- The stated concern is recursive self-improvement (RSI): models could help build successors faster than humans can verify that they are safe.
+- The article outline covers internal policy design, implementation, results and lessons. The excerpt stops before any results, so **whether the pilot worked, and at what cost, cannot be judged here**.
+
+**[Updating Claude's constitution](https://www.anthropic.com/news/updating-claudes-constitution)** (Dec 21)
+- v2 is broadly similar to the January 2026 v1, and Anthropic says the updates don't imply significant changes to everyday behavior.
+- The edits refine and clarify the text and address some areas more explicitly, including collaboration with other AI agents.
+- The rationale is that Claude increasingly works autonomously, on tasks humans may not always check.
+- The document remains under CC0 1.0, so others can reuse it freely.
 
 ### Research
 
-**AI for Scientific Discovery: How Researchers Use Claude** (Anthropic Institute Working Paper No. 2026-05; published Dec 16, 2026)
-Link: https://www.anthropic.com/research/working-papers/2026-05
-- The paper analyses 207,000 Claude and Claude Code research sessions with privacy-preserving methods, plus a survey of 528 scientists.
-- Relative to researcher headcount, usage is higher in the formal sciences (computer science, maths, statistics) and lower in health and lab-based physical sciences. By task, usage is higher for data analysis and writing and lower for idea generation and data gathering.
-- Usage tracks a new measure of theoretical AI task performance. The 20% of tasks AI performs best receive two to four times the usage that researchers' time on them predicts. Usage is also higher for tasks more suited to improvement through reinforcement learning and less physical or interpersonal.
+**[How AI is changing AI research](https://www.anthropic.com/research/ai-changing-ai-research)** (Dec 21–22)
+- Humans increasingly act as managers of agents, directing at a high level and shifting away from the most crisply defined work.
+- The volume of research activity is growing.
+- Risk mitigation work is less automated, and Anthropic says it is shifting more people into it.
+- The 100x figure measures spend, not research output or productivity, and should not be read as a 100x speedup.
 
-**How scientists use Claude** (summary page; listed Dec 18, page dated Nov 5, 2026)
-Link: https://www.anthropic.com/research/how-researchers-use-claude
-- This is the accessible companion to the working paper. It covers the same 207,000 sessions and adds sections on how use relates to capabilities and on research-acceleration scenarios with AI.
-- It is tagged to the Economics team and the Economic Index. The display date (Nov 5) predates the working paper (Dec 16), so this may be an earlier summary that was updated.
-
-**Progress on provable inference for large language models** (page dated Nov 2, 2026; listed Dec 18)
-Link: https://www.anthropic.com/research/provable-inference
-- Authors are from Anthropic, EPFL, StarkWare, MIT and Succinct. The page introduces **FlashProve**, a system for cryptographic proofs of inference. A provider commits to a model and proves each response came from it. This addresses model substitution by routers and token-stream tampering.
-- It includes a section on trustworthiness from formal verification and a "Limitations" section.
-
-**Progress on FlashProve: New features and improved efficiency** (published Dec 17, 2026)
-Link: https://www.anthropic.com/research/progress-on-flashprove
-- This is an update to the open-source research prototype released in November. Proofs attach to replies without revealing the weights.
-- Listed use cases are detecting a compromised server that tampers with tokens or swaps models, limiting data exfiltration in replies, and helping verify AI development pacing. The sections cover performance, native versus proved inference, architecture hiding, proof of safeguards, floating-point techniques and "Trusting Claude's work".
-- Significance: "verify AI development pacing" ties directly to the safeguards post and to compute and agreement verification. Provable inference is being positioned as infrastructure for governance, not only security.
-
----
+**[Sharing our current approach to aligning Claude](https://www.anthropic.com/research/aligning-claude)** (Dec 21)
+- Anthropic is publishing two technical reports on alignment. The excerpt describes the first, an overview of training methods as of December 2026.
+- Interventions apply at all three training stages: pretraining (e.g., filtering out examples of AI misalignment), supervised fine-tuning (alignment-improving data) and reinforcement learning (rewards for safe behavior).
+- Anthropic says it recently scaled back **inoculation prompting**, a technique meant to stop training-time cheating from generalizing into broader misbehavior. The excerpt cuts off before explaining why.
 
 ## 3. OpenAI Content Highlights
 
-**Data limitation:** all ten OpenAI entries are metadata-only. Titles are derived from URL slugs and may be inaccurate, and no article text is available. Only URLs, categories and dates are listed here, with no inference about content.
+⚠️ **Data limitation:** Titles are derived from URL slugs and may be inaccurate. No summaries or interpretations are offered. The five crawled entries contain one duplicate, leaving **four unique URLs**.
 
-**Category: index (published or updated 2026-12-21)**
-- https://openai.com/index/next-generation-game-development/
-- https://openai.com/index/market-beyond-your-means/
-- https://openai.com/index/human-oversight-of-ai-research/ (appears three times in the feed)
-- https://openai.com/index/how-we-built-intelligent-ui/
-- https://openai.com/index/introducing-gpt-live-1-2/ (appears twice in the feed)
+| Title (from slug) | Site category | Date | Link |
+|---|---|---|---|
+| Introducing Gpt 6 2 Cyber (listed twice) | index | 2026-12-22 | [Link](https://openai.com/index/introducing-gpt-6-2-cyber/) |
+| Opening An Openai Office In Canada | index | 2026-12-22 | [Link](https://openai.com/index/opening-an-openai-office-in-canada/) |
+| Firmware Vulnerability Research With Codex | business | 2026-12-21 | [Link](https://openai.com/business/learn/firmware-vulnerability-research-with-codex/) |
+| The Demand For Frontier Intelligence | index | 2026-12-21 | [Link](https://openai.com/index/the-demand-for-frontier-intelligence/) |
 
-**Category: index (2026-12-19)**
-- https://openai.com/index/pbc-impact-report-2026/
-
-**Category: business (2026-12-19)**
-- https://openai.com/business/learn/download-enterprise-signals/
-
-The crawl shows 10 entries, but only 7 distinct URLs. Repeated entries may reflect multiple updates or a crawler artefact, and this can't be determined from the data.
-
----
+The metadata is not enough to sort these reliably into research, release, company or safety categories.
 
 ## 4. Strategic Signal Analysis
 
-**Anthropic's priorities**
-- *Safety and governance*: three of the six items are safety or security related: the research safeguards, the threat disruption and provable inference. The safeguards post is notable because it limits the company's own product in an area tied to recursive improvement.
-- *Verification infrastructure*: FlashProve has had two releases or updates within about six weeks, so it is an active research thread.
-- *Understanding use*: the scientific-discovery studies fit Anthropic's Economic Index programme and its framing of AI as an accelerator of science.
-- *Model cadence*: the post references Fable 5.2 and Opus 5.5, and a "next Opus model" is explicitly coming. It gives no date.
+### Technical priorities
+- **Anthropic:** Today's batch is entirely about safety, governance and transparency. It covers how fast AI development is moving, how Anthropic is piloting a constraint on it, what behavior it wants from Claude and how it trains for that. One day's batch does not show that product work has slowed.
+- **OpenAI:** No priorities can be inferred with confidence from slugs alone.
 
-**OpenAI's priorities**
-- Based only on the data, the evidence is too thin to characterise the company's priorities. The slugs and categories indicate a mix of index-type posts and two business or company items, but their content is unknown.
+### Competitive dynamics
+- Anthropic is clearly trying to shape the debate on pacing and RSI transparency. The policy framing and tags such as "Informed lawmakers" and "Race to the top" suggest policymakers and peer labs are intended audiences.
+- It would be premature to call OpenAI a follower. Anthropic's research post says it was "glad to see OpenAI share similar reports" recently, which indicates both labs are publishing on this subject. The excerpt does not establish who started.
 
-**Competitive dynamics**
-- Anthropic is setting the agenda with fully substantive content. OpenAI's coverage can't be assessed, so no claim about who is following is supported.
-- The joint recruitment disclosure is a case of cooperation between the two labs and Meta, not competition.
-
-**Impact on developers and enterprises**
-- Teams doing LLM pretraining or related research with Claude should plan for blocks on the next Opus model. Fallback to earlier Claude models is available, and blocks are visible to the user.
-- Provable inference may eventually give enterprises a way to verify which model served a response, which matters for regulated settings and third-party routers. It is still an open-source research prototype.
-- Platform trust and safety teams get a detailed indicator-style case study from the Russia recruitment report.
-
----
+### Implications for developers and enterprises
+- **Multi-agent builders:** Review the constitution's treatment of agent-to-agent collaboration, and test your own orchestration behavior instead of assuming nothing changes.
+- **Engineering leaders:** The agent-manager pattern is a useful reference point, but budget and measure outcomes separately. Anthropic's research environment may not resemble yours.
+- **Procurement and risk teams:** The alignment reports and constitution are material for vendor assessment. They are self-reported and do not replace independent evaluation.
+- **Roadmap planners:** The pilot as described limits internal use for capabilities research. The excerpt does not say it delays customer access to new models.
 
 ## 5. Notable Details
 
-- **Capability ceiling language**: "not advancing substantially beyond Claude Opus 5.5" in LLM R&D is an explicit, named capability cap. It is a new way to frame a deployment decision.
-- **Training-time intervention**: slowing improvement at LLM R&D through training changes goes beyond usage-policy blocking. It implies capability shaping, and the post offers no way to verify that from outside.
-- **Date mismatches**: several Anthropic pages carry listing dates (Dec 18) that differ from their on-page publication dates (Nov 2, Nov 5, Dec 15). Treat the dates as "updated or discovered", not as original publication dates. The safeguards page is listed as Dec 19 in the metadata but published Dec 18.
-- **Cluster on Dec 18**: five Anthropic items surfaced on one day, spanning safety, security and research. It looks like a coordinated release or a crawl catching up on updates.
-- **Joint attribution**: GTG-23003 is a shared tracking label. A common naming scheme across labs would be a new development, but the data doesn't confirm it.
-- **OpenAI duplication and timing**: one slug appears three times and another twice, all on 2026-12-21. The data doesn't say why. The 2026-12-19 items point to a PBC impact report and an enterprise download, but their contents are unknown.
-- **Coincidence worth watching, not a conclusion**: Anthropic's safeguards post concerns AI research, and one OpenAI slug is about human oversight of AI research. Both dates are close, but the OpenAI content is unavailable. Don't treat them as related until the OpenAI article text is retrieved.
+- **A coordinated package.** Four related Anthropic pieces share a December 21 publication date, spanning measurement, restraint, values and training method. This looks deliberate, though the excerpts do not say so.
+- **"Pacing the frontier."** The phrase appears in a related December 4 article title, *Measuring model capabilities for pacing the frontier*. Together with the November 30 announcement, it suggests a continuing line of work worth tracking.
+- **"Pilot" matters.** The speed limit is a voluntary internal policy being trialed. Watch for whether it becomes permanent, changes length or gains external verification.
+- **Publishing a retreat.** Saying a technique was scaled back is a useful transparency signal. The full report is the place to check the evidence behind it.
+- **Security in OpenAI's titles.** "Cyber" and "Firmware Vulnerability Research" both appear in the listing. This is a wording overlap only and does not show a coordinated release.
+
+## Follow-ups
+1. Read the results and lessons sections of the speed limit pilot.
+2. Compare constitution v1 and v2, especially the multi-agent guidance.
+3. Find the reason inoculation prompting was scaled back, and read the second alignment report.
+4. Re-crawl the OpenAI pages for article text, starting with the "Gpt 6 2 Cyber" URL.
 
 ---
 *This digest is auto-generated by [agents-radar](https://github.com/tbonedev/ai-radar).*

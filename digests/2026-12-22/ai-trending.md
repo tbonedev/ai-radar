@@ -1,23 +1,25 @@
 # AI Open Source Trends 2026-12-22
 
-> Sources: GitHub Trending + GitHub Search API | Generated: 2026-12-21 16:33 UTC
+> Sources: GitHub Trending + GitHub Search API | Generated: 2026-12-22 14:45 UTC
 
 ---
 
-# AI Open Source Trends Report, 2026-12-22
+# AI Open Source Trends Report: 2026-12-22
 
-Two notes on the data:
-- Trending repos report "⭐0" total stars in the input, so I show "—" for their totals and keep today's gain.
-- Several topic-search star counts look implausible. Examples are 100K+ stars on a "free model" installer and 68K on a phone harness. I flag these as suspect below and left them out of the tables.
+> **Data note:** every GitHub Trending entry reports 0 total stars, which looks like a collection fault rather than a real count (check the parser in `src/trending.ts`). The tables copy the figures as given, so rely on the "today" number for those rows. Summaries are based on repo descriptions only. No code was run or reviewed, and performance claims are the authors' own.
 
 ## 1. Finds
 
-- **[1jehuang/jcode](https://github.com/1jehuang/jcode)**: A coding-agent harness written in Rust, built to run many agents in parallel on one dev workflow. It suits people who find Node-based agent CLIs heavy, or who run several agent sessions at once. It gained +454 today. I can't judge quality from the description alone.
-- **[HiveForensics-AI/knolo-core](https://github.com/HiveForensics-AI/knolo-core)**: Packs knowledge into a "Knowledge Image" pinned by digest, mounted locally over MCP, with a record of what was used. It needs no vector DB. It's for teams that need reproducible, auditable agent context, as in compliance or forensics. The idea is new, but it's early and unproven.
-- **[microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer)**: A black-box cost-control layer for coding agents, driven by experience. It targets people whose Claude Code or Codex bills are climbing. Having Microsoft behind it makes it more credible than most repos in this list.
-- **[StanislavV01/pdfctx](https://github.com/StanislavV01/pdfctx)**: A local MCP server for retrieving from PDF, Word, PowerPoint and HTML, with no LLM at indexing time. It claims 97% on FinanceBench, matching PageIndex, and ~50 ms search. It's worth a try if you want RAG without embedding costs, but verify the benchmark claim yourself.
-- **[fastrepl/anarlog](https://github.com/fastrepl/anarlog)**: A local-first AI meeting notepad in Rust/GPUI. It stores data in SQLite, has no meeting bot, and lets you bring your own key. It's a privacy-minded alternative to Granola, and it gained +791 today.
-- **[google/GNM](https://github.com/google/GNM)**: Parametric human models and perception stacks, starting with a head model. It's of interest to graphics, avatar and vision engineers. It gained +1,826 today, though what's actually released is unclear from the description.
+- **[NVIDIA/NOCA](https://github.com/NVIDIA/NOCA)**: a computer-use agent and CLI that runs desktop, browser and terminal workflows on isolated target machines. It suits teams automating GUI testing or ops tasks who don't want an agent on their own workstation.
+- **[kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)**: turns a website into a typed API client, working with Claude Code, Codex, Cursor and OpenCode. It's for developers integrating services with no public API, though you should check the site's terms first.
+- **[microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer)**: "experience-driven black-box cost control" for coding agents, meaning it aims to cut spend without changing the agent's internals. It's worth a look for anyone running agents at team scale, but the description gives no savings figure.
+- **[alibaba/open-code-review](https://github.com/alibaba/open-code-review)**: a code reviewer that combines deterministic pipelines with an LLM agent, posting line-level comments backed by rules for NPEs, thread safety, XSS and SQL injection. It's for teams that find pure-LLM review too noisy, and it accepts OpenAI- or Anthropic-compatible endpoints.
+- **[StanislavV01/pdfctx](https://github.com/StanislavV01/pdfctx)**: a local MCP server for retrieval over PDF, Word, PowerPoint and HTML that uses no LLM at indexing time. It's for agent builders facing high indexing costs; its claim of 97% on FinanceBench, matching PageIndex, is worth reproducing on your own documents.
+- **[google/GNM](https://github.com/google/GNM)**: an ecosystem of parametric human models and perception stacks, starting with a head model (GNM Head). It's aimed at people building avatars, face tracking or synthetic data.
+
+**Treat with caution:**
+- **[Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model)** promises free, unlimited frontier models and reuses other clients' login sessions. That is a real risk of credential exposure and account bans.
+- **[alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm)** (a bare-metal "self-evolving AI OS") and **[Bndrwe/bob](https://github.com/Bndrwe/bob)** ("189x faster than Blender") make claims that need independent verification.
 
 ## 2. Top Projects by Category
 
@@ -25,77 +27,75 @@ Two notes on the data:
 
 | Project | Lang | Stars (total / today) | Summary |
 | :--- | :--- | ---: | :--- |
-| [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer) | Python | 9,570 | Cost control for coding agents that learns from past runs without touching model internals. Worth watching for token-budget pain. |
-| [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS) | C++ | — (+482) | A distributed file system built for AI training and inference workloads. Well-known lab backing, and it's resurfacing on trending. |
-| [yetone/magpie](https://github.com/yetone/magpie) | Go | 51,014 | Pools your Claude, ChatGPT, Copilot, GLM and Kimi plans and fails over when one runs out. Useful if you juggle subscriptions, but the star count is unusually high. |
-| [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | Rust | 8,130 | Finds slow code, tests a fix in a private copy and reports the time saved and the memory cost. It ships as a CLI, MCP server and plugin. |
-| [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast) | TypeScript | 6,118 | An MCP accelerator for Google Antigravity that claims -34% LLM turns and -31% token quota. The numbers are self-reported. |
-| [NVIDIA/garak](https://github.com/NVIDIA/garak) | Python | — (+647) | An LLM vulnerability scanner for red-teaming models. It's established, but it's spiking again today. |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | JavaScript | — (+630) | A harness optimization system with skills, memory and security for Claude Code, Codex, Opencode and Cursor. Momentum is solid. |
+| [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS) | C++ | 0 (+568) | A distributed file system built for AI training and inference workloads. It isn't new, but is drawing renewed attention today. |
+| [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer) | Python | 9,614 | Black-box cost control for coding agents. It targets agent spend, a growing operational problem. |
+| [1jehuang/jcode](https://github.com/1jehuang/jcode) | Rust | 0 (+336) | A coding agent harness written in Rust. It is designed for heavy multi-agent development workflows. |
+| [NVIDIA/garak](https://github.com/NVIDIA/garak) | Python | 0 (+1024) | A vulnerability scanner for LLMs. It is established, but today's jump suggests security testing is on people's minds. |
+| [google-research/harness2](https://github.com/google-research/harness2) | Python | 0 (+516) | A Google Research repo with no description in this data. Read the README before assuming what it does. |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Python | 18,492 | 41 FFmpeg tools with a machine-readable contract and an MCP server. It gives coding agents local video editing without cloud services or API keys. |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | Rust | 35,814 | A 1.2 MB pure-Rust B-rep modeling engine with CLI and MCP server. It is pitched as a lightweight alternative to headless Blender for agents. |
 
 ### 🤖 AI Agents / Workflows
 
 | Project | Lang | Stars (total / today) | Summary |
 | :--- | :--- | ---: | :--- |
-| [1jehuang/jcode](https://github.com/1jehuang/jcode) | Rust | — (+454) | A high-performance coding-agent harness for multi-agent development. Rust is an uncommon choice in this space. |
-| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Python | — (+752) | A catalog of 3,882+ agent skills with local discovery and plan preview, plus CLI, MCP and plugins. It's a big collection, so quality is probably uneven. |
-| [openhackai/OpenHack](https://github.com/openhackai/OpenHack) | TypeScript | — (+1,189) | An open-source pentest harness. The "#1" claim is marketing, and it needs authorization-aware use. |
-| [n8n-io/nod](https://github.com/n8n-io/nod) | TypeScript | 7,871 | A personal agent with its own computer that works on real websites and asks before it acts. It comes from the n8n team. |
-| [DIYgod/pinky](https://github.com/DIYgod/pinky) | Go | 3,575 | Lets MCP agents drive an iPhone or Android phone with a human in the loop. A credible author makes it interesting. |
-| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | Python | — (+302) | A personal trading agent. Treat it as experimental. |
-| [Human-Agent-Society/reef](https://github.com/Human-Agent-Society/reef) | Python | 7,615 | Infrastructure for continually self-improving agents. |
+| [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | Python | 0 (+2494) | A computer-use agent for desktop, browser and terminal on isolated machines. It has the largest daily gain in this data. |
+| [n8n-io/nod](https://github.com/n8n-io/nod) | TypeScript | 7,907 | A self-hosted personal agent from n8n with its own computer. It asks before acting on tasks such as chasing invoices or cancelling trials. |
+| [DIYgod/pinky](https://github.com/DIYgod/pinky) | Go | 3,588 | Lets MCP agents operate an iPhone or Android phone with a human in the loop. It can be driven from a desktop or from the phone itself. |
+| [onehumanbeing/esp32-iphone-agent](https://github.com/onehumanbeing/esp32-iphone-agent) | Swift | 6,374 | Controls a real iPhone using AirPlay for vision and a $7 ESP32 as a USB input device. It needs no jailbreak or developer account. |
+| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Python | 0 (+826) | A catalog of 3,899+ reusable agent skills with local discovery and plan preview. Its size makes vetting individual skills essential. |
+| [google/skills](https://github.com/google/skills) | Python | 0 (+109) | Official agent skills for Google products and technologies. It is a first-party source, unlike most skill collections. |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Python | 27,905 | A plugin for designing and reviewing software with agents. It puts attention on design review as well as code generation. |
 
 ### 📦 AI Applications
 
 | Project | Lang | Stars (total / today) | Summary |
 | :--- | :--- | ---: | :--- |
-| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | Python | — (+1,738) | A fully local ElevenLabs alternative covering voice cloning, dubbing, dictation and audiobooks. It claims 646 languages, which needs verification. |
-| [fastrepl/anarlog](https://github.com/fastrepl/anarlog) | Rust | — (+791) | A bot-free, local SQLite meeting notepad with bring-your-own-key. It's a native alternative to Granola. |
-| [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | TypeScript | 8,326 (+1,919) | Cinematic launch films and motion design from code, directed by your coding agent. It has the largest gain today. |
-| [google/GNM](https://github.com/google/GNM) | Python | — (+1,826) | Parametric human models and perception stacks, starting with GNM Head. |
-| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Python | 18,323 | 41 local FFmpeg tools with an MCP server for coding agents. No cloud and no API keys. |
-| [ZhuLinsen/daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | Python | — (+110) | LLM-driven multi-market stock analysis with scheduled, low-cost runs. |
-| [MengTo/Skills](https://github.com/MengTo/Skills) | HTML | — (+462) | Agent skills for designers building with Codex, Claude and Cursor. |
+| [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | TypeScript | 9,992 (+1932) | Produces launch films and motion design from code, directed by a coding agent. It is one of the day's strongest movers. |
+| [fastrepl/anarlog](https://github.com/fastrepl/anarlog) | Rust | 0 (+803) | A local-first AI meeting notepad with no bot, local SQLite storage and your own API key. It is an open alternative to Granola. |
+| [openhackai/OpenHack](https://github.com/openhackai/OpenHack) | TypeScript | 0 (+1088) | A harness for AI-driven penetration testing. Use it only on systems you are authorized to test; the "#1" label is self-assigned. |
+| [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | Go | 0 (+55) | Hybrid rule-based and LLM code review with line-level comments. The daily gain is small, but the design is practical. |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | Python | 0 (+829) | A personal trading agent. The description says little about risk controls or evaluation, so don't give it real money on trust. |
+| [MengTo/Skills](https://github.com/MengTo/Skills) | HTML | 0 (+918) | Design-focused agent skills for Codex, Claude and Cursor. It is useful for builders whose generated UIs look generic. |
+| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | Python | 21,033 | Breaks a video down shot by shot and explains how to remake it. Results use an open VIDEO.md format. |
 
 ### 🧠 LLMs / Training
 
 | Project | Lang | Stars (total / today) | Summary |
 | :--- | :--- | ---: | :--- |
-| [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm) | Assembly | 9,312 | A bare-metal UEFI "AI OS" in x86-64 NASM, claiming 150 tok/s on a 3090. It reads as extreme or experimental, and the model name is dubious. Treat it as a curiosity until it's reproduced. |
-| [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS) | C++ | — (+482) | Storage infrastructure for training and inference data pipelines. |
-| [google/GNM](https://github.com/google/GNM) | Python | — (+1,826) | A parametric model ecosystem, which is closer to ML research tooling than to an app. |
+| [google/GNM](https://github.com/google/GNM) | Python | 0 (+2300) | Parametric human models and perception stacks, beginning with the head. It is the main model release in today's list. |
+| [Human-Agent-Society/reef](https://github.com/Human-Agent-Society/reef) | Python | 7,620 | Infrastructure for agents that keep improving themselves. The description is broad, so check what is actually implemented. |
+| [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm) | Assembly | 9,378 | Claims to run Qwen4-35B-A3B on one RTX 3090 from bare metal at 150 tok/s. It is interesting as an experiment, but unverified. |
 
 ### 🔍 RAG / Knowledge
 
 | Project | Lang | Stars (total / today) | Summary |
 | :--- | :--- | ---: | :--- |
-| [HiveForensics-AI/knolo-core](https://github.com/HiveForensics-AI/knolo-core) | JavaScript | — (+471) | A portable, digest-pinned Knowledge Image mounted over MCP, with usage proof and no vector DB. A fresh take on shared agent knowledge. |
-| [StanislavV01/pdfctx](https://github.com/StanislavV01/pdfctx) | Python | 1,033 | Local MCP document retrieval with no LLM at indexing and ~50 ms search. It claims 97% on FinanceBench. |
-| [Zleap-AI/SAG-Wiki](https://github.com/Zleap-AI/SAG-Wiki) | Rust | 2,219 | A lightweight knowledge base for people and agents with fast indexing. |
-| [mirabase/mirabase](https://github.com/mirabase/mirabase) | TypeScript | 1,059 | Versioned shared files and knowledge for agents, with cited context per task. |
-| [RustXNG/RustXNG](https://github.com/RustXNG/RustXNG) | Rust | 1,522 | A self-hosted SearXNG-based grounding engine for agents, with a JSON API. |
-| [gogoymh/ontology-anything](https://github.com/gogoymh/ontology-anything) | Rust | 1,725 | Turns text, PDFs, audio and video into a verified ontology with provenance. |
+| [StanislavV01/pdfctx](https://github.com/StanislavV01/pdfctx) | Python | 1,093 | Document retrieval for agents with no LLM at indexing. It reports ~50 ms local search. |
+| [mirabase/mirabase](https://github.com/mirabase/mirabase) | TypeScript | 1,199 | Compiles files, knowledge and memory into a cited, token-budgeted context pack per task. Claude Code, Codex, Cursor and MCP clients can share it. |
+| [crow-hq/llm-wiki-v2](https://github.com/crow-hq/llm-wiki-v2) | Python | 364 | An editable Markdown wiki for documents and agent memory, where a small classifier handles filing. It reports 63% fewer LLM tokens for that step. |
+| [gogoymh/ontology-anything](https://github.com/gogoymh/ontology-anything) | Rust | 1,781 | Turns mixed data into a schema-grounded ontology with provenance. It offers CLI, HTTP and gRPC interfaces. |
+| [RustXNG/RustXNG](https://github.com/RustXNG/RustXNG) | Rust | 1,610 | A self-hosted metasearch and grounding engine based on SearXNG. It gives agents a JSON search API. |
 
 ## 3. Trend Signal Analysis
 
-**Agent skills and harnesses dominate.** Five of today's 16 trending repos are skill packs or agent harnesses: [agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), [ECC](https://github.com/affaan-m/ECC), [jcode](https://github.com/1jehuang/jcode), [MengTo/Skills](https://github.com/MengTo/Skills) and [scenario-labs/skills](https://github.com/scenario-labs/skills). Topic search shows the same pattern: the `agent-skills` results cover video, 3D, Blender, UI design and Roblox, each targeting Claude Code, Codex, Cursor and Gemini CLI. Skills are becoming a distribution format, and "skill + MCP server + CLI" is the standard packaging.
+**Agents operating real interfaces** draw the most attention. [NOCA](https://github.com/NVIDIA/NOCA) leads the trending list, and the topic search adds phone control ([pinky](https://github.com/DIYgod/pinky), [esp32-iphone-agent](https://github.com/onehumanbeing/esp32-iphone-agent)) and voice-driven desktop agents ([freefall](https://github.com/walidboulanouar/freefall), [opensky](https://github.com/saadkamal/opensky)). The latter two position themselves against OpenAI Skydive.
 
-**New directions.**
-- **Creative generation by coding agents.** Examples are [cinetic](https://github.com/Leonxlnx/cinetic), [raea](https://github.com/shinyobjectz/raea), [openfilm](https://github.com/openfilm/openfilm) and several Rust 3D/CAD engines exposed through MCP, such as [sculta](https://github.com/wrong-nebula/sculta) and [solidcraft](https://github.com/tangency-labs/solidcraft). Agents now produce video and 3D from code instead of calling generative models.
-- **Cost and context control.** [TokenEconomizer](https://github.com/microsoft/TokenEconomizer), [agy-fast](https://github.com/INK-Q/agy-fast), [magpie](https://github.com/yetone/magpie) and [knolo-core](https://github.com/HiveForensics-AI/knolo-core) treat tokens, subscriptions and context as things to manage.
-- **Local-first apps.** Examples are [VoiceStudio](https://github.com/debpalash/VoiceStudio) and [anarlog](https://github.com/fastrepl/anarlog).
+**Creative output as code** is the second cluster. [cinetic](https://github.com/Leonxlnx/cinetic), [raea](https://github.com/shinyobjectz/raea) and [explainer-video](https://github.com/doorlessai/explainer-video) have coding agents write video rather than call a video model. [sculta](https://github.com/wrong-nebula/sculta) and [solidcraft](https://github.com/tangency-labs/solidcraft) apply the same idea to 3D and CAD, with Rust engines exposed through MCP or CLI. This data cannot show whether any of these are appearing for the first time.
 
-**Industry connection.** Many repos position themselves as "OpenAI Skydive" alternatives and build on DeepSeek, which suggests a recent computer-use or voice-agent launch and continued interest in DeepSeek-based stacks. That's an inference, since the data doesn't name an event.
+**Skills** have become a common packaging format, from Google's [official set](https://github.com/google/skills) to catalogs with thousands of entries. Curation and security review are the likely bottlenecks.
 
-**Quality caveat.** Several topic-search star counts (100K+ on a free-model installer, 65K on a TV debloater) look inflated or spam-driven. Don't use them as a popularity signal.
+**Cost pressure** is visible in [TokenEconomizer](https://github.com/microsoft/TokenEconomizer), [agy-fast](https://github.com/INK-Q/agy-fast) and [magpie](https://github.com/yetone/magpie), which pools paid plans (check provider terms before using it).
+
+Descriptions also reference Qwen4, DeepSeek V4.1, DeepSeek Harness and TypeSafe's Jev, suggesting tooling is forming around them. Star totals for several little-known repos are unusually high, so verify activity and contributors before adopting.
 
 ## 4. Community Hot Spots
 
-- **Skills plus MCP packaging.** Try one or two skill packs, but audit what they execute before installing.
-- **Agent cost governance.** [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) is the most credible entry, and it speaks to a real budget problem.
-- **Verifiable, local agent context.** [knolo-core](https://github.com/HiveForensics-AI/knolo-core) and [pdfctx](https://github.com/StanislavV01/pdfctx) offer retrieval without vector DBs. Benchmark both on your own documents.
-- **Rust-based agent and tooling stacks.** [jcode](https://github.com/1jehuang/jcode), [anarlog](https://github.com/fastrepl/anarlog) and the Rust CAD engines point to performance-sensitive agent infrastructure.
-- **Local voice and meeting tools.** [VoiceStudio](https://github.com/debpalash/VoiceStudio) and [anarlog](https://github.com/fastrepl/anarlog) are practical privacy-first replacements for paid SaaS.
+- **Isolated computer use:** try [NOCA](https://github.com/NVIDIA/NOCA) on a disposable VM and compare its reliability with your current UI automation.
+- **Hybrid code review:** [open-code-review](https://github.com/alibaba/open-code-review) is a useful pattern to study, with rules for known defect classes and an LLM for the rest.
+- **LLM-free indexing:** benchmark [pdfctx](https://github.com/StanislavV01/pdfctx) against your existing RAG pipeline on cost, latency and accuracy.
+- **Code-rendered media:** [cinetic](https://github.com/Leonxlnx/cinetic) and [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) are low-cost ways to test whether agents can handle your demo and release videos.
+- **Vetting skills:** read any third-party skill before installing it, especially from large catalogs such as [agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), since skills can direct what your agent executes.
 
 ---
 *This digest is auto-generated by [agents-radar](https://github.com/tbonedev/ai-radar).*
