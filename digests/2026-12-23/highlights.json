@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code ships v2.1.357 and v2.1.356, no notes",
+      "OpenCode issue #59387 draws 510 comments",
+      "Claude Code's #27302 has 552 upvotes",
+      "OpenCode: 312 issues and 366 PRs updated today",
+      "Trust in agent execution is today's top worry",
+      "Claude Code #60705 closed after 376 comments"
+    ],
+    "ai-agents": [
+      "mcp-server-git advisory no longer matches behavior",
+      "git server features in 4 of 7 updated MCP issues",
+      "MCP Servers: 7 issues updated, no PR activity",
+      "#6019 questions git tools' read-only markings",
+      "No MCP Servers issue drew more than 3 comments",
+      "SDK upgrade issue covers git, fetch and time"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.115.0 and v1.116.0-rc.1",
+      "LiteLLM issue: +46% proxy CPU per request",
+      "Dify: read-only members can run live completions",
+      "LiteLLM PR #60832 targets secret exposure",
+      "MCP integration bugs hit both Dify and LiteLLM",
+      "LiteLLM v1.108.34 LTS release lands"
+    ],
+    "ai-trending": [
+      "NVIDIA/NOCA drives desktop, browser and terminal",
+      "Alibaba's open-code-review pairs rules with LLM",
+      "Microsoft TokenEconomizer targets agent costs",
+      "google/GNM offers parametric human head models",
+      "pdfctx: PDF retrieval with no LLM at indexing",
+      "pdfctx self-reports 97% on FinanceBench"
+    ],
+    "ai-web": [
+      "Anthropic: agent spend per researcher up ~100x",
+      "OSS Scanner: 21,337 reported issues patched",
+      "594 open-source projects join OSS Scanner",
+      "FlashProve advances proofs of model identity",
+      "AI research still has no fully automated area",
+      "2 of 6 Anthropic 'new' items are older posts"
+    ],
+    "ai-hn": [
+      "Anthropic tokenizer refusal hits 2862 points",
+      "Blocked XSS audit draws 1718 points on HN",
+      "Where did Claude Code users go? 1337 points",
+      "Mistral Discovery grabs 1534 points",
+      "Kimi K3.2 Flash scores 918 points",
+      "Opus 5.6 retention defaults raise data concerns"
+    ],
+    "ai-arxiv": [
+      "Nested-MoE fits one MoE to many memory budgets",
+      "FuseSpec drafts and verifies tokens in parallel",
+      "Basil 1B: diffusion LM trained on a single node",
+      "Online monitors target covert misalignment",
+      "Best-of-N reward hacking gets a closer look",
+      "Agents' long-horizon reliability leads research"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B tops LLMs with 11,401 likes",
+      "LTX-2.5 video model leads list: 16,927 likes",
+      "DeepSeek-V4.1-Flash-1214 draws 4,806 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B",
+      "Muse-Glimmer 1.5 30B joins multimodal wave",
+      "Quantized and uncensored variants crowd list"
+    ],
+    "ai-community": [
+      "LLM rewrite kept numbers but changed permissions",
+      "Hidden div can hijack your AI shopping agent",
+      "Dropped API replies: did the retry charge twice?",
+      "35 AI-written stories: limit words, not chars",
+      "Test how long your provider dedupes retries",
+      "Team conventions tested as Agent Skills"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code ships v2.1.357 and v2.1.356, no notes",
+      "OpenCode issue #59387 draws 510 comments",
+      "Claude Code's #27302 has 552 upvotes",
+      "OpenCode: 312 issues and 366 PRs updated today",
+      "Trust in agent execution is today's top worry",
+      "Claude Code #60705 closed after 376 comments"
+    ],
+    "ai-agents": [
+      "mcp-server-git advisory no longer matches behavior",
+      "git server features in 4 of 7 updated MCP issues",
+      "MCP Servers: 7 issues updated, no PR activity",
+      "#6019 questions git tools' read-only markings",
+      "No MCP Servers issue drew more than 3 comments",
+      "SDK upgrade issue covers git, fetch and time"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.115.0 and v1.116.0-rc.1",
+      "LiteLLM issue: +46% proxy CPU per request",
+      "Dify: read-only members can run live completions",
+      "LiteLLM PR #60832 targets secret exposure",
+      "MCP integration bugs hit both Dify and LiteLLM",
+      "LiteLLM v1.108.34 LTS release lands"
+    ],
+    "ai-trending": [
+      "NVIDIA/NOCA drives desktop, browser and terminal",
+      "Alibaba's open-code-review pairs rules with LLM",
+      "Microsoft TokenEconomizer targets agent costs",
+      "google/GNM offers parametric human head models",
+      "pdfctx: PDF retrieval with no LLM at indexing",
+      "pdfctx self-reports 97% on FinanceBench"
+    ],
+    "ai-web": [
+      "Anthropic: agent spend per researcher up ~100x",
+      "OSS Scanner: 21,337 reported issues patched",
+      "594 open-source projects join OSS Scanner",
+      "FlashProve advances proofs of model identity",
+      "AI research still has no fully automated area",
+      "2 of 6 Anthropic 'new' items are older posts"
+    ],
+    "ai-hn": [
+      "Anthropic tokenizer refusal hits 2862 points",
+      "Blocked XSS audit draws 1718 points on HN",
+      "Where did Claude Code users go? 1337 points",
+      "Mistral Discovery grabs 1534 points",
+      "Kimi K3.2 Flash scores 918 points",
+      "Opus 5.6 retention defaults raise data concerns"
+    ],
+    "ai-arxiv": [
+      "Nested-MoE fits one MoE to many memory budgets",
+      "FuseSpec drafts and verifies tokens in parallel",
+      "Basil 1B: diffusion LM trained on a single node",
+      "Online monitors target covert misalignment",
+      "Best-of-N reward hacking gets a closer look",
+      "Agents' long-horizon reliability leads research"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B tops LLMs with 11,401 likes",
+      "LTX-2.5 video model leads list: 16,927 likes",
+      "DeepSeek-V4.1-Flash-1214 draws 4,806 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B",
+      "Muse-Glimmer 1.5 30B joins multimodal wave",
+      "Quantized and uncensored variants crowd list"
+    ],
+    "ai-community": [
+      "LLM rewrite kept numbers but changed permissions",
+      "Hidden div can hijack your AI shopping agent",
+      "Dropped API replies: did the retry charge twice?",
+      "35 AI-written stories: limit words, not chars",
+      "Test how long your provider dedupes retries",
+      "Team conventions tested as Agent Skills"
+    ]
+  }
+}
