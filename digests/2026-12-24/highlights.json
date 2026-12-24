@@ -1,0 +1,150 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code v2.1.358 ships a narrow Windows fix",
+      "OpenCode previews Rust client 0.1.0-preview.9",
+      "OpenCode's top open issue has 516 comments",
+      "Claude Code agents die silently on pause/resume",
+      "Headless Claude Code processes can hang forever",
+      "OpenCode shows finished subagents as running"
+    ],
+    "ai-agents": [
+      "MCP Git server crashes on submodule paths",
+      "~300 configs reportedly use missing npm packages",
+      "Affected configs span Cursor, VS Code, Claude Code",
+      "server-fetch and server-git npx calls flagged",
+      "MCP servers: 2 issues updated, neither has a fix PR",
+      "Users need clear uvx vs npm install instructions"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.108.35 LTS release",
+      "LiteLLM PR flags AWS credential exposure",
+      "Dify reworks web console error handling",
+      "Dify sees 212 PRs updated in 24 hours",
+      "LiteLLM spend logs can be silently dropped",
+      "Open PR: Azure streaming image gen in LiteLLM"
+    ],
+    "ai-trending": [
+      "NVIDIA/NOCA computer-use agent gains 1,654 stars",
+      "reverse-api-engineer turns sites into API clients",
+      "Alibaba open-code-review mixes rules with LLMs",
+      "Anthropic sandbox-runtime: no container needed",
+      "microsoft/TokenEconomizer targets agent costs",
+      "Trending star totals missing in today's feed"
+    ],
+    "ai-web": [
+      "594 open-source projects enroll in OSS Scanner",
+      "Maintainers patch 21,337 scanner-found issues",
+      "Guest post: Lean toolkit for formal mathematics",
+      "Lean repo includes cobordism hypothesis proof",
+      "Geometric Langlands proof in new Lean library",
+      "3 OpenAI entries captured as metadata only"
+    ],
+    "ai-hn": [
+      "Mistral Discovery tops HN with 1,580 points",
+      "Moonshot's Kimi 3.2 Flash draws 525 points",
+      "HN debates where to go after Claude Code",
+      "Claude tokenizer refusal sparks discussion",
+      "Jensen Huang: Nvidia to build frontier models",
+      "Blocked XSS audit fuels Claude frustration"
+    ],
+    "ai-arxiv": [
+      "Marlin adds recurrent memory to looped LLMs",
+      "Looped models score 0% on unseen two-hop queries",
+      "New black-box audit detects denied behaviors",
+      "MimicNow trains humanoid tracking in 15 minutes",
+      "Agents face 16-hour website rebuild tasks",
+      "AI agents report record FeMoCo energy bound"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B hits 11,549 likes",
+      "LTX-2.5 leads all models with 17,060 likes",
+      "DeepSeek-V4.1-Flash-1214 draws 4,930 likes",
+      "Mistral previews NemoChonk-Nano-95B MoE",
+      "Muse-Glimmer-1.5-30B spans six variant listings",
+      "FLUX 3 ComfyUI build trends in generative media"
+    ],
+    "ai-community": [
+      "Destroying 37 keys made deleted data unreadable",
+      "Deleted customer survived in 2,430 backup rows",
+      "Poisoned RSS headline leads to shell commands",
+      "Odysseus 1.0.3 RCE reportedly still unpatched",
+      "Fine-tuning vs prompting vs RAG, by job",
+      "llama.cpp MoE offload: 10 threads beat 8"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.358 ships a narrow Windows fix",
+      "OpenCode previews Rust client 0.1.0-preview.9",
+      "OpenCode's top open issue has 516 comments",
+      "Claude Code agents die silently on pause/resume",
+      "Headless Claude Code processes can hang forever",
+      "OpenCode shows finished subagents as running"
+    ],
+    "ai-agents": [
+      "MCP Git server crashes on submodule paths",
+      "~300 configs reportedly use missing npm packages",
+      "Affected configs span Cursor, VS Code, Claude Code",
+      "server-fetch and server-git npx calls flagged",
+      "MCP servers: 2 issues updated, neither has a fix PR",
+      "Users need clear uvx vs npm install instructions"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.108.35 LTS release",
+      "LiteLLM PR flags AWS credential exposure",
+      "Dify reworks web console error handling",
+      "Dify sees 212 PRs updated in 24 hours",
+      "LiteLLM spend logs can be silently dropped",
+      "Open PR: Azure streaming image gen in LiteLLM"
+    ],
+    "ai-trending": [
+      "NVIDIA/NOCA computer-use agent gains 1,654 stars",
+      "reverse-api-engineer turns sites into API clients",
+      "Alibaba open-code-review mixes rules with LLMs",
+      "Anthropic sandbox-runtime: no container needed",
+      "microsoft/TokenEconomizer targets agent costs",
+      "Trending star totals missing in today's feed"
+    ],
+    "ai-web": [
+      "594 open-source projects enroll in OSS Scanner",
+      "Maintainers patch 21,337 scanner-found issues",
+      "Guest post: Lean toolkit for formal mathematics",
+      "Lean repo includes cobordism hypothesis proof",
+      "Geometric Langlands proof in new Lean library",
+      "3 OpenAI entries captured as metadata only"
+    ],
+    "ai-hn": [
+      "Mistral Discovery tops HN with 1,580 points",
+      "Moonshot's Kimi 3.2 Flash draws 525 points",
+      "HN debates where to go after Claude Code",
+      "Claude tokenizer refusal sparks discussion",
+      "Jensen Huang: Nvidia to build frontier models",
+      "Blocked XSS audit fuels Claude frustration"
+    ],
+    "ai-arxiv": [
+      "Marlin adds recurrent memory to looped LLMs",
+      "Looped models score 0% on unseen two-hop queries",
+      "New black-box audit detects denied behaviors",
+      "MimicNow trains humanoid tracking in 15 minutes",
+      "Agents face 16-hour website rebuild tasks",
+      "AI agents report record FeMoCo energy bound"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B hits 11,549 likes",
+      "LTX-2.5 leads all models with 17,060 likes",
+      "DeepSeek-V4.1-Flash-1214 draws 4,930 likes",
+      "Mistral previews NemoChonk-Nano-95B MoE",
+      "Muse-Glimmer-1.5-30B spans six variant listings",
+      "FLUX 3 ComfyUI build trends in generative media"
+    ],
+    "ai-community": [
+      "Destroying 37 keys made deleted data unreadable",
+      "Deleted customer survived in 2,430 backup rows",
+      "Poisoned RSS headline leads to shell commands",
+      "Odysseus 1.0.3 RCE reportedly still unpatched",
+      "Fine-tuning vs prompting vs RAG, by job",
+      "llama.cpp MoE offload: 10 threads beat 8"
+    ]
+  }
+}
