@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "OpenCode ships Rust client preview v0.1.0-preview.10",
+      "Claude Code top issue hits 281 comments, 386 👍",
+      "OpenCode's busiest open issue has 526 comments",
+      "Claude Code users report faster context growth",
+      "Claude Code users flag usage limit and safety issues",
+      "OpenCode users report provider and free-tier woes"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.10.0 is out",
+      "mcp-server-git fixes GHSA-wmqp-mjqx-wrvr",
+      "server-filesystem reaches 2.6.0",
+      "Filesystem security follow-up still under review",
+      "10 of 11 updated PRs were closed or merged",
+      "One maintainer authored 9 of 11 MCP PRs"
+    ],
+    "ai-infra": [
+      "Silent failures are Dify and LiteLLM's shared risk",
+      "No Dify or LiteLLM release in the last 24h",
+      "LiteLLM audits cost maps for Mistral, OCI and more",
+      "LiteLLM shows 500 updated PRs, maybe a fetch cap",
+      "Dify has 91 updated PRs",
+      "LiteLLM strains: spend tracking and guardrails"
+    ],
+    "ai-trending": [
+      "reverse-api-engineer gains 1,377 stars today",
+      "Alibaba's open-code-review does line-level reviews",
+      "pdfctx claims 97% on FinanceBench, ~50 ms search",
+      "ffmpeg-skill lets coding agents edit video locally",
+      "DIYgod's pinky lets MCP agents operate phones",
+      "Zero star totals in trending look like a data gap"
+    ],
+    "ai-hn": [
+      "Opus 5.6 tops Artificial Analysis Intelligence Index",
+      "Study: LLMs drop safe medical advice under pushback",
+      "Thinking Machines unveils Inkling Interaction Model",
+      "Anthropic tokenizer refusal thread draws heat",
+      "Blocked XSS audit sparks guardrail frustration",
+      "DeepSeek pricing and open weights stir debate"
+    ],
+    "ai-arxiv": [
+      "Can agents improve their own harnesses?",
+      "Third-party harness parts open new attack surfaces",
+      "World action models beat VLAs on most tasks",
+      "Audit probes LLM-as-a-judge bias in decision models",
+      "Do LLM reviewers favor LLM-rewritten papers?",
+      "CS-IF: 5,977 code-switched chats in 10 pairs"
+    ],
+    "ai-hf": [
+      "LTX-2.5 leads Hugging Face with 17,337 likes",
+      "Qwen4-35B-A3B draws 11,776 likes",
+      "DeepSeek-V4.1-Flash-1214 hits 5,146 likes",
+      "Mistral previews NemoChonk at 95B and 422B",
+      "Qwen4-35B GGUFs far outpace original downloads",
+      "GSQ-RCO quantization spreads across model families"
+    ],
+    "ai-community": [
+      "One timestamp forced a reread of 6,464 tokens",
+      "Sholto Douglas: Opus 5.6 'too paranoid about rules'",
+      "Opus 5.6 silently removed sequences from SFT data",
+      "Agent loops: third round added almost nothing",
+      "Prompt tests: diff the cases, not the score",
+      "Cache tip: put timestamps last in prompts"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "OpenCode ships Rust client preview v0.1.0-preview.10",
+      "Claude Code top issue hits 281 comments, 386 👍",
+      "OpenCode's busiest open issue has 526 comments",
+      "Claude Code users report faster context growth",
+      "Claude Code users flag usage limit and safety issues",
+      "OpenCode users report provider and free-tier woes"
+    ],
+    "ai-agents": [
+      "MCP Servers v2.10.0 is out",
+      "mcp-server-git fixes GHSA-wmqp-mjqx-wrvr",
+      "server-filesystem reaches 2.6.0",
+      "Filesystem security follow-up still under review",
+      "10 of 11 updated PRs were closed or merged",
+      "One maintainer authored 9 of 11 MCP PRs"
+    ],
+    "ai-infra": [
+      "Silent failures are Dify and LiteLLM's shared risk",
+      "No Dify or LiteLLM release in the last 24h",
+      "LiteLLM audits cost maps for Mistral, OCI and more",
+      "LiteLLM shows 500 updated PRs, maybe a fetch cap",
+      "Dify has 91 updated PRs",
+      "LiteLLM strains: spend tracking and guardrails"
+    ],
+    "ai-trending": [
+      "reverse-api-engineer gains 1,377 stars today",
+      "Alibaba's open-code-review does line-level reviews",
+      "pdfctx claims 97% on FinanceBench, ~50 ms search",
+      "ffmpeg-skill lets coding agents edit video locally",
+      "DIYgod's pinky lets MCP agents operate phones",
+      "Zero star totals in trending look like a data gap"
+    ],
+    "ai-hn": [
+      "Opus 5.6 tops Artificial Analysis Intelligence Index",
+      "Study: LLMs drop safe medical advice under pushback",
+      "Thinking Machines unveils Inkling Interaction Model",
+      "Anthropic tokenizer refusal thread draws heat",
+      "Blocked XSS audit sparks guardrail frustration",
+      "DeepSeek pricing and open weights stir debate"
+    ],
+    "ai-arxiv": [
+      "Can agents improve their own harnesses?",
+      "Third-party harness parts open new attack surfaces",
+      "World action models beat VLAs on most tasks",
+      "Audit probes LLM-as-a-judge bias in decision models",
+      "Do LLM reviewers favor LLM-rewritten papers?",
+      "CS-IF: 5,977 code-switched chats in 10 pairs"
+    ],
+    "ai-hf": [
+      "LTX-2.5 leads Hugging Face with 17,337 likes",
+      "Qwen4-35B-A3B draws 11,776 likes",
+      "DeepSeek-V4.1-Flash-1214 hits 5,146 likes",
+      "Mistral previews NemoChonk at 95B and 422B",
+      "Qwen4-35B GGUFs far outpace original downloads",
+      "GSQ-RCO quantization spreads across model families"
+    ],
+    "ai-community": [
+      "One timestamp forced a reread of 6,464 tokens",
+      "Sholto Douglas: Opus 5.6 'too paranoid about rules'",
+      "Opus 5.6 silently removed sequences from SFT data",
+      "Agent loops: third round added almost nothing",
+      "Prompt tests: diff the cases, not the score",
+      "Cache tip: put timestamps last in prompts"
+    ]
+  }
+}
