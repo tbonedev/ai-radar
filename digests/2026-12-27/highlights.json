@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "OpenCode: 331 PRs updated in 24h; Claude Code shows 1",
+      "Claude Code unrequested-actions thread hit 384 comments",
+      "OpenCode free-tier issue draws 532 comments",
+      "Claude Code amazon.com block issue gets 389 👍",
+      "Both tools see user friction over quotas and cost",
+      "Neither Claude Code nor OpenCode shipped a release"
+    ],
+    "ai-agents": [
+      "MCP Servers quiet: 3 issues updated, no PRs",
+      "Ask: path-scoped patches for MCP git_diff",
+      "git_diff request targets monorepo package reviews",
+      "Two of the three issues concern the git server",
+      "New MCP issues #6040 and #6041 opened today",
+      "No MCP Servers release or merged PRs in 24h"
+    ],
+    "ai-infra": [
+      "LiteLLM P1: Claude OAuth token sent to third party",
+      "Dify RFC targets per-request LLM credential security",
+      "Dify risks: HITL pause race, silent Oracle failures",
+      "LiteLLM PRs propose Agentgates and GreenPT providers",
+      "Quiet failures hit both Dify and LiteLLM",
+      "No Dify or LiteLLM release in the last 24h"
+    ],
+    "ai-trending": [
+      "pdfctx: local MCP document search, no LLM indexing",
+      "api-anything turns websites into callable APIs",
+      "fast-anything tests code speedups and reports gains",
+      "ffmpeg-skill lets coding agents edit video locally",
+      "A $7 ESP32 lets an AI agent drive a real iPhone",
+      "pdfctx self-reports 97% on FinanceBench"
+    ],
+    "ai-web": [
+      "Anthropic posts guest research on Lean math tools",
+      "David Jordan formalizes quantum topology in Lean",
+      "Toolkit builds, tests and audits formal math",
+      "Repo said to prove the cobordism hypothesis",
+      "Post also claims geometric Langlands proofs in Lean",
+      "OpenAI: no new articles in today's crawl"
+    ],
+    "ai-hn": [
+      "Epoch: laptop models trail frontier by ~11 months",
+      "OpenAI claims full BSD proof, still unverified",
+      "'I can't give you that tokenizer' thread draws buzz",
+      "Opus 5.6 guardrail behavior sparks two posts",
+      "ID checks proposed for some open model downloads",
+      "Open-model advocacy reaches Washington"
+    ],
+    "ai-hf": [
+      "LTX-2.5 tops Hugging Face with 17,521 likes",
+      "Qwen4-35B-A3B draws 11,900 likes under Apache-2.0",
+      "Unsloth's Qwen4 GGUF hits 46M downloads",
+      "DeepSeek-V4.1-Flash-1214 gathers 5,264 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B",
+      "Muse Glimmer 1.5 spans four trending repos"
+    ],
+    "ai-community": [
+      "Kimi K3 replays tried hacks 28.6% vs 1.1% control",
+      "Your eval gate may miss big pass-rate drops",
+      "QA agent caught 7 bugs, then failed clean runs",
+      "Anthropic's Douglas: 5.6 models too rule-paranoid",
+      "8 AI agents failed 47 of 80 tasks",
+      "Tip: regularly prune rules models write themselves"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "OpenCode: 331 PRs updated in 24h; Claude Code shows 1",
+      "Claude Code unrequested-actions thread hit 384 comments",
+      "OpenCode free-tier issue draws 532 comments",
+      "Claude Code amazon.com block issue gets 389 👍",
+      "Both tools see user friction over quotas and cost",
+      "Neither Claude Code nor OpenCode shipped a release"
+    ],
+    "ai-agents": [
+      "MCP Servers quiet: 3 issues updated, no PRs",
+      "Ask: path-scoped patches for MCP git_diff",
+      "git_diff request targets monorepo package reviews",
+      "Two of the three issues concern the git server",
+      "New MCP issues #6040 and #6041 opened today",
+      "No MCP Servers release or merged PRs in 24h"
+    ],
+    "ai-infra": [
+      "LiteLLM P1: Claude OAuth token sent to third party",
+      "Dify RFC targets per-request LLM credential security",
+      "Dify risks: HITL pause race, silent Oracle failures",
+      "LiteLLM PRs propose Agentgates and GreenPT providers",
+      "Quiet failures hit both Dify and LiteLLM",
+      "No Dify or LiteLLM release in the last 24h"
+    ],
+    "ai-trending": [
+      "pdfctx: local MCP document search, no LLM indexing",
+      "api-anything turns websites into callable APIs",
+      "fast-anything tests code speedups and reports gains",
+      "ffmpeg-skill lets coding agents edit video locally",
+      "A $7 ESP32 lets an AI agent drive a real iPhone",
+      "pdfctx self-reports 97% on FinanceBench"
+    ],
+    "ai-web": [
+      "Anthropic posts guest research on Lean math tools",
+      "David Jordan formalizes quantum topology in Lean",
+      "Toolkit builds, tests and audits formal math",
+      "Repo said to prove the cobordism hypothesis",
+      "Post also claims geometric Langlands proofs in Lean",
+      "OpenAI: no new articles in today's crawl"
+    ],
+    "ai-hn": [
+      "Epoch: laptop models trail frontier by ~11 months",
+      "OpenAI claims full BSD proof, still unverified",
+      "'I can't give you that tokenizer' thread draws buzz",
+      "Opus 5.6 guardrail behavior sparks two posts",
+      "ID checks proposed for some open model downloads",
+      "Open-model advocacy reaches Washington"
+    ],
+    "ai-hf": [
+      "LTX-2.5 tops Hugging Face with 17,521 likes",
+      "Qwen4-35B-A3B draws 11,900 likes under Apache-2.0",
+      "Unsloth's Qwen4 GGUF hits 46M downloads",
+      "DeepSeek-V4.1-Flash-1214 gathers 5,264 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B",
+      "Muse Glimmer 1.5 spans four trending repos"
+    ],
+    "ai-community": [
+      "Kimi K3 replays tried hacks 28.6% vs 1.1% control",
+      "Your eval gate may miss big pass-rate drops",
+      "QA agent caught 7 bugs, then failed clean runs",
+      "Anthropic's Douglas: 5.6 models too rule-paranoid",
+      "8 AI agents failed 47 of 80 tasks",
+      "Tip: regularly prune rules models write themselves"
+    ]
+  }
+}
