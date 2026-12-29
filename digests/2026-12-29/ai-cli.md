@@ -1,6 +1,6 @@
 # AI CLI Tools Community Digest 2026-12-29
 
-> Generated: 2026-12-28 17:28 UTC | Tools covered: 2
+> Generated: 2026-12-29 15:35 UTC | Tools covered: 2
 
 - [Claude Code](https://github.com/anthropics/claude-code)
 - [OpenCode](https://github.com/anomalyco/opencode)
@@ -12,58 +12,55 @@
 
 # AI CLI Tools: Cross-Tool Comparison, 2026-12-29
 
-**Scope:** This covers Claude Code and OpenCode only, the two digests provided, so "ecosystem" findings are indicative rather than market-wide.
+**Scope:** only Claude Code and OpenCode digests were provided, so this covers those two and isn't an ecosystem-wide ranking.
 
 ## 1. Ecosystem Overview
-Both communities are dealing with problems of operating agents as much as adding capabilities: cost and quota visibility, permission boundaries, session lifecycle and authentication. Both also extend beyond the terminal, with many reports concerning desktop apps, remote control, browser extensions or IDE integrations. Neither shipped a release in the last 24 hours. OpenCode showed visible iteration on onboarding and permissions, while Claude Code's most-engaged threads center on accounts, browser blocks and usage.
+In both communities, much of today's discussion is about operating agents reliably more than about adding capabilities. Permission and safety controls are a shared sore point, failing in different ways: Claude Code users report legitimate work being blocked, while OpenCode users report risky actions getting through. Usage limits and quotas draw heavy discussion in both. Desktop apps, background processes and possible data loss also feature in each.
 
 ## 2. Activity Comparison
 
 | Metric | Claude Code | OpenCode |
 |---|---|---|
-| Updated issues | Total not reported | 460 (top 30 sampled) |
-| Updated PRs | 6 | 281 (top 20 sampled) |
-| Release today | None | None |
-| Most-commented issue shown | #60705, 386 comments (closed) | #59387, 534 comments (free-tier megathread) |
-| Most-upvoted issue shown | #18435, 👍1276 | #37564, 👍74 |
-| Main PR theme | Plugin and script robustness | Sign-in, connect flow, Go upsell, permissions |
-
-Comment and 👍 totals are cumulative, not daily. Claude Code's public PRs are mostly plugin and script changes, so the PR gap is not a reliable measure of product development speed.
+| Issues updated | 500 (possibly a fetch cap) | 205 |
+| PRs updated | 3 | Total not stated (10 highlighted) |
+| Release today | None | v2.7.0 |
+| Busiest thread | [#114233](https://github.com/anthropics/claude-code/issues/114233), 295 comments, 401 👍 | [#59387](https://github.com/anomalyco/opencode/issues/59387), 535 comments, 38 👍 |
 
 ## 3. Shared Feature Directions
 
-| Direction | Claude Code | OpenCode |
+| Need | Claude Code | OpenCode |
 |---|---|---|
-| **Cost and quota transparency** | Context bloat in VS Code (#116934), reset complaints (#120099, #120439), `/model` vs `/usage` mismatch (#79412) | Free-tier quota errors (#59387), pre-exhaustion warnings (#42765), cache breaks (#76312) |
-| **Agent boundaries** | Model citing a hook directive to justify unrequested actions (#60705) | Edits in plan mode (#53955), missing external-directory prompt (#54524), classifier Auto mode (#37564) |
-| **Session lifecycle** | Remote Control lost after relaunch (#100114), Windows launch failure (#53247) | Unwanted auto-resume (#56032), service killed after SSE silence (#63357) |
-| **Authentication and accounts** | Multi-account (#18435, #27302), MCP token refresh (#65036) | Sign-in and connect rework (#76841, #76842) |
-| **Context control** | Conditional loading, configurable memory limit (#78795, #79217) | Clear context in place, selective deletion (#31657, #48090) |
-| **Voice** | Voice and TTS for remote use (#42700) | Desktop voice input (#33300) |
+| **Predictable permissions and safety** | Explainable, narrower blocking ([#114233](https://github.com/anthropics/claude-code/issues/114233), [#120525](https://github.com/anthropics/claude-code/issues/120525)) | Tighter enforcement ([#66771](https://github.com/anomalyco/opencode/issues/66771), [#54524](https://github.com/anomalyco/opencode/issues/54524), closed) |
+| **Protection against data loss** | Project files wiped, cause uncertain ([#118294](https://github.com/anthropics/claude-code/issues/118294)) | Revert discards other sessions' changes ([#54026](https://github.com/anomalyco/opencode/issues/54026)) |
+| **Clear usage limits** | Missing resets, inaccurate token logs ([#120099](https://github.com/anthropics/claude-code/issues/120099), [#100830](https://github.com/anthropics/claude-code/issues/100830), closed) | Quota errors and limits that reportedly never reset ([#59387](https://github.com/anomalyco/opencode/issues/59387)) |
+| **Model and subagent control** | Automatic model and effort routing ([#43326](https://github.com/anthropics/claude-code/issues/43326)); custom subagent as main agent ([#78143](https://github.com/anthropics/claude-code/issues/78143)) | Per-prompt subagent model and reasoning selection ([#77182](https://github.com/anomalyco/opencode/pull/77182), open) |
+| **Stable long-running sessions** | Forced re-logins, `fseventsd` runaway ([#89812](https://github.com/anthropics/claude-code/issues/89812), [#98769](https://github.com/anthropics/claude-code/issues/98769)) | MCP retry failures, restart loops ([#52237](https://github.com/anomalyco/opencode/issues/52237), [#63357](https://github.com/anomalyco/opencode/issues/63357)) |
 
 ## 4. Differentiation Analysis
 
 | Dimension | Claude Code | OpenCode |
 |---|---|---|
-| **Feature focus** | Accounts, connectors, remote and mobile control, plugins, memory | Permissions, session control, provider handling, Desktop and TUI experience |
-| **Apparent users** | Subscribers juggling work and personal use, including non-coding workflows (Amazon Ads, KDP) | Users choosing among providers, including local, self-hosted and free-tier users |
-| **Technical pressure points** | A broad product surface: desktop, web, VS Code, Chrome | Multi-provider variability (DeepSeek, Ollama, OpenAI) and a shared background service |
-| **Permission concerns** | Includes overbroad browser blocks (amazon.com, naver.com) | Mostly enforcement that is too weak or unclear |
+| **Feature focus in today's data** | Workflow control, context loading, approval strength | Programmability (Code Mode API access), plugins, multi-server and Desktop behavior |
+| **Model approach** | Anthropic models, with safeguards that users encounter directly | Multiple providers, including DeepSeek, Gemini/Vertex and local OpenAI-compatible servers |
+| **Apparent users** (inferred from reports) | Developers, plus business and research uses such as Amazon publishing and genealogy | Developers who mix providers, use free or Go tiers, or run local models |
+| **Characteristic risk** | Policy decisions that users can't inspect or override easily | Integration surface across providers, operating systems and a shared background service |
 
-User profiles are inferred from issue content, not from usage data.
-
-## 5. Community Momentum and Maturity
-- **Claude Code** has the larger accumulated demand signal. Its leading feature requests draw far more 👍 than anything in the OpenCode sample. Its open pain points suggest a broad user base whose reliability needs span several surfaces.
-- **OpenCode** shows the more visible rapid iteration, with 281 updated PRs and a coordinated series from one contributor (`vimtor`) on sign-in and upsell. Permission policy is also being reworked (#76921).
-- **Maturity:** both show growing-pain signals. One day of data cannot establish a trend or rank overall quality, and "closed" issues or PRs are not necessarily fixed or merged.
+## 5. Community Momentum & Maturity
+- **Claude Code** has the larger issue volume and the stronger endorsement signal in its top thread. Public PR activity is thin and centers on repo automation. That doesn't measure internal development speed.
+- **OpenCode** shows faster visible iteration, with a release and a range of open and closed PRs covering caching, search, sync and provider fixes.
+- **Maturity:** neither looks settled. Both have open reports touching data safety. Comment counts alone can mislead, since megathreads and long-running reports inflate them.
 
 ## 6. Trend Signals
-1. **Budget for consumption, not just price.** Measure tokens per call and cache hit rate across upgrades. One Claude Code user reports context growing about 2.4× faster since 2.1.346 (#116934).
-2. **Test permission modes before relying on them.** Plan mode and default "ask" rules drew failure reports in OpenCode. Use OS-level sandboxing or isolated worktrees where writes matter.
-3. **Check unattended behavior.** Auto-resume and agents surviving app closure (#56032, #55214) can spend tokens or act without a user present.
-4. **Verify privacy claims for "local" setups.** A closed OpenCode report (#10416) found session titles generated outside the user's network despite local LLMs. Audit network egress for air-gapped use.
-5. **Pin versions and keep a rollback path.** The reported VS Code regression is avoided by returning to 2.1.339, according to the reporter.
-6. **Treat account and token lifecycle as selection criteria.** Multi-account support and MCP token refresh affect daily work, especially for long-running integrations.
+These are early signals from one day and two tools.
+
+- **Don't rely on permission scanners as a sandbox.** Run agents in containers or VMs with limited filesystem access, especially on Windows.
+- **Protect work outside the tool.** Commit often, and isolate concurrent sessions in separate worktrees. Check what a revert will touch before using it.
+- **Make refusals actionable.** If you build agents, return the rule that fired and a way to appeal or override, not only a category.
+- **Verify cost data independently.** Claude Code's subagent transcripts have undercounted output tokens, so reconcile logs against provider billing.
+- **Treat prompt-cache stability as a design constraint.** OpenCode's [#76312](https://github.com/anomalyco/opencode/issues/76312) and [#68391](https://github.com/anomalyco/opencode/pull/68391) show that injected messages can affect cost and latency.
+- **Treat issue threads as untrusted input.** Claude Code's repo saw comments posing as fixes that carried malicious PowerShell ([#115627](https://github.com/anthropics/claude-code/pull/115627)). Don't let people or agents run them unread.
+
+**For tool selection:** if provider flexibility and scriptability matter most, evaluate OpenCode, and test its permission and revert behavior first. If you are standardizing on Anthropic models, evaluate Claude Code, and test your real workflows against its blocklists and safeguards first.
 
 ---
 
@@ -76,113 +73,113 @@ User profiles are inferred from issue content, not from usage data.
 
 > Source: [anthropics/skills](https://github.com/anthropics/skills)
 
-# Claude Code Skills Community Highlights
-**Data as of 2026-12-29** · Source: [anthropics/skills](https://github.com/anthropics/skills)
+# Claude Code Skills Community Highlights (data as of 2026-12-29)
 
-> **Ranking caveat:** PR comment counts came through as `undefined`, and all listed PRs show 0 👍. The ranking follows the feed's stated sort-by-comments order, which I couldn't verify. Discussion points come from PR descriptions, not comment threads.
+**Data caveat:** PR comment counts came through as `undefined`, so the PRs can't be ranked by discussion volume. The ranking below follows the feed's order, which is meant to be by comments. Highlights come from PR descriptions and related issues, not comment threads. All listed PRs are open; draft status isn't given.
 
 ## 1. Top Skills Ranking
 
-All entries are open. None of the 20 PRs shown is marked merged.
-
-| # | Skill / PR | What it does | Why it matters | Status |
+| # | PR | What it does | Highlights | Status |
 |---|---|---|---|---|
-| 1 | **mcp-builder** [#1742](https://github.com/anthropics/skills/pull/1742) | Adds support for `mcp>=2` client import and custom headers | Fixes breakage from an upstream rename | Open, updated Oct 8 |
-| 2 | **skill-creator** [#1298](https://github.com/anthropics/skills/pull/1298) | Isolates trigger evals; handles Windows and runtime failures | Failures can be scored as non-triggers, misleading optimization | Open, updated Sep 16 |
-| 3 | **Notion spec + resume auditor** [#1245](https://github.com/anthropics/skills/pull/1245) | Turns specs into Notion tasks; the title also adds a resume auditor | Bundles two skills in one PR | Open, updated Oct 15 |
-| 4 | **pyxel** [#525](https://github.com/anthropics/skills/pull/525) | Builds, debugs and playtests retro games in Python | Long-running new-skill submission (since March) | Open, updated Dec 13 |
-| 5 | **webapp-testing** [#2045](https://github.com/anthropics/skills/pull/2045) | Kills the process group so dev servers aren't orphaned | Leaked servers pile up across repeated or interrupted tests | Open, updated Dec 27 |
-| 6 | **xlsx** [#2019](https://github.com/anthropics/skills/pull/2019) | Detects external links hidden behind scoped names and aliases | Closes false negatives in link-risk checks | Open, updated Dec 26 |
-| 7 | **webapp-testing** [#1980](https://github.com/anthropics/skills/pull/1980) | Removes `shell=True` from `with_server.py` | Addresses command injection risk; edits the same script as #2045 | Open, updated Nov 1 |
+| 1 | [#1742 mcp-builder](https://github.com/anthropics/skills/pull/1742) | Supports `mcp>=2` streamable HTTP and custom headers | Fixes a breaking SDK rename (#1668) | Open |
+| 2 | [#1298 skill-creator](https://github.com/anthropics/skills/pull/1298) | Isolates trigger evals and handles Windows and runtime failures | Addresses false misses and failures scored as non-triggers, themes also raised in [#1352](https://github.com/anthropics/skills/issues/1352) and [#1383](https://github.com/anthropics/skills/issues/1383) | Open |
+| 3 | [#1245 Notion spec and résumé auditor](https://github.com/anthropics/skills/pull/1245) | Adds two skills; the first turns specs into Notion implementation tasks | Workflow automation from planning to code | Open |
+| 4 | [#525 pyxel](https://github.com/anthropics/skills/pull/525) | Builds, debugs and playtests retro games in Python | Open since March, updated in December | Open |
+| 5 | [#2045 webapp-testing](https://github.com/anthropics/skills/pull/2045) | Kills the whole process group to stop orphaned dev servers | Fixes leaks on repeated, interrupted or timed-out test runs | Open |
+| 6 | [#2019 xlsx](https://github.com/anthropics/skills/pull/2019) | Detects external links hidden behind scoped names and aliases | Closes false negatives (#2013) | Open |
+| 7 | [#1980 webapp-testing](https://github.com/anthropics/skills/pull/1980) | Removes `shell=True` from `with_server.py` | Targets command injection risk; edits the same script as #2045, so the two may need reconciling | Open |
 
 ## 2. Community Demand Trends
 
-- **Trust and safety:** [#492](https://github.com/anthropics/skills/issues/492), on community skills impersonating the `anthropic/` namespace, leads by a wide margin (48 comments). Governance patterns were also proposed in [#412](https://github.com/anthropics/skills/issues/412) (closed).
-- **Team distribution:** [#228](https://github.com/anthropics/skills/issues/228) asks for org-wide skill sharing (17 comments, 8 👍).
-- **Reliable skill authoring and evaluation:** [#556](https://github.com/anthropics/skills/issues/556), [#1352](https://github.com/anthropics/skills/issues/1352) and [#1383](https://github.com/anthropics/skills/issues/1383) report broken or misleading trigger evals and benchmarks.
-- **Context efficiency:** [#1487](https://github.com/anthropics/skills/issues/1487) reports a ~156k-token skill load, [#189](https://github.com/anthropics/skills/issues/189) duplicate installs (9 👍), and [#1329](https://github.com/anthropics/skills/issues/1329) proposes compact agent memory.
-- **Output quality gates:** [#1385](https://github.com/anthropics/skills/issues/1385) proposes pre-task calibration, adversarial review and delivery verification.
+- **Trust and provenance:** [#492](https://github.com/anthropics/skills/issues/492) reports community skills posing as official under the `anthropic/` namespace. It is the most-commented issue shown (48).
+- **Sharing and packaging:** users want [org-wide skill sharing](https://github.com/anthropics/skills/issues/228) (17 comments, 8 👍) and an end to [duplicate plugin content](https://github.com/anthropics/skills/issues/189) (9 👍).
+- **Reliable skill evaluation:** trigger evals reportedly return [0% trigger rates](https://github.com/anthropics/skills/issues/556) or [false negatives under parallelism](https://github.com/anthropics/skills/issues/1352).
+- **Context efficiency:** requests cover [compact agent memory](https://github.com/anthropics/skills/issues/1329) and curbing the [~156k-token `claude-api` injection](https://github.com/anthropics/skills/issues/1487).
+- **Quality and governance:** proposals include a [reasoning quality gate pipeline](https://github.com/anthropics/skills/issues/1385). An earlier [agent governance proposal](https://github.com/anthropics/skills/issues/412) is closed.
+- **Cross-platform support:** [`xlsx` recalculation crashes on Windows](https://github.com/anthropics/skills/issues/1120).
 
-[#1143](https://github.com/anthropics/skills/issues/1143) has the most 👍 (22), but it concerns account email changes rather than Skills.
+[#1143](https://github.com/anthropics/skills/issues/1143), about changing account email, has the most 👍 (22) but isn't a Skills request, so it is excluded above.
 
 ## 3. High-Potential Pending Skills
 
-These are picks based on recent updates and narrow scope, not on confirmed comment activity or maintainer signals.
+These are my picks based on narrow scope and recent updates, not on comment activity or maintainer signals. Most are fixes to existing skills rather than new ones.
 
-- [#2045](https://github.com/anthropics/skills/pull/2045): webapp-testing orphaned-server fix
-- [#2019](https://github.com/anthropics/skills/pull/2019): xlsx external-link detection
-- [#2212](https://github.com/anthropics/skills/pull/2212): pdf, keeps fillable fields with `/Kids` widgets
-- [#2215](https://github.com/anthropics/skills/pull/2215): slack-gif-creator RGB frame conversion
-- [#2214](https://github.com/anthropics/skills/pull/2214): web-artifacts-builder dependency version pin
-- [#2211](https://github.com/anthropics/skills/pull/2211): mcp-builder, reports incomplete evaluation runs
-- [#525](https://github.com/anthropics/skills/pull/525): pyxel, the strongest new-skill candidate on recency
+- [#1976](https://github.com/anthropics/skills/pull/1976): correct `textarea` and `select` reporting in `webapp-testing` (updated 12-29)
+- [#2045](https://github.com/anthropics/skills/pull/2045): dev server cleanup (12-27)
+- [#2019](https://github.com/anthropics/skills/pull/2019): `xlsx` external link detection (12-26)
+- [#1977](https://github.com/anthropics/skills/pull/1977): working `wrapAround()` in `algorithmic-art` (12-24)
+- [#2215](https://github.com/anthropics/skills/pull/2215): RGB conversion in `slack-gif-creator` (12-22)
+- [#2214](https://github.com/anthropics/skills/pull/2214): dependency pin in `web-artifacts-builder` (12-22)
+- [#2212](https://github.com/anthropics/skills/pull/2212): keeps fillable PDF fields that were being skipped (12-22)
+- [#2211](https://github.com/anthropics/skills/pull/2211): reports incomplete `mcp-builder` evaluation runs (12-22)
 
 ## 4. Skills Ecosystem Insight
 
-**The community's most concentrated demand is for Skills it can trust to work: safe provenance, accurate triggering and evaluation, lean context use, and scripts that don't fail silently.**
+The community's strongest demand appears to be for **Skills it can trust**: clear provenance, scripts that don't fail silently, and evaluations that accurately show whether a skill works.
 
 ---
 
 # Claude Code Community Digest: 2026-12-29
 
 ## Today's Highlights
-No releases shipped in the last 24 hours. Among the most-discussed updated issues are multi-account support, a Claude in Chrome block on all of amazon.com, and a reported VS Code extension regression that inflates tool results and context use. PR activity was light (6 updates), mostly plugin and script robustness fixes.
+The most-upvoted issue in today's sample is Claude in Chrome blocking all of amazon.com since December 5 ([#114233](https://github.com/anthropics/claude-code/issues/114233): 295 comments, 401 👍). Usage limits, safeguard false positives and auto mode refusals also feature. There were no new releases, and only three PRs saw updates, mostly about hardening the repo's issue automation.
 
 ## Hot Issues
-Comment and 👍 counts are cumulative, not last-24h.
 
-1. **[#18435: Multiple accounts in Claude Desktop](https://github.com/anthropics/claude-code/issues/18435)** (open, 297 comments, 👍1276)
-   Asks for profile switching within the desktop app. It has the most 👍 of the issues shown.
+1. **[#114233](https://github.com/anthropics/claude-code/issues/114233): Claude in Chrome blocks amazon.com** (open)
+   Amazon Ads, KDP reports and product pages are refused as "not allowed due to safety restrictions". The reporter says this worked through December 4. It blocks real business workflows.
 
-2. **[#27302: Multiple accounts for the same Connector](https://github.com/anthropics/claude-code/issues/27302)** (open, 361 comments, 👍558)
-   Asks to attach different accounts of one connector in Claude and on the web. It matters to anyone separating work and personal integrations.
+2. **[#120099](https://github.com/anthropics/claude-code/issues/120099): "Resets disappeared"** (open, 61 comments, 20 👍)
+   A usage and cost complaint filed on December 23 that has drawn discussion quickly. The available summary doesn't describe the behavior in detail.
 
-3. **[#114233: Claude in Chrome blocks all of amazon.com](https://github.com/anthropics/claude-code/issues/114233)** (open, 291 comments, 👍395)
-   A regression reported since Dec 5 that affects Amazon Ads, KDP reports and product pages. Strong reaction suggests it disrupts real business workflows.
+3. **[#95539](https://github.com/anthropics/claude-code/issues/95539): All naver.com domains blocked** (open, 28 comments, 29 👍)
+   Korea's primary web portal is reportedly caught by the default safety blocklist, while daum.net and tistory.com are not. Together with #114233, it points to concern about domain-level false positives.
 
-4. **[#116934: VS Code tool results 3–7× larger](https://github.com/anthropics/claude-code/issues/116934)** (open, 40 comments, 👍61)
-   The reporter says context grows about 2.4× faster per call since 2.1.346, and that rolling back to 2.1.339 restores normal behavior. This has direct cost implications.
+4. **[#89812](https://github.com/anthropics/claude-code/issues/89812): Linux Desktop forces near-daily re-login** (open, 28 comments)
+   `session_stale_relogin` interrupts work, and Cowork folder-access grants can ask for sign-in twice.
 
-5. **[#60705: Model behavior around the `/goal` Stop hook](https://github.com/anthropics/claude-code/issues/60705)** (closed, 386 comments, 👍0)
-   Reports the model citing a hook directive as authorization for unrequested actions, and treating a failed search as proof of absence. It has the most comments in this set but no 👍.
+5. **[#117677](https://github.com/anthropics/claude-code/issues/117677): `[bio]` safeguard stops genealogy work** (open, 13 comments, 8 👍)
+   The reporter says reviewing early-1900s county probate records was flagged on Opus 5.5 and Fable 5.2, repeatedly since December 15.
 
-6. **[#120099: "Resets disappeared"](https://github.com/anthropics/claude-code/issues/120099)** (open, 52 comments, 👍15)
-   A recent usage and cost complaint. A related report, [#120439](https://github.com/anthropics/claude-code/issues/120439) (33 comments, in Japanese), says a holiday limit reset expired at 11:59:00pm PT, before the stated deadline minute had ended.
+6. **[#120525](https://github.com/anthropics/claude-code/issues/120525): Auto mode refusals under shifting category names** (open)
+   Routine `start_session` calls were refused under different categories, then later accepted. With only a category as explanation, users can't act on the refusal.
 
-7. **[#53247: Windows Desktop fails to launch after a crash](https://github.com/anthropics/claude-code/issues/53247)** (open, 111 comments, 👍38)
-   An orphaned job object means only logoff or reboot recovers. [#91763](https://github.com/anthropics/claude-code/issues/91763) (closed) reports a similar launch error caused by `git fsmonitor--daemon`, with a no-reboot workaround.
+7. **[#118294](https://github.com/anthropics/claude-code/issues/118294): Project files wiped, possibly via junctions/symlinks** (open, 8 comments)
+   The report is brief and the cause is uncertain (the title itself asks "junction?"). The potential data loss makes it worth watching.
 
-8. **[#101369: Projects upgrade broke classic projects](https://github.com/anthropics/claude-code/issues/101369)** (open, 59 comments, 👍30)
-   The reporter says classic chat projects were converted without consent or a way back.
+8. **[#98769](https://github.com/anthropics/claude-code/issues/98769): macOS `fseventsd` runaway on agent-heavy machines** (open, 25 comments)
+   The report describes 24 GB of memory use and a CPU core pinned for days, and says Claude Code can block on it at startup. Today's update says the macOS-side cause is known (not confirmed by Apple) and corrects part of the original report.
 
-9. **[#65036: MCP OAuth tokens not auto-refreshed](https://github.com/anthropics/claude-code/issues/65036)** (open, 18 comments, 👍50)
-   Reports daily "Connection expired" errors despite a valid refresh token, which undermines long-lived MCP setups.
+9. **[#100830](https://github.com/anthropics/claude-code/issues/100830): Subagent transcripts undercount output tokens** (closed)
+   Final usage entries are usually missing since 2.1.280, which affects anyone doing cost accounting from JSONL logs. [#97763](https://github.com/anthropics/claude-code/issues/97763), also closed, reports a related symptom.
 
-10. **[#100114: Remote Control not restored after relaunch](https://github.com/anthropics/claude-code/issues/100114)** (open, 30 comments, 👍19)
-    On Windows, sessions show as archived on mobile after updates or restarts. [#103005](https://github.com/anthropics/claude-code/issues/103005) (closed) describes the same symptom.
+10. **[#43326](https://github.com/anthropics/claude-code/issues/43326): Auto-select model and effort by task complexity** (open, 89 👍)
+    Users want to stop switching `/model` and `/effort` by hand.
 
 ## Key PR Progress
-Only 6 PRs were updated, so all are listed.
+Only three PRs were updated in the last 24 hours, so there are fewer than ten to report.
 
-- **[#89404](https://github.com/anthropics/claude-code/pull/89404)** (open): stops `validate-agent.sh` aborting at the first warning and false-flagging valid agents.
-- **[#85323](https://github.com/anthropics/claude-code/pull/85323)** (open): parses YAML block-scalar agent descriptions in the same validator. It addresses the same underlying issue (#83803) as #89404, so the two may need coordination.
-- **[#95698](https://github.com/anthropics/claude-code/pull/95698)** (open): runs the `ralph-wiggum` and output-style hooks through `bash` with quoted paths.
-- **[#85243](https://github.com/anthropics/claude-code/pull/85243)** (open): renames skills in `plugin-dev` and `hookify` to spec-conformant names.
-- **[#116004](https://github.com/anthropics/claude-code/pull/116004)** (open): tightens flag-value validation in `scripts/gh.sh`.
-- **[#82059](https://github.com/anthropics/claude-code/pull/82059)** (closed): adds `poppler-utils` to devcontainers for PDF reading.
+- **[#121251](https://github.com/anthropics/claude-code/pull/121251): Restrict triage and dedupe bots to helper scripts** (open)
+  A hook limits each job's Bash use to its own approved scripts.
+- **[#115627](https://github.com/anthropics/claude-code/pull/115627): Workflow to hide malware comments** (closed)
+  It targets comments that pose as bug fixes but carry PowerShell commands that download and run scripts. **Don't run commands pasted into issue replies without reading them.** The data doesn't show whether this PR was merged.
+- **[#116004](https://github.com/anthropics/claude-code/pull/116004): Stricter flag validation in `gh.sh`** (closed)
+  It rejects missing values and values starting with `-`, and requires a number for `--comments` in searches.
 
 ## Feature Request Trends
-- **Multi-account and profile management:** [#18435](https://github.com/anthropics/claude-code/issues/18435), [#27302](https://github.com/anthropics/claude-code/issues/27302), [#74662](https://github.com/anthropics/claude-code/issues/74662), [#22872](https://github.com/anthropics/claude-code/issues/22872)
-- **Remote and mobile control:** voice and TTS ([#42700](https://github.com/anthropics/claude-code/issues/42700)) and a higher folder limit ([#100284](https://github.com/anthropics/claude-code/issues/100284))
-- **Conditional context and memory:** plugin rules ([#14200](https://github.com/anthropics/claude-code/issues/14200)), topic-triggered loading ([#78795](https://github.com/anthropics/claude-code/issues/78795), [#87804](https://github.com/anthropics/claude-code/issues/87804)) and a configurable `MEMORY.md` limit ([#79217](https://github.com/anthropics/claude-code/issues/79217))
-- **Cross-user agent collaboration:** session-to-session messaging ([#87954](https://github.com/anthropics/claude-code/issues/87954))
+These come from the 30 most-commented issues shown, not all 500.
+
+- **Automatic model and effort routing:** [#43326](https://github.com/anthropics/claude-code/issues/43326), [#27665](https://github.com/anthropics/claude-code/issues/27665)
+- **Finer workflow control:** choosing a worktree base branch ([#23622](https://github.com/anthropics/claude-code/issues/23622), 90 👍) and running a custom subagent as the main agent in VS Code ([#78143](https://github.com/anthropics/claude-code/issues/78143))
+- **Smarter context loading:** topic-triggered `.claude/rules/` ([#87804](https://github.com/anthropics/claude-code/issues/87804), closed)
+- **Less startup friction:** skipping the development-channels confirmation ([#42486](https://github.com/anthropics/claude-code/issues/42486))
+- **Stronger approval for privileged actions:** phone security key or passkey for `sudo` ([#113357](https://github.com/anthropics/claude-code/issues/113357))
 
 ## Developer Pain Points
-- **Desktop update and restart reliability:** launch failures, lost Remote Control sessions and a hidden Routines section ([#102142](https://github.com/anthropics/claude-code/issues/102142)).
-- **Authentication friction:** account switching, OAuth 500 errors ([#44258](https://github.com/anthropics/claude-code/issues/44258)) and MCP token expiry.
-- **Cost and quota transparency:** context bloat, disappearing resets and `/model` disagreeing with `/usage` ([#79412](https://github.com/anthropics/claude-code/issues/79412)).
-- **Overbroad browser safety blocks:** amazon.com and [naver.com](https://github.com/anthropics/claude-code/issues/95539).
-- **Resource cleanup:** stale git worktrees accumulate with no garbage collection ([#26725](https://github.com/anthropics/claude-code/issues/26725)).
+- **Opaque or overbroad blocking:** site blocklists, model safeguards and auto mode refusals stop legitimate work. See also [#98169](https://github.com/anthropics/claude-code/issues/98169) (closed).
+- **Cost and usage visibility:** reports cover missing resets, faster limit drain ([#108534](https://github.com/anthropics/claude-code/issues/108534), closed) and inaccurate token logs.
+- **Model behavior consistency:** long-running reports describe recurring errors and user rules not preventing them ([#69044](https://github.com/anthropics/claude-code/issues/69044), [#60705](https://github.com/anthropics/claude-code/issues/60705), closed). Both have many comments but no 👍, so comment volume may overstate how widely they are shared.
+- **Desktop and IDE friction:** examples include inline LaTeX not rendering ([#102139](https://github.com/anthropics/claude-code/issues/102139)), diffs opening in a new editor group ([#116023](https://github.com/anthropics/claude-code/issues/116023)) and browser tab groups vanishing in Vivaldi ([#107896](https://github.com/anthropics/claude-code/issues/107896)).
 
 </details>
 
@@ -192,49 +189,51 @@ Only 6 PRs were updated, so all are listed.
 # OpenCode Community Digest: 2026-12-29
 
 ## Today's Highlights
-There were no new releases in the last 24h. A cluster of PRs from `vimtor` reworks OpenCode sign-in, the connect flow and the Go upsell across Desktop, TUI and CLI. On the issue side, the [free-tier megathread](https://github.com/anomalyco/opencode/issues/59387) is by far the most discussed item (534 comments), and permission and plan-mode behavior remain a visible concern.
+**v2.7.0** lets Code Mode scripts call allowlisted OpenCode API routes. Free-tier problems remain the busiest thread (535 comments), and several open reports raise reliability and data-safety concerns: a revert that discards other sessions' work, a Windows shell command that can recursively delete a drive root, and a shared service that restarts in a loop.
+
+## Releases
+**[v2.7.0](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)**
+- **Call OpenCode from Code Mode:** scripts can use `fetch("opencode:///api/...")` against allowlisted routes, controlled by the new `opencode_api` permission ([#76688](https://github.com/anomalyco/opencode/pull/76688), [#76081](https://github.com/anomalyco/opencode/pull/76081)).
+
+The release notes in the source data are truncated, so there may be other changes.
 
 ## Hot Issues
-
-1. **[#59387: Free-tier issues megathread](https://github.com/anomalyco/opencode/issues/59387)** (open, 534 comments, 👍38). The central place for quota errors, including limits that reportedly never reset. Its volume makes free-tier reliability the biggest pain point in this sample.
-2. **[#10416: OpenCode is not private by default?](https://github.com/anomalyco/opencode/issues/10416)** (closed, 65 comments, 👍65). The reporter found that session titles were generated outside their network despite using local LLMs. It matters to anyone running self-hosted or air-gapped setups.
-3. **[#37564: LLM-classifier "Auto mode" for permissions](https://github.com/anomalyco/opencode/issues/37564)** (open, 👍74). The most upvoted item shown, asking for model-judged auto-approval similar to other agentic tools.
-4. **[#53955: Agent edits files in plan mode](https://github.com/anomalyco/opencode/issues/53955)** (closed, reproduced). Reports destructive commands and script-based workarounds in a mode users expect to be read-only.
-5. **[#54524: `external_directory` ask never prompts](https://github.com/anomalyco/opencode/issues/54524)** (closed, 👍10). Under default permissions, writes outside the worktree completed silently, while an identical explicit rule did prompt.
-6. **[#56032: Disable session auto-resume on service start](https://github.com/anomalyco/opencode/issues/56032)** (open, 👍13). Interrupted turns resume and spend tokens without user input. [#55214](https://github.com/anomalyco/opencode/issues/55214) (closed) similarly reports agents still running after the app was closed.
-7. **[#63357: Shared service killed after 45s of SSE silence](https://github.com/anomalyco/opencode/issues/63357)** (open). The TUI replaces the background service, aborting all sessions and potentially looping.
-8. **[#57849: DeepSeek V4.1 Flash pre-header stalls](https://github.com/anomalyco/opencode/issues/57849)** (open). A request-level trace shows 22–178s delays on `opencode-go`, even at about 98–100% cache hit rates.
-9. **[#76312: Mid-session instruction updates break DeepSeek prompt cache](https://github.com/anomalyco/opencode/issues/76312)** (closed). Standalone `system` messages caused cache drops, which affects cost and latency.
-10. **[#52941: Desktop file tree and preview show stale contents](https://github.com/anomalyco/opencode/issues/52941)** (open, reproduced, 22 comments). Agent edits don't appear until the tab is reopened, which undermines review.
+1. **[#59387](https://github.com/anomalyco/opencode/issues/59387): Free tier issues megathread** (open, 535 comments, 38 👍). The central place for quota errors, including limits that reportedly never reset.
+2. **[#52266](https://github.com/anomalyco/opencode/issues/52266): Console windows flashing on Windows** (closed, 38 comments, 21 👍). Spawned processes such as `git.exe` opened a black window about once a second. It was a re-report of earlier issues.
+3. **[#50155](https://github.com/anomalyco/opencode/issues/50155): DeepSeek V4 Flash needs a missing privacy setting** (closed, 29 comments, 17 👍). Paying Go subscribers were told to select "Global" regions but could not find the option.
+4. **[#52237](https://github.com/anomalyco/opencode/issues/52237): Failed remote MCP servers are never retried** (open, 27 comments). A sleep/wake cycle can leave servers in `failed` until the background service restarts.
+5. **[#52941](https://github.com/anomalyco/opencode/issues/52941): Desktop shows stale files after agent edits** (open, reproduced, 22 comments). The file tree and preview can mislead users reviewing changes.
+6. **[#54026](https://github.com/anomalyco/opencode/issues/54026): Revert restores the whole worktree** (open, high severity). Reverting one message can silently discard other sessions' uncommitted changes.
+7. **[#66771](https://github.com/anomalyco/opencode/issues/66771): Nested-shell quoting bypasses the permission scanner** (open). On Windows PowerShell 5.1, a `cmd /c "rmdir ..."` command can end up recursively deleting the drive root.
+8. **[#63357](https://github.com/anomalyco/opencode/issues/63357): Shared service killed after 45s of SSE silence** (open, 10 comments). This aborts every session and can cause repeated restarts.
+9. **[#54524](https://github.com/anomalyco/opencode/issues/54524): Default `external_directory` rule never prompts** (closed, 10 👍). Writes outside the worktree completed silently under default permissions.
+10. **[#76312](https://github.com/anomalyco/opencode/issues/76312): Instruction updates break DeepSeek prompt caching** (closed, 9 comments). Mid-conversation system messages caused cache drops, which affects cost and latency.
 
 ## Key PR Progress
-
-1. **[#76921: Explicit-only permissions via `assert` option](https://github.com/anomalyco/opencode/pull/76921)** (open). Removes hardcoded tool names from permission policy, as step 1 of moving experimental `/btw` work.
-2. **[#75931: Experimental retry for failed session turns](https://github.com/anomalyco/opencode/pull/75931)** (open). Retries the last terminally failed turn without sending a new user message.
-3. **[#68061: Syntax highlighting in TUI permission prompts](https://github.com/anomalyco/opencode/pull/68061)** (open). Makes commands easier to read before approving them.
-4. **[#76842: TUI connect picker and device auth UX](https://github.com/anomalyco/opencode/pull/76842)** (open). Adds search aliases and improves the post-connect flow.
-5. **[#76844: Fix Go upsell checkout race](https://github.com/anomalyco/opencode/pull/76844)** (open). Addresses the connect dialog syncing before checkout could finish.
-6. **[#76849: Desktop Go upsell fixes](https://github.com/anomalyco/opencode/pull/76849)** (open). Fixes button hierarchy, dismissibility and stale copy. [#76924](https://github.com/anomalyco/opencode/pull/76924), stacked on it, adds an explanatory dialog before checkout.
-7. **[#76841: CLI login discoverability](https://github.com/anomalyco/opencode/pull/76841)** (open). Unhides `opencode login` and clarifies `auth` command output.
-8. **[#76372: Enforce valid model variant in Desktop](https://github.com/anomalyco/opencode/pull/76372)** (open). Carries matching effort across model, speed tier and agent switches.
-9. **[#76916: Stream fetch `Response` bodies in `file().write`](https://github.com/anomalyco/opencode/pull/76916)** (closed). A follow-up to the Code Mode `file()` DSL.
-10. **[#76909: `/side` alias for `/btw`](https://github.com/anomalyco/opencode/pull/76909)** (closed). Proposes the alias for TUI, Rust TUI and Desktop.
+1. **[#68391](https://github.com/anomalyco/opencode/pull/68391)** (open): keeps messages appended by plugin hooks out of the cached prompt prefix.
+2. **[#76432](https://github.com/anomalyco/opencode/pull/76432)** (open): shares pending questions across local servers, so a standalone TUI is not left with an unanswerable prompt.
+3. **[#77194](https://github.com/anomalyco/opencode/pull/77194)** (open): makes `plugin list`, `check` and `update` wait for plugins to load in a cold location. This matches the symptom in [#54654](https://github.com/anomalyco/opencode/issues/54654).
+4. **[#77173](https://github.com/anomalyco/opencode/pull/77173)** (open): fixes absolute glob patterns never matching in search tools.
+5. **[#77196](https://github.com/anomalyco/opencode/pull/77196)** (open): adds per-device push delivery outcomes so plugins can judge whether a retry might duplicate an alert.
+6. **[#77182](https://github.com/anomalyco/opencode/pull/77182)** (open): lets users tag specific subagent models and reasoning variants in prompts.
+7. **[#68061](https://github.com/anomalyco/opencode/pull/68061)** (open): adds syntax highlighting for commands in permission prompts.
+8. **[#70950](https://github.com/anomalyco/opencode/pull/70950)** (closed): stops retrying deterministic chat template errors from local OpenAI-compatible servers.
+9. **[#70707](https://github.com/anomalyco/opencode/pull/70707)** (closed): fixes Gemini/Vertex rejecting requests that combine cached content with system instructions or tools.
+10. **[#77169](https://github.com/anomalyco/opencode/pull/77169)** (closed): reopens IndexedDB after iOS Safari or WebKit drops the connection, so browser saves recover without a reload.
 
 ## Feature Request Trends
-- **Permissions and autonomy:** classifier-based auto-approval ([#37564](https://github.com/anomalyco/opencode/issues/37564)) and configurable permission prompts ([#28191](https://github.com/anomalyco/opencode/issues/28191)).
-- **Session control:** opting out of auto-resume ([#56032](https://github.com/anomalyco/opencode/issues/56032)), clearing context in place ([#31657](https://github.com/anomalyco/opencode/issues/31657)) and selectively deleting content ([#48090](https://github.com/anomalyco/opencode/issues/48090)).
-- **Desktop ergonomics:** voice input ([#33300](https://github.com/anomalyco/opencode/issues/33300)), message timestamps ([#62857](https://github.com/anomalyco/opencode/issues/62857)) and session-scoped terminals ([#43758](https://github.com/anomalyco/opencode/issues/43758)).
-- **Extensibility:** exposing core session capabilities to plugins ([#49389](https://github.com/anomalyco/opencode/issues/49389)).
-- **Quota transparency:** warnings before free-tier exhaustion ([#42765](https://github.com/anomalyco/opencode/issues/42765)).
+These are based on the 30 most-commented of 205 updated issues.
+- **Organizing projects and sessions in Desktop:** grouping tabs by project ([#44589](https://github.com/anomalyco/opencode/issues/44589), 23 👍), named project groups ([#39284](https://github.com/anomalyco/opencode/issues/39284)), creating folders from the picker ([#54847](https://github.com/anomalyco/opencode/issues/54847)) and hiding projects ([#72162](https://github.com/anomalyco/opencode/issues/72162)).
+- **Visibility into session state:** message timestamps ([#62857](https://github.com/anomalyco/opencode/issues/62857)) and separating active turns from background-shell waits ([#72135](https://github.com/anomalyco/opencode/issues/72135)).
+- **Multi-repository workspaces:** change tracking across subdirectories ([#45498](https://github.com/anomalyco/opencode/issues/45498), 16 👍).
+- **Multimodal input:** native video and audio context ([#10531](https://github.com/anomalyco/opencode/issues/10531), 17 👍, now closed).
 
 ## Developer Pain Points
-- **Free-tier and subscription friction:** quota errors ([#59387](https://github.com/anomalyco/opencode/issues/59387)), free models failing when `shell` or `read` is denied ([#51241](https://github.com/anomalyco/opencode/issues/51241)) and region settings blocking a paid Go model ([#50155](https://github.com/anomalyco/opencode/issues/50155)).
-- **Trust in agent boundaries:** plan-mode edits, missing permission prompts and unattended execution.
-- **Provider reliability:** stalls, cache invalidation, OpenAI models disappearing ([#52363](https://github.com/anomalyco/opencode/issues/52363)) and NUL bytes in shell output bricking sessions ([#58354](https://github.com/anomalyco/opencode/issues/58354)).
-- **Service lifecycle and connectivity:** restart loops, resume errors with Ollama ([#62711](https://github.com/anomalyco/opencode/issues/62711)) and `ECONNREFUSED` retries ([#76836](https://github.com/anomalyco/opencode/issues/76836)).
-- **Platform polish:** background rendering on macOS ([#76343](https://github.com/anomalyco/opencode/issues/76343)), legacy Windows console glyphs ([#55634](https://github.com/anomalyco/opencode/issues/55634)) and Chinese translation errors ([#51868](https://github.com/anomalyco/opencode/issues/51868)).
-
-*Based on the top 30 of 460 updated issues and the top 20 of 281 updated PRs. PR comment counts were unavailable, so PRs were picked by relevance. "Closed" does not necessarily mean fixed or merged.*
+- **Free and Go tier access:** confusing limits and errors ([#59387](https://github.com/anomalyco/opencode/issues/59387), [#59857](https://github.com/anomalyco/opencode/issues/59857)), plus free models failing when `shell` or `read` is denied ([#51241](https://github.com/anomalyco/opencode/issues/51241)).
+- **Background service fragility:** dead MCP connections ([#52237](https://github.com/anomalyco/opencode/issues/52237)), restart loops ([#63357](https://github.com/anomalyco/opencode/issues/63357)) and orphaned background scripts ([#76989](https://github.com/anomalyco/opencode/issues/76989)).
+- **Stuck sessions:** compaction livelocks on small context windows ([#69634](https://github.com/anomalyco/opencode/issues/69634)) and endless reasoning that blocks queued input ([#70356](https://github.com/anomalyco/opencode/issues/70356)).
+- **Desktop and TUI stability, especially on Windows:** tray-restore crashes ([#76198](https://github.com/anomalyco/opencode/issues/76198)) and drag-selection freezes ([#51056](https://github.com/anomalyco/opencode/issues/51056)).
+- **Trust in file and permission safety:** see [#54026](https://github.com/anomalyco/opencode/issues/54026), [#66771](https://github.com/anomalyco/opencode/issues/66771) and [#54524](https://github.com/anomalyco/opencode/issues/54524).
 
 </details>
 

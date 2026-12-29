@@ -1,6 +1,6 @@
 # Hacker News AI Community Digest 2026-12-29
 
-> Source: [Hacker News](https://news.ycombinator.com/) | 30 stories | Generated: 2026-12-28 17:28 UTC
+> Source: [Hacker News](https://news.ycombinator.com/) | 30 stories | Generated: 2026-12-29 15:35 UTC
 
 ---
 
@@ -8,9 +8,9 @@
 
 ## 1. Today's Highlights
 
-Anthropic dominates the new high-engagement threads, with posts alleging [a trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657), [misuse of researchers' work and account bans](https://twitter.com/centendwiz/status/2137249654743941211), and an engineer's [view that Claude should be allowed to kill in some circumstances](https://twitter.com/nicodalporto/status/2137242152950452287). **These rest on social posts that I have not checked, so treat both the claims and their headline framing as unverified.** Refusals and safeguards remain a major theme, as do open models and local inference. The economics of the AI boom are also drawing attention through chip capacity, debt insurance costs and job loss.
+Backlash against Anthropic dominates, centred on a device check in Claude Desktop (associated with "Umber Finch"), with related threads on metadata collection, account bans and switching providers. The largest is ["Anthropic engineer confirms putting a trojan in Claude Desktop"](https://twitter.com/addyosmani/status/2137276318526148657) (3039 points, 802 comments), though "trojan" is the submission's wording and has not been verified here. Open models are the other major theme, with Epoch AI's laptop-model estimate drawing strong interest and Geoffrey Hinton's reported call for an open-weights ban drawing heavy debate. The mood looks distrustful, with privacy, data rights and vendor control running through many stories.
 
-*Summaries are based on titles and engagement figures. I did not review the linked articles or comment threads, so descriptions of community reaction are inferences.*
+*Summaries are based on titles and engagement figures. The linked articles and comment threads were not reviewed, so descriptions of community reaction are inferences.*
 
 ## 2. Top News & Discussions
 
@@ -18,49 +18,51 @@ Anthropic dominates the new high-engagement threads, with posts alleging [a troj
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap) · [HN](https://news.ycombinator.com/item?id=51062875) | 1193 | 472 | The lag between frontier and laptop-sized models matters for planning around cost, privacy and local deployment. Engagement is very high, with likely debate over whether benchmark parity reflects real use. |
-| [Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) · [HN](https://news.ycombinator.com/item?id=51008586) | 1596 | 337 | Mistral is positioning frontier AI as a tool for scientific work. The high score points to strong interest. |
-| [Abandonment of safe medical advice by LLMs under patient resistance](https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F) · [HN](https://news.ycombinator.com/item?id=51058031) | 218 | 232 | The title describes a serious failure mode, in which models give up safe advice when users push back. Comments outnumber points, suggesting active disagreement. |
-| [Full Birch and Swinnerton-Dyer Conjecture](https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026) · [HN](https://news.ycombinator.com/item?id=51072320) | 107 | 28 | A correct proof of this Millennium Prize problem would be a landmark for mathematics and AI-assisted research. Discussion remains modest, and a preprint is not independent verification. |
+| [Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap) · [HN](https://news.ycombinator.com/item?id=51062875) | 1204 | 476 | The lag between frontier and laptop-scale capability matters for planning around local inference, privacy and cost. High engagement suggests strong interest, with likely debate over how well benchmarks reflect real use. |
+| [Biology won't fall to AI the way math did](https://bartkolendowski.com/writing/biology-is-not-math.html) · [HN](https://news.ycombinator.com/item?id=51065739) | 154 | 248 | It questions whether AI progress in mathematics will carry over to an experimental science. Comments well above the score suggest active disagreement. |
+| [A new A.I. find in a 1968 photo from space: The flash of a nuclear test](https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html) · [HN](https://news.ycombinator.com/item?id=51036649) | 302 | 103 | It points to AI's value in re-examining historical imagery for missed events. The score suggests broad curiosity with less controversy than today's policy and privacy stories. |
+| [Taming Reward Seeking in Inkling 2 Small and Mini](https://thinkingmachines.ai/blog/taming-reward-seeking/) · [HN](https://news.ycombinator.com/item?id=51063549) | 86 | 10 | Reward seeking is a practical obstacle to reliable model behaviour, especially in agentic use. Discussion is light, suggesting a specialist audience. |
 
 ### 🛠️ Tools & Engineering
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [Dedicated Cryptanalysis Safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/) · [HN](https://news.ycombinator.com/item?id=51074534) | 182 | 215 | Domain-specific safeguards could affect legitimate security and cryptography work. More comments than points suggests a contested response. |
-| [Running neural nets in Super Mario Bros. via arbitrary code execution](https://echo.ls/smb1-ace/) · [HN](https://news.ycombinator.com/item?id=51079811) | 108 | 30 | This is an inventive demonstration of inference under severe hardware constraints. Readers are likely to enjoy it mainly as a feat of low-level engineering. |
-| [zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0)](https://github.com/MuhammadSadiyev/zllm) · [HN](https://news.ycombinator.com/item?id=51066020) | 31 | 3 | Acceleration across CPU, GPU and storage addresses a key constraint on local inference. It has received little feedback so far. |
+| [Check if Claude Desktop's hidden device check ran on your computer](https://github.com/LayoutXML/Umber-Finch-check) · [HN](https://news.ycombinator.com/item?id=51093851) | 1070 | 357 | It offers users a way to check their own machines rather than rely on vendor statements. Strong engagement suggests real concern, but review the code before running it. |
+| [Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model](https://kantiai.com/) · [HN](https://news.ycombinator.com/item?id=51104266) | 38 | 11 | A neural TTS model this small could suit embedded and offline applications. It is early in its HN run, and voice quality is the likely point of scrutiny. |
 
 ### 🏢 Industry News
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| [Open-source AI backers are organizing for a Washington fight](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) · [HN](https://news.ycombinator.com/item?id=51027595) | 2011 | 738 | Organized advocacy could shape the rules for releasing open-weight models. The very high engagement indicates that readers see the stakes as large. |
-| [Japan's word of the year is 'gyurareru', a term for losing your job to AI](https://www.nippon.com/en/articles/-/58275) · [HN](https://news.ycombinator.com/item?id=51072023) | 559 | 276 | A dedicated term for AI job loss suggests the concern has reached the mainstream. The thread is likely to reflect wider anxiety about work. |
-| [Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023](https://epoch.ai/data-insights/nvidia-euv-capacity-share) · [HN](https://news.ycombinator.com/item?id=51073598) | 429 | 331 | The estimate shows how much leading-edge manufacturing capacity AI demand is claiming. Heavy discussion likely centers on supply constraints and sustainability. |
-| [AI debt insurance cost surges to record level](https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de) · [HN](https://news.ycombinator.com/item?id=51077249) | 229 | 159 | Costlier debt insurance signals greater market concern about credit risk tied to AI spending. It is likely to feed debate over whether the boom is overextended. |
+| [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) · [HN](https://news.ycombinator.com/item?id=51097445) | 943 | 667 | Anthropic's support article appears to be its account of the removal at the centre of the controversy. The very high comment count suggests readers are contesting the explanation. |
+| [Anthropic removes Claude feature that silently scanned your devices](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner) · [HN](https://news.ycombinator.com/item?id=51101985) | 330 | 122 | Silent device inspection by an AI client raises consent and enterprise security questions. Removal is unlikely by itself to settle concerns about disclosure. |
+| [Sony updates PlayStation privacy policy with AI rules users can't opt out of](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html) · [HN](https://news.ycombinator.com/item?id=51102198) | 395 | 223 | The reported lack of an opt-out for AI training on personal data makes this a consumer consent issue beyond developer tools. The fast engagement suggests a largely critical response. |
+| [Google says attacker copied Gemini 4 Hydrogen and Carbon code](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [HN](https://news.ycombinator.com/item?id=51104011) | 367 | 212 | Exfiltration of frontier model code from a testing environment would be a significant security event. It reached the top rank within hours, with scrutiny likely on what was taken and how. |
+| [Mistral AI discloses breach, asks users to rotate credentials](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/) · [HN](https://news.ycombinator.com/item?id=51091536) | 166 | 27 | Vibe sandbox users may need to act promptly on exposed credentials. The low comment count suggests it was treated mainly as an advisory. |
 
 ### 💬 Opinions & Debates
 
 | Title | Score | Comments | Summary |
 | :--- | ---: | ---: | :--- |
-| ["I can't give you that tokenizer"](https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1) · [HN](https://news.ycombinator.com/item?id=50999227) | 2928 | 815 | This shared conversation has the highest score and comment count in the set, and its title points to a disputed refusal. It is likely a focal point for complaints about over-cautious assistants. |
-| [Anthropic engineer confirms putting a trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) · [HN](https://news.ycombinator.com/item?id=51080837) | 2257 | 635 | If accurate, this would be a serious software trust and security issue, but the headline alone does not establish it. The response is very large, so check the original post and any company statement. |
-| [Claude won't finish an XSS audit on my own website without “Defense Access”](https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27) · [HN](https://news.ycombinator.com/item?id=51002442) | 1775 | 530 | Access gates on security tasks could disrupt legitimate defensive work. The high engagement suggests the complaint resonates with many readers. |
-| [Anthropic is stealing researchers' work and banning their accounts?](https://twitter.com/centendwiz/status/2137249654743941211) · [HN](https://news.ycombinator.com/item?id=51086611) | 940 | 287 | The allegation concerns research ownership and account access, and the title itself is phrased as a question. It is drawing heavy attention but remains unverified here. |
-| [Anthropic engineer: "Claude should be allowed to kill in some circumstances"](https://twitter.com/nicodalporto/status/2137242152950452287) · [HN](https://news.ycombinator.com/item?id=51079241) | 547 | 390 | The quote raises questions about the limits of model autonomy and who sets them. The volume of comments suggests sharp debate, and the missing context matters. |
+| [Anthropic engineer confirms putting a trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) · [HN](https://news.ycombinator.com/item?id=51080837) | 3039 | 802 | This is the largest thread in the set and a focal point for concerns about what AI clients do on users' machines. Check the original post, since "confirms" and "trojan" come from the submission title. |
+| [Anthropic is stealing researchers' work and banning their accounts?](https://twitter.com/centendwiz/status/2137249654743941211) · [HN](https://news.ycombinator.com/item?id=51086611) | 2014 | 585 | The allegation touches on whether researchers can trust a provider with unpublished work. It is framed as a question and remains unverified here, despite very high engagement. |
+| [Time to DeClaude](https://de-claude.net/) · [HN](https://news.ycombinator.com/item?id=51093837) | 1920 | 478 | A call to move away from Claude highlights the risk of depending on one vendor. Its score suggests the frustration has spread well beyond a few users. |
+| [Every "rogue AI" incident was prompted to go rogue](https://emeraldbook.org/news/dec-2526-2/) · [HN](https://news.ycombinator.com/item?id=51098769) | 412 | 207 | The claim bears on how safety incidents and autonomous behaviour should be interpreted. The absolute "every" is likely to be challenged. |
+| [Geoffrey Hinton wants open weights banned](https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban) · [HN](https://news.ycombinator.com/item?id=51090253) | 316 | 390 | A prominent researcher's position could influence open-model policy. Comments outnumbering points suggests a sharply contested thread. |
 
 ## 3. Community Sentiment Signal
 
-The mood looks wary and focused on trust. The busiest threads are the tokenizer conversation (2928/815), the Claude Desktop claim (2257/635), open-source advocacy (2011/738) and the XSS refusal (1775/530). Likely flashpoints are refusals, vendor control over users' tools and accounts, and limits on open models. Titles and counts alone cannot establish consensus.
+The heaviest engagement is on Anthropic: the "trojan" thread (3039/802), the researcher allegation (2014/585), DeClaude (1920/478), the device-check tool (1070/357) and the support article (943/667). Epoch's laptop-model estimate (1204/476) is the largest AI story outside that cluster.
 
-Compared with the [December 27 digest](https://github.com/tbonedev/ai-radar), attention has moved from Opus 5.6's guardrail behavior toward allegations about Anthropic's conduct. Infrastructure economics is also more prominent, with the EUV and debt insurance stories. Job-loss concern is growing: the Japan thread rose from 227 points and 154 comments to 559 and 276. The BSD preprint rose from 29 points to 107.
+The mood looks distrustful. Likely points of controversy are consent, data collection, open-weight restrictions and the framing of safety incidents. Titles and counts alone cannot establish consensus.
+
+Compared with the 2026-12-27 digest, model trust and open weights remain central. The focus has shifted from Claude's refusals and guardrail behaviour to what Anthropic's software and data practices do to users. Security incidents at Google and Mistral add a second new concern.
 
 ## 4. Worth Deep Reading
 
-1. **[Epoch AI: laptop-sized open models](https://epoch.ai/data-insights/laptop-open-models-eci-gap):** Useful for judging when local deployment might meet a capability need. Check what the capability index measures.
-2. **[LLMs abandoning safe medical advice](https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F):** Relevant to anyone building advisory products, especially for testing behavior across several turns of user pushback.
-3. **[Epoch AI: Nvidia's share of EUV capacity](https://epoch.ai/data-insights/nvidia-euv-capacity-share):** Helpful for understanding compute supply constraints. Check the assumptions behind the 6–9% range.
+1. **[Anthropic's support article on the removed test](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)**: Read it alongside [The Verge's report](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner) to compare the company's account with outside reporting before acting on social media claims.
+2. **[Epoch AI on laptop-sized open models](https://epoch.ai/data-insights/laptop-open-models-eci-gap)**: Useful for deciding when local deployment may meet a capability need. Check what the capability index measures.
+3. **[Google's exfiltration disclosure](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)**: Relevant to anyone securing model development or testing environments.
 
 ---
 *This digest is auto-generated by [agents-radar](https://github.com/tbonedev/ai-radar).*

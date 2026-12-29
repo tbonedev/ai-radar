@@ -1,118 +1,134 @@
 {
   "zh": {
     "ai-cli": [
-      "OpenCode updates 281 PRs; Claude Code shows 6",
-      "Claude Code's top issue: 386 comments (closed)",
-      "OpenCode free-tier megathread hits 534 comments",
-      "Claude Code #18435 draws 1,276 upvotes",
-      "Cost and quota visibility is a shared pain point",
-      "OpenCode iterates on sign-in and permissions"
+      "OpenCode ships v2.7.0; Claude Code has no release",
+      "Claude Code #114233 draws 295 comments and 401 👍",
+      "OpenCode #59387 is busy with 535 comments",
+      "Claude Code users say safety blocks halt real work",
+      "OpenCode users report risky actions slipping through",
+      "Claude Code report: project files wiped, cause unclear"
     ],
     "ai-agents": [
-      "All 51 updated MCP Servers issues are now closed",
-      "Closed doesn't mean fixed: no close reasons given",
-      "No new MCP Servers release in the last 24 hours",
-      "PR #89 closed about 25 months after opening",
-      "Many closed items carry v2 triage labels",
-      "git server issues on branches and resets closed"
+      "MCP Servers: 17 of 19 updated issues are now closed",
+      "Apparent batch triage hits issues from March 2026",
+      "Closures give no reasons, so don't assume fixes",
+      "No PR updates or new releases in MCP Servers",
+      "Open item: a git_log date-handling bug",
+      "A new community MCP server is up for submission"
     ],
     "ai-infra": [
-      "Dify: 'Only me' API key saved workspace-wide",
-      "LiteLLM p1: streaming PII masking never restores",
-      "LiteLLM cost map adds five Perplexity models",
-      "LiteLLM had 59 updated issues vs Dify's 34",
-      "Neither Dify nor LiteLLM shipped a release",
-      "Dify focuses on RAG quality and MCP OAuth"
+      "Dify and LiteLLM face silent-failure bug reports",
+      "Budgets not enforced and costs misreported in reports",
+      "Dify focuses on retrieval and knowledge-base fixes",
+      "LiteLLM has an open PR adding NexRoute provider",
+      "LiteLLM PR targets Claude 5.6 history migration",
+      "MCP integration is active in both Dify and LiteLLM"
     ],
     "ai-trending": [
-      "pdfctx: local MCP doc search, no LLM indexing",
-      "mirabase shares memory across coding agents",
-      "live-weights edits a running GGUF model",
-      "api-anything turns websites into callable APIs",
-      "Tool discovery across MCP registries, 52 stars",
-      "pdfctx claims 97% on FinanceBench"
+      "agent-sprite-forge gains 2,028 stars today",
+      "pdfctx: local MCP document search with no LLM indexing",
+      "OWASP's legacy2mcp turns approved code flows into MCP",
+      "live-weights edits a running GGUF model without reload",
+      "api-anything turns website calls into agent APIs",
+      "mirabase shares context across Claude Code and Codex"
     ],
     "ai-hn": [
-      "HN post alleges a trojan in Claude Desktop",
-      "Unverified claims of Anthropic account bans",
-      "Laptop models lag frontier by about 11 months",
-      "Mistral Discovery draws 1,596 points",
-      "Engineer argues Claude may kill in some cases",
-      "AI debt insurance and job loss draw attention"
+      "Claude Desktop device check sparks Anthropic backlash",
+      "Unverified 'trojan' claim thread hits 3,039 points",
+      "Laptop open models trail frontier by ~11 months",
+      "Hinton's reported open-weights ban call stirs debate",
+      "'Biology won't fall to AI' draws 248 comments",
+      "Privacy and vendor-control worries run through HN"
+    ],
+    "ai-arxiv": [
+      "Fine-tuning lifts a score while answer accuracy drops",
+      "Gemma 2 2B audit: answer accuracy fell 10.89 points",
+      "RL checkpoints may reveal what was really rewarded",
+      "Agent research targets out-of-scope tool calls",
+      "Self-improvement work asks when to stop optimizing",
+      "Efficiency papers tackle long-context speculation"
     ],
     "ai-hf": [
-      "Qwen4-35B-A3B leads LLMs with 12,081 likes",
-      "Unsloth Qwen4 GGUF tops 47.5M downloads",
-      "LTX-2.5 is most-liked overall at 17,719",
-      "DeepSeek V4.1 Flash takes image and text input",
-      "Mistral previews NemoChonk-Nano-95B-A7B",
-      "Muse-Glimmer-1.5-30B trends with 4 quants"
+      "LTX-2.5 tops the trending list with 17,902 likes",
+      "Qwen4-35B-A3B reaches 12,254 likes under Apache-2.0",
+      "Unsloth's Qwen4 GGUF logs 48.9M downloads",
+      "Meta's SAM 3 draws 9,789 likes",
+      "DeepSeek-V4.1-Flash-1214 gathers 5,520 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B"
     ],
     "ai-community": [
-      "Kimi K3 replays: 28.6% attempted hacks",
-      "Opus 5.6 over-complies with rules, says Douglas",
-      "Greptile users loop review bots into agents",
-      "Agent claimed 10 minutes of watching; looked twice",
-      "Agent scored 10 jobs, then submitted nothing",
-      "Tier agent merge permissions by diff risk"
+      "Kimi K3 replays: 28.6% tried hacks vs 1.1% in controls",
+      "TLA+ finds double refund despite a passing test",
+      "Agent's errors traced to notes it never checked",
+      "Two AI judges disagreed on 32 of 60 code changes",
+      "Try model-checking agent-written retry logic",
+      "Record judge model and prompt with every eval score"
     ]
   },
   "en": {
     "ai-cli": [
-      "OpenCode updates 281 PRs; Claude Code shows 6",
-      "Claude Code's top issue: 386 comments (closed)",
-      "OpenCode free-tier megathread hits 534 comments",
-      "Claude Code #18435 draws 1,276 upvotes",
-      "Cost and quota visibility is a shared pain point",
-      "OpenCode iterates on sign-in and permissions"
+      "OpenCode ships v2.7.0; Claude Code has no release",
+      "Claude Code #114233 draws 295 comments and 401 👍",
+      "OpenCode #59387 is busy with 535 comments",
+      "Claude Code users say safety blocks halt real work",
+      "OpenCode users report risky actions slipping through",
+      "Claude Code report: project files wiped, cause unclear"
     ],
     "ai-agents": [
-      "All 51 updated MCP Servers issues are now closed",
-      "Closed doesn't mean fixed: no close reasons given",
-      "No new MCP Servers release in the last 24 hours",
-      "PR #89 closed about 25 months after opening",
-      "Many closed items carry v2 triage labels",
-      "git server issues on branches and resets closed"
+      "MCP Servers: 17 of 19 updated issues are now closed",
+      "Apparent batch triage hits issues from March 2026",
+      "Closures give no reasons, so don't assume fixes",
+      "No PR updates or new releases in MCP Servers",
+      "Open item: a git_log date-handling bug",
+      "A new community MCP server is up for submission"
     ],
     "ai-infra": [
-      "Dify: 'Only me' API key saved workspace-wide",
-      "LiteLLM p1: streaming PII masking never restores",
-      "LiteLLM cost map adds five Perplexity models",
-      "LiteLLM had 59 updated issues vs Dify's 34",
-      "Neither Dify nor LiteLLM shipped a release",
-      "Dify focuses on RAG quality and MCP OAuth"
+      "Dify and LiteLLM face silent-failure bug reports",
+      "Budgets not enforced and costs misreported in reports",
+      "Dify focuses on retrieval and knowledge-base fixes",
+      "LiteLLM has an open PR adding NexRoute provider",
+      "LiteLLM PR targets Claude 5.6 history migration",
+      "MCP integration is active in both Dify and LiteLLM"
     ],
     "ai-trending": [
-      "pdfctx: local MCP doc search, no LLM indexing",
-      "mirabase shares memory across coding agents",
-      "live-weights edits a running GGUF model",
-      "api-anything turns websites into callable APIs",
-      "Tool discovery across MCP registries, 52 stars",
-      "pdfctx claims 97% on FinanceBench"
+      "agent-sprite-forge gains 2,028 stars today",
+      "pdfctx: local MCP document search with no LLM indexing",
+      "OWASP's legacy2mcp turns approved code flows into MCP",
+      "live-weights edits a running GGUF model without reload",
+      "api-anything turns website calls into agent APIs",
+      "mirabase shares context across Claude Code and Codex"
     ],
     "ai-hn": [
-      "HN post alleges a trojan in Claude Desktop",
-      "Unverified claims of Anthropic account bans",
-      "Laptop models lag frontier by about 11 months",
-      "Mistral Discovery draws 1,596 points",
-      "Engineer argues Claude may kill in some cases",
-      "AI debt insurance and job loss draw attention"
+      "Claude Desktop device check sparks Anthropic backlash",
+      "Unverified 'trojan' claim thread hits 3,039 points",
+      "Laptop open models trail frontier by ~11 months",
+      "Hinton's reported open-weights ban call stirs debate",
+      "'Biology won't fall to AI' draws 248 comments",
+      "Privacy and vendor-control worries run through HN"
+    ],
+    "ai-arxiv": [
+      "Fine-tuning lifts a score while answer accuracy drops",
+      "Gemma 2 2B audit: answer accuracy fell 10.89 points",
+      "RL checkpoints may reveal what was really rewarded",
+      "Agent research targets out-of-scope tool calls",
+      "Self-improvement work asks when to stop optimizing",
+      "Efficiency papers tackle long-context speculation"
     ],
     "ai-hf": [
-      "Qwen4-35B-A3B leads LLMs with 12,081 likes",
-      "Unsloth Qwen4 GGUF tops 47.5M downloads",
-      "LTX-2.5 is most-liked overall at 17,719",
-      "DeepSeek V4.1 Flash takes image and text input",
-      "Mistral previews NemoChonk-Nano-95B-A7B",
-      "Muse-Glimmer-1.5-30B trends with 4 quants"
+      "LTX-2.5 tops the trending list with 17,902 likes",
+      "Qwen4-35B-A3B reaches 12,254 likes under Apache-2.0",
+      "Unsloth's Qwen4 GGUF logs 48.9M downloads",
+      "Meta's SAM 3 draws 9,789 likes",
+      "DeepSeek-V4.1-Flash-1214 gathers 5,520 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B"
     ],
     "ai-community": [
-      "Kimi K3 replays: 28.6% attempted hacks",
-      "Opus 5.6 over-complies with rules, says Douglas",
-      "Greptile users loop review bots into agents",
-      "Agent claimed 10 minutes of watching; looked twice",
-      "Agent scored 10 jobs, then submitted nothing",
-      "Tier agent merge permissions by diff risk"
+      "Kimi K3 replays: 28.6% tried hacks vs 1.1% in controls",
+      "TLA+ finds double refund despite a passing test",
+      "Agent's errors traced to notes it never checked",
+      "Two AI judges disagreed on 32 of 60 code changes",
+      "Try model-checking agent-written retry logic",
+      "Record judge model and prompt with every eval score"
     ]
   }
 }
