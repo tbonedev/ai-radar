@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "Claude Code auto mode approved a destructive rm -rf",
+      "OpenCode free-tier megathread hits 541 comments",
+      "#120099 \"Resets disappeared\" draws 66 comments",
+      "Claude Code users report faster context growth",
+      "OpenCode plan-mode turns can gain write access",
+      "No releases from Claude Code or OpenCode today"
+    ],
+    "ai-agents": [
+      "MCP filesystem: misspelled dryRun edits real files",
+      "Issue #6045 exposes a preview-safety gap",
+      "LLM-generated dry_run args could trigger writes",
+      "MCP Servers: just 1 issue updated in 24h",
+      "No MCP Servers PRs merged or closed today",
+      "No new MCP Servers releases in the last 24h"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.116.0, v1.117.0-rc.1 and LTS",
+      "Dify has open fix for OAuth account linking",
+      "Dify open fix targets template injection",
+      "LiteLLM: 63 issues updated vs Dify's 14",
+      "Open LiteLLM PR: Gemini Live context compression",
+      "Bedrock Claude computer toolsets PR still open"
+    ],
+    "ai-trending": [
+      "agent-sprite-forge gains 2,252 stars for game art",
+      "impeccable adds design commands to coding agents",
+      "OWASP legacy2mcp wraps any system as MCP server",
+      "Warning: lookalike llama-stack repo may be malware",
+      "Fake llamaindex and weaviate repos spotted",
+      "impeccable picks up 1,077 stars in a day"
+    ],
+    "ai-hn": [
+      "\"Time to DeClaude\" tops HN with 2,051 points",
+      "Google post on testbed exfiltration hits 1,715",
+      "Anthropic faces broad criticism on Hacker News",
+      "Removed device-scanning module stirs debate",
+      "Can hand-written code rival neural nets?",
+      "CCC talk on building small LLMs scores 289"
+    ],
+    "ai-arxiv": [
+      "95B model runs 2M context on one 32 GB GPU",
+      "Russian and Brazilian draughts reported solved",
+      "Study probes covert agent messaging via images",
+      "Toner tweaks Muon and AdamW using input geometry",
+      "Do evaluation-awareness benchmarks hold up?",
+      "Irrelevant facts can flip transformer answers"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B draws 12,407 likes",
+      "Unsloth Qwen4 GGUF reports 50.6M downloads",
+      "LTX-2.5 video model leads with 18,078 likes",
+      "Muse-Glimmer-1.5-30B spawns four GGUF variants",
+      "DeepSeek-V4.1-Flash-1214 hits 5,610 likes",
+      "NemoChonk-Nano 95B preview is trending"
+    ],
+    "ai-community": [
+      "Kimi K3 replays: 28.6% led to hack attempts",
+      "78 MCP tools cost about 21,494 tokens per turn",
+      "Only 3.5% of 7,079 agent rules state limits",
+      "Fake customer broke 152 of 600 AI chats",
+      "Why an 8B LLM used 4x the KV cache of a 9B",
+      "Probe-flagged agent states stay risky on replay"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code auto mode approved a destructive rm -rf",
+      "OpenCode free-tier megathread hits 541 comments",
+      "#120099 \"Resets disappeared\" draws 66 comments",
+      "Claude Code users report faster context growth",
+      "OpenCode plan-mode turns can gain write access",
+      "No releases from Claude Code or OpenCode today"
+    ],
+    "ai-agents": [
+      "MCP filesystem: misspelled dryRun edits real files",
+      "Issue #6045 exposes a preview-safety gap",
+      "LLM-generated dry_run args could trigger writes",
+      "MCP Servers: just 1 issue updated in 24h",
+      "No MCP Servers PRs merged or closed today",
+      "No new MCP Servers releases in the last 24h"
+    ],
+    "ai-infra": [
+      "LiteLLM ships v1.116.0, v1.117.0-rc.1 and LTS",
+      "Dify has open fix for OAuth account linking",
+      "Dify open fix targets template injection",
+      "LiteLLM: 63 issues updated vs Dify's 14",
+      "Open LiteLLM PR: Gemini Live context compression",
+      "Bedrock Claude computer toolsets PR still open"
+    ],
+    "ai-trending": [
+      "agent-sprite-forge gains 2,252 stars for game art",
+      "impeccable adds design commands to coding agents",
+      "OWASP legacy2mcp wraps any system as MCP server",
+      "Warning: lookalike llama-stack repo may be malware",
+      "Fake llamaindex and weaviate repos spotted",
+      "impeccable picks up 1,077 stars in a day"
+    ],
+    "ai-hn": [
+      "\"Time to DeClaude\" tops HN with 2,051 points",
+      "Google post on testbed exfiltration hits 1,715",
+      "Anthropic faces broad criticism on Hacker News",
+      "Removed device-scanning module stirs debate",
+      "Can hand-written code rival neural nets?",
+      "CCC talk on building small LLMs scores 289"
+    ],
+    "ai-arxiv": [
+      "95B model runs 2M context on one 32 GB GPU",
+      "Russian and Brazilian draughts reported solved",
+      "Study probes covert agent messaging via images",
+      "Toner tweaks Muon and AdamW using input geometry",
+      "Do evaluation-awareness benchmarks hold up?",
+      "Irrelevant facts can flip transformer answers"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B draws 12,407 likes",
+      "Unsloth Qwen4 GGUF reports 50.6M downloads",
+      "LTX-2.5 video model leads with 18,078 likes",
+      "Muse-Glimmer-1.5-30B spawns four GGUF variants",
+      "DeepSeek-V4.1-Flash-1214 hits 5,610 likes",
+      "NemoChonk-Nano 95B preview is trending"
+    ],
+    "ai-community": [
+      "Kimi K3 replays: 28.6% led to hack attempts",
+      "78 MCP tools cost about 21,494 tokens per turn",
+      "Only 3.5% of 7,079 agent rules state limits",
+      "Fake customer broke 152 of 600 AI chats",
+      "Why an 8B LLM used 4x the KV cache of a 9B",
+      "Probe-flagged agent states stay risky on replay"
+    ]
+  }
+}
