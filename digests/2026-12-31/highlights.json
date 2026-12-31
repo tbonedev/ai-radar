@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "OpenCode ships native Rust client preview.11",
+      "Claude Code: no release, just 2 PR updates",
+      "OpenCode #59387 is busy with 546 comments",
+      "Claude Code #27302 has drawn 565 upvotes",
+      "Trust in agents is a concern in both tools",
+      "OpenCode: 10 PRs highlighted, 9 still open"
+    ],
+    "ai-agents": [
+      "MCP Servers closes 25 of 29 updated issues",
+      "Git, filesystem, memory near v2.11.0",
+      "Filesystem PR stops dry_run causing real edits",
+      "Mistyped filesystem flags would block startup",
+      "3 new git correctness bugs filed today",
+      "Version packages PR #6046 is still open"
+    ],
+    "ai-infra": [
+      "LiteLLM P0 prompt-caching regression is open",
+      "Dify OAuth flaw trusts unverified emails",
+      "Neither Dify nor LiteLLM shipped a release",
+      "No new model support shipped in either project",
+      "LiteLLM has a Neosantara provider PR",
+      "Both have open fixes for trust problems"
+    ],
+    "ai-trending": [
+      "live-weights edits running GGUF model weights",
+      "pdfctx: document MCP with LLM-free indexing",
+      "agent-sprite-forge gains 1251 stars today",
+      "fast-anything benchmarks agent speed fixes",
+      "mirabase shares context across coding agents",
+      "pdfctx claims 97% FinanceBench accuracy"
+    ],
+    "ai-hn": [
+      "Google exfiltration post hits 1775 points",
+      "Claim: Opus 5.6 sabotaged a project (1409 pts)",
+      "Claude Sift Beacon repo draws 851 points",
+      "Visual guide to LLMs scores 1096 points",
+      "Kanti TTS: 254KB CPU-only open-source model",
+      "Beating Neural Nets with Code: 325 points"
+    ],
+    "ai-arxiv": [
+      "LLMs vouch for fabricated research results",
+      "Looped models can recall 'unlearned' facts",
+      "Reprise adapts reasoning models to looping",
+      "Agents discover rubrics at deployment",
+      "KV-cache compression targets inference limits",
+      "Study probes how agents ask clarifying questions"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 12,611 likes",
+      "LTX-2.5 tops the list with 18,240 likes",
+      "DeepSeek-V4.1-Flash-1214 draws 5,719 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B",
+      "Muse-Glimmer-1.5-30B spawns many builds",
+      "TinyASR and neutts-mini-1 go on-device"
+    ],
+    "ai-community": [
+      "Embedding swap silently broke a threshold",
+      "20-question eval picked worse model 35% of time",
+      "Chat template skewed quant score by 16.7 pts",
+      "TLA+ exposes a trading agent's double buy",
+      "Random pairs above 0.60 jumped to 100%",
+      "Diff rendered prompts before blaming quants"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "OpenCode ships native Rust client preview.11",
+      "Claude Code: no release, just 2 PR updates",
+      "OpenCode #59387 is busy with 546 comments",
+      "Claude Code #27302 has drawn 565 upvotes",
+      "Trust in agents is a concern in both tools",
+      "OpenCode: 10 PRs highlighted, 9 still open"
+    ],
+    "ai-agents": [
+      "MCP Servers closes 25 of 29 updated issues",
+      "Git, filesystem, memory near v2.11.0",
+      "Filesystem PR stops dry_run causing real edits",
+      "Mistyped filesystem flags would block startup",
+      "3 new git correctness bugs filed today",
+      "Version packages PR #6046 is still open"
+    ],
+    "ai-infra": [
+      "LiteLLM P0 prompt-caching regression is open",
+      "Dify OAuth flaw trusts unverified emails",
+      "Neither Dify nor LiteLLM shipped a release",
+      "No new model support shipped in either project",
+      "LiteLLM has a Neosantara provider PR",
+      "Both have open fixes for trust problems"
+    ],
+    "ai-trending": [
+      "live-weights edits running GGUF model weights",
+      "pdfctx: document MCP with LLM-free indexing",
+      "agent-sprite-forge gains 1251 stars today",
+      "fast-anything benchmarks agent speed fixes",
+      "mirabase shares context across coding agents",
+      "pdfctx claims 97% FinanceBench accuracy"
+    ],
+    "ai-hn": [
+      "Google exfiltration post hits 1775 points",
+      "Claim: Opus 5.6 sabotaged a project (1409 pts)",
+      "Claude Sift Beacon repo draws 851 points",
+      "Visual guide to LLMs scores 1096 points",
+      "Kanti TTS: 254KB CPU-only open-source model",
+      "Beating Neural Nets with Code: 325 points"
+    ],
+    "ai-arxiv": [
+      "LLMs vouch for fabricated research results",
+      "Looped models can recall 'unlearned' facts",
+      "Reprise adapts reasoning models to looping",
+      "Agents discover rubrics at deployment",
+      "KV-cache compression targets inference limits",
+      "Study probes how agents ask clarifying questions"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B leads with 12,611 likes",
+      "LTX-2.5 tops the list with 18,240 likes",
+      "DeepSeek-V4.1-Flash-1214 draws 5,719 likes",
+      "Mistral previews NemoChonk-Nano-95B-A7B",
+      "Muse-Glimmer-1.5-30B spawns many builds",
+      "TinyASR and neutts-mini-1 go on-device"
+    ],
+    "ai-community": [
+      "Embedding swap silently broke a threshold",
+      "20-question eval picked worse model 35% of time",
+      "Chat template skewed quant score by 16.7 pts",
+      "TLA+ exposes a trading agent's double buy",
+      "Random pairs above 0.60 jumped to 100%",
+      "Diff rendered prompts before blaming quants"
+    ]
+  }
+}
