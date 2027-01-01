@@ -1,0 +1,134 @@
+{
+  "zh": {
+    "ai-cli": [
+      "No new Claude Code or OpenCode releases in 24h",
+      "Claude Code #27302 leads cited issues with 566 👍",
+      "OpenCode: 229 issues and 210 PRs updated in 24h",
+      "Usage limits are a pain point for both CLI tools",
+      "OpenCode users seek auto-resume after rate limits",
+      "Silent, poorly explained failures draw complaints"
+    ],
+    "ai-agents": [
+      "MCP Servers: 8 issues updated, no PRs or releases",
+      "git_log date filtering can omit commits (#6072)",
+      "Three of four MCP bug reports hit the Git server",
+      "Memory server also faces a correctness or safety bug",
+      "Everything server syncRoots delay issue #6040 closed",
+      "No fix PR activity yet for the new MCP bug reports"
+    ],
+    "ai-infra": [
+      "LiteLLM p0 regression hits the Responses bridge",
+      "Dify workflow deadlock and state corruption: #49976",
+      "Dify's #49976 fix is still open in PR #49994",
+      "LiteLLM: 425 PRs updated vs. Dify's 25",
+      "DashScope HappyWan video support is in a LiteLLM PR",
+      "Neither Dify nor LiteLLM shipped a release today"
+    ],
+    "ai-trending": [
+      "NVIDIA SkillEvaluator tests agent skills (+153)",
+      "pdfctx: local document MCP server, no LLM indexing",
+      "live-weights edits running GGUF models without reload",
+      "OWASP legacy2mcp wraps legacy systems as MCP servers",
+      "MiniCPM-o sees, listens and speaks (+365 today)",
+      "SkillEvaluator adds security scans and live runs"
+    ],
+    "ai-hn": [
+      "Google exfiltration post tops HN: 1780 points",
+      "River-1-Base: 2.66T-parameter open-weight model",
+      "ChatGPT Desktop reportedly bypasses privacy opt-out",
+      "Codex Desktop accused of sending diffs despite opt-out",
+      "Report: Anthropic shared user data with outside firm",
+      "AI audits of papers: honest errors or fraud?"
+    ],
+    "ai-arxiv": [
+      "Audit probes verifiers behind 15 agent benchmarks",
+      "Long inputs can silently erase LLM safety rules",
+      "Why aggregate scores can't always pick a winner",
+      "LoFaR studies RoPE to extend context length",
+      "Hypergraph and hippocampus-style memory for agents",
+      "New sample-complexity result for private PAC learning"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B draws 12,763 likes",
+      "LTX-2.5 video model leads the list at 18,368 likes",
+      "DeepSeek-V4.1-Flash-1214 tops 289K downloads",
+      "NemoChonk-Nano-95B-A7B preview is trending",
+      "Muse-Glimmer-1.5-30B spawns three variants",
+      "Small models like TinyASR and neutts-mini-1 rise"
+    ],
+    "ai-community": [
+      "Padding wrong answers barely fooled a 3B LLM judge",
+      "0 parse errors, yet only 29% of answers right",
+      "216 MCP tools cost 61,810 tokens of context",
+      "One MCP server took 58% of tool schema tokens",
+      "LangGraph keeps only the last write by default",
+      "An anti-length prompt made an LLM judge score worse"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "No new Claude Code or OpenCode releases in 24h",
+      "Claude Code #27302 leads cited issues with 566 👍",
+      "OpenCode: 229 issues and 210 PRs updated in 24h",
+      "Usage limits are a pain point for both CLI tools",
+      "OpenCode users seek auto-resume after rate limits",
+      "Silent, poorly explained failures draw complaints"
+    ],
+    "ai-agents": [
+      "MCP Servers: 8 issues updated, no PRs or releases",
+      "git_log date filtering can omit commits (#6072)",
+      "Three of four MCP bug reports hit the Git server",
+      "Memory server also faces a correctness or safety bug",
+      "Everything server syncRoots delay issue #6040 closed",
+      "No fix PR activity yet for the new MCP bug reports"
+    ],
+    "ai-infra": [
+      "LiteLLM p0 regression hits the Responses bridge",
+      "Dify workflow deadlock and state corruption: #49976",
+      "Dify's #49976 fix is still open in PR #49994",
+      "LiteLLM: 425 PRs updated vs. Dify's 25",
+      "DashScope HappyWan video support is in a LiteLLM PR",
+      "Neither Dify nor LiteLLM shipped a release today"
+    ],
+    "ai-trending": [
+      "NVIDIA SkillEvaluator tests agent skills (+153)",
+      "pdfctx: local document MCP server, no LLM indexing",
+      "live-weights edits running GGUF models without reload",
+      "OWASP legacy2mcp wraps legacy systems as MCP servers",
+      "MiniCPM-o sees, listens and speaks (+365 today)",
+      "SkillEvaluator adds security scans and live runs"
+    ],
+    "ai-hn": [
+      "Google exfiltration post tops HN: 1780 points",
+      "River-1-Base: 2.66T-parameter open-weight model",
+      "ChatGPT Desktop reportedly bypasses privacy opt-out",
+      "Codex Desktop accused of sending diffs despite opt-out",
+      "Report: Anthropic shared user data with outside firm",
+      "AI audits of papers: honest errors or fraud?"
+    ],
+    "ai-arxiv": [
+      "Audit probes verifiers behind 15 agent benchmarks",
+      "Long inputs can silently erase LLM safety rules",
+      "Why aggregate scores can't always pick a winner",
+      "LoFaR studies RoPE to extend context length",
+      "Hypergraph and hippocampus-style memory for agents",
+      "New sample-complexity result for private PAC learning"
+    ],
+    "ai-hf": [
+      "Qwen4-35B-A3B draws 12,763 likes",
+      "LTX-2.5 video model leads the list at 18,368 likes",
+      "DeepSeek-V4.1-Flash-1214 tops 289K downloads",
+      "NemoChonk-Nano-95B-A7B preview is trending",
+      "Muse-Glimmer-1.5-30B spawns three variants",
+      "Small models like TinyASR and neutts-mini-1 rise"
+    ],
+    "ai-community": [
+      "Padding wrong answers barely fooled a 3B LLM judge",
+      "0 parse errors, yet only 29% of answers right",
+      "216 MCP tools cost 61,810 tokens of context",
+      "One MCP server took 58% of tool schema tokens",
+      "LangGraph keeps only the last write by default",
+      "An anti-length prompt made an LLM judge score worse"
+    ]
+  }
+}
